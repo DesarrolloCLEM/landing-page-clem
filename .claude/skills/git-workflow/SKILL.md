@@ -7,13 +7,22 @@ description: Convenciones de ramas, commits y pull requests (todo en español) d
 
 El código va en inglés; **commits, PRs y specs van en español**. commitlint (hook `commit-msg`) y el hook `pre-commit` (`pnpm lint` + `pnpm format:check`) lo verifican. Nunca uses `--no-verify`.
 
+## Ramas de despliegue
+
+**`develop` es producción.** Vercel publica en https://www.clinicalaesperanza.co/ cada commit que entra en `develop`. Las demás ramas generan solo previews de Vercel.
+
+- Todo trabajo sale de `develop` actualizado (`git fetch origin && git switch -c <tipo>/<desc> origin/develop`) y vuelve a `develop` por PR.
+- **Nunca** hagas commit ni push directo a `develop`: el merge del PR es el despliegue a producción, así que el PR debe tener el veredicto APROBADO de `qa` y la verificación en verde.
+- `main`, `qa` y `feat/design-system` están desactualizadas y no se usan como base ni como destino.
+- Antes de abrir el PR, si `develop` avanzó, rebasa la rama sobre `origin/develop`.
+
 ## Flujo
 
 1. Debe existir un change de OpenSpec aprobado (`openspec/changes/<change>/`).
-2. Crea una rama desde `main`: `<tipo>/<descripcion-corta>`.
+2. Crea una rama desde `origin/develop`: `<tipo>/<descripcion-corta>`.
 3. Implementa con `/opsx:apply <change>`: **un commit por grupo de tareas** de `tasks.md`, marcando las casillas en el mismo commit.
-4. Abre el PR con la plantilla `.github/pull_request_template.md`, indicando el change.
-5. Tras el merge, archiva con `/opsx:archive <change>`.
+4. Revisa el preview de Vercel de la rama y abre el PR **hacia `develop`** con la plantilla `.github/pull_request_template.md`, indicando el change.
+5. Tras el merge (que publica en producción), comprueba el sitio y archiva con `/opsx:archive <change>`.
 
 ## Ramas
 
