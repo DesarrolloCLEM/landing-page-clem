@@ -14,7 +14,7 @@ const outlineInverse =
 
 export function HomeHero() {
   return (
-    <section aria-labelledby="page-title" className="relative isolate overflow-hidden bg-navy">
+    <section aria-labelledby="page-title" className="relative isolate overflow-hidden bg-ink">
       {/* Starts 80px above the hero so the parallax never leaves a gap at the top. */}
       <div className="motion-parallax absolute inset-x-0 -top-20 bottom-0 -z-20">
         <Image
@@ -22,14 +22,20 @@ export function HomeHero() {
           alt={hero.image.alt}
           fill
           preload
-          sizes="100vw"
-          className="object-cover object-[70%_center]"
+          // The hero is taller than 16:9, so object-cover paints the photo wider than the
+          // viewport: below 1166px (656px tall × 1672/941) it needs at least 1166px of width.
+          sizes="(max-width: 1165px) 1166px, 100vw"
+          // High quality for the main photo; 90 must stay in images.qualities (next.config.ts).
+          quality={90}
+          className="object-cover object-[60%_center]"
         />
       </div>
-      {/* Keeps white text above 4.5:1 over any part of the photo. */}
+      {/* ink/75 is the minimum behind the text: the tagline (sky-accent) keeps 4.5:1 even over
+          white parts of the photo. On large screens it holds up to 65% of the width, where the
+          text and buttons end, and fades to the right to show the facade. */}
       <div
         aria-hidden="true"
-        className="absolute inset-0 -z-10 bg-navy/80 lg:bg-transparent lg:bg-linear-to-r lg:from-navy/95 lg:via-navy/80 lg:to-navy/20"
+        className="absolute inset-0 -z-10 bg-ink/75 lg:bg-transparent lg:bg-linear-to-r lg:from-ink/85 lg:via-ink/75 lg:via-65% lg:to-ink/10"
       />
       <Container className="motion-fade-out flex min-h-[32rem] flex-col justify-center gap-6 py-16 sm:min-h-[36rem] lg:py-24">
         <p className="font-heading text-sm font-bold tracking-widest text-sky-accent uppercase">

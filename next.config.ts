@@ -61,6 +61,10 @@ const securityHeaders = [
 const nextConfig: NextConfig = {
   cacheComponents: true,
   poweredByHeader: false,
+  images: {
+    // 75 is the default for every image; 90 is used only by the home hero photo.
+    qualities: [75, 90],
+  },
   // The legacy WordPress URLs end with a slash; keep the same format.
   trailingSlash: true,
   partialPrefetching: true,
