@@ -13,4 +13,4 @@ Errores recurrentes que revisar primero y falsos positivos ya descartados (con m
 
 ## Falsos positivos descartados
 
-- [Verificación de CSP y cabeceras](csp-headers-verification.md): `next start` no pone `headers()` en las redirecciones; el 404 de `/_vercel/insights/script.js` en local es normal.
+- [Verificación de CSP y cabeceras](csp-headers-verification.md): `next start` no pone `headers()` en las redirecciones (en Vercel sí, verificado); el 404 de `/_vercel/insights/script.js` en local es normal.
