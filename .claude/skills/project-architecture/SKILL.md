@@ -5,9 +5,9 @@ description: Reglas de arquitectura, organización por feature, idioma y Server/
 
 # Arquitectura del proyecto
 
-Next.js 16.4 (App Router, `cacheComponents`), React 19, Tailwind v4, TypeScript estricto, pnpm.
+Next.js 16.5 (App Router, `cacheComponents`), React 19, Tailwind v4, TypeScript estricto, pnpm.
 
-> Esta versión de Next tiene cambios importantes. Antes de usar una API de Next, lee la guía correspondiente en `node_modules/next/dist/docs/` (`01-app/01-getting-started/`, `01-app/02-guides/`, `01-app/03-api-reference/`).
+> Esta versión de Next tiene cambios importantes. Antes de usar una API de Next, lee la guía correspondiente en `node_modules/next/dist/docs/` (`app/getting-started/`, `app/guides/`, `app/api-reference/`; el índice completo está en `llms.txt`).
 
 ## Árbol
 

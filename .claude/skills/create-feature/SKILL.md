@@ -84,7 +84,7 @@ export default function SlugPage() {
 }
 ```
 
-Para rutas dinámicas, usa `generateStaticParams` y `generateMetadata`, y revisa `node_modules/next/dist/docs/01-app/03-api-reference/04-functions/` antes de escribirlas.
+Para rutas dinámicas, usa `generateStaticParams` y `generateMetadata`, y revisa `node_modules/next/dist/docs/app/api-reference/functions/` antes de escribirlas.
 
 ## 5. Checklist antes de cerrar
 
