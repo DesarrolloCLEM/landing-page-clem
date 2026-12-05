@@ -9,6 +9,8 @@ Errores recurrentes que revisar primero y falsos positivos ya descartados (con m
 - Imports entre features (los detecta `boundaries`, pero confirma con `pnpm lint`).
 - Al subir Next, probar `next dev` en una copia y revisar qué escribe en `AGENTS.md` (16.5 sincroniza bloques gestionados en cada arranque, salvo con `experimental.agentUpgrade: false`).
 
+- [Nitidez con fill + object-cover](image-sizes-object-cover.md): `sizes="100vw"` deja borroso el hero en móvil; comparar `w` pedido con el ancho pintado.
+
 ## Falsos positivos descartados
 
 - [Verificación de CSP y cabeceras](csp-headers-verification.md): `next start` no pone `headers()` en las redirecciones; el 404 de `/_vercel/insights/script.js` en local es normal.

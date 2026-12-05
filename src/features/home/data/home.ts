@@ -6,8 +6,8 @@ export const hero = {
   title: "Cuidamos de ti y de los que amas",
   subtitle: "Atención médica integral con calidad, calidez y confianza",
   image: {
-    src: "/images/services/cuidado-critico-2.webp",
-    alt: "Equipo médico de Clínica La Esperanza revisando la historia de un paciente",
+    src: "/images/home/fachada-jardin.webp",
+    alt: "Fachada de Clínica La Esperanza en Montería, con su jardín y fuente en la entrada",
   },
   actions: {
     appointment: { label: "Solicitar una cita", href: "/agenda/" },
