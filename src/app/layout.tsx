@@ -1,3 +1,4 @@
+import { Analytics } from "@vercel/analytics/next";
 import type { Metadata } from "next";
 
 import { bodyFont, headingFont } from "@/config/fonts";
@@ -34,6 +35,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
     <html lang="es-CO" className={cn(headingFont.variable, bodyFont.variable)}>
       <body suppressHydrationWarning className="flex min-h-dvh flex-col">
         {children}
+        <Analytics />
       </body>
     </html>
   );
