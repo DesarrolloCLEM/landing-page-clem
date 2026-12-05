@@ -37,6 +37,22 @@ El contexto y las reglas del proyecto para OpenSpec están en `openspec/config.y
 | `create-feature`       | Al agregar o ampliar una página o sección                               |
 | `create-ui-component`  | Al crear o cambiar componentes de `components/ui` o `components/layout` |
 | `git-workflow`         | Ramas, commits y pull requests                                          |
+| `folder-structure`     | Antes de crear, mover o renombrar archivos en cualquier parte del repo  |
+| `code-quality`         | Al escribir, refactorizar o revisar código de `src/`                    |
+| `security`             | Formularios, Server Actions, cabeceras, dependencias, entorno, datos    |
+
+## Equipo de agentes (`.claude/agents/`)
+
+`.claude/settings.json` arranca cada sesión con `orchestrator` como agente principal.
+
+| Agente         | Modelo | Rol                                                                  |
+| -------------- | ------ | -------------------------------------------------------------------- |
+| `orchestrator` | Opus   | Planifica, delega, integra y reporta. Lleva OpenSpec y git.          |
+| `explorer`     | Haiku  | Búsqueda de solo lectura: dónde está algo y cómo funciona.           |
+| `developer`    | Sonnet | Implementa encargos concretos; varios en paralelo si no se pisan.    |
+| `qa`           | Sonnet | Vigilante: revisa calidad, arquitectura, a11y y seguridad. No edita. |
+
+Cada agente guarda su memoria persistente en `.claude/agent-memory/<agente>/MEMORY.md` (versionada).
 
 ## Verificación
 
