@@ -32,6 +32,7 @@ Formato: `tipo(alcance): descripción`
 - **alcance** (opcional, kebab-case): la feature o área: `home`, `services`, `about`, `patients`, `ui`, `layout`, `theme`, `seo`, `deps`...
 - **descripción**: en **español**, verbo en presente de 3.ª persona (`agrega`, `corrige`, `actualiza`, `elimina`, `mueve`, `mejora`), sin punto final, máximo ~72 caracteres.
 - Cuerpo opcional en español explicando el *por qué*.
+- **Sin coautoría:** nunca agregues `Co-Authored-By` ni otras líneas de atribución a Claude o a una IA en commits ni en PRs (tampoco "Generated with Claude Code"). Decisión del usuario.
 
 | ✅ Válido | ❌ Rechazado | Motivo |
 |---|---|---|
