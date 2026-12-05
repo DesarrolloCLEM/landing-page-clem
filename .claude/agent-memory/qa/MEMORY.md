@@ -7,6 +7,8 @@ Errores recurrentes que revisar primero y falsos positivos ya descartados (con m
 - Datos personales en `console.*` dentro de Server Actions o de `src/lib/form-delivery.ts`.
 - `"use client"` en secciones completas en lugar de islas.
 - Imports entre features (los detecta `boundaries`, pero confirma con `pnpm lint`).
+- Al subir Next, probar `next dev` en una copia y revisar qué escribe en `AGENTS.md` (16.5 sincroniza bloques gestionados en cada arranque, salvo con `experimental.agentUpgrade: false`).
 
 ## Falsos positivos descartados
-- Al subir Next, probar `next dev` en una copia y revisar qué escribe en `AGENTS.md` (16.5 sincroniza bloques gestionados en cada arranque).
+
+- [Verificación de CSP y cabeceras](csp-headers-verification.md): `next start` no pone `headers()` en las redirecciones; el 404 de `/_vercel/insights/script.js` en local es normal.
