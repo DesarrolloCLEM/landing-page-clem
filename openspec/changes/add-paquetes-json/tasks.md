@@ -31,10 +31,10 @@
 
 ## 3. Navegación, enlaces y SEO
 
-- [ ] 3.1 Derivar los hijos de "Paquetes integrales" en `navigation.ts` desde `getPublishedPortfolios()` y eliminar `healthPackages` y `HealthPackage` de `site.ts`. Verificar que ninguna isla cliente importa valores, solo tipos, de `navigation.ts` (`grep`), y que el menú muestra los 10 enlaces internos.
-- [ ] 3.2 Ajustar el panel de submenú de `NavMenu`: más de 8 hijos → 2 o 3 columnas, alto máximo y scroll, siguiendo la skill `create-ui-component` (decisión 9). Verificar con 20 ítems simulados a 1280 × 720 que no se sale del viewport y que el orden de Tab es correcto. Verificar el menú móvil con los mismos 20.
-- [ ] 3.3 Actualizar `sitemap.ts`, `redirects.ts` (`/latidos-de-vida` y `/mujer-sana` hacia su página), `services/programs.ts` (`packageHref` interno, sin `external`, enlaces para los 7 chequeos y "Crecer Bien") y `services/catalog.ts` (decisión 10). Verificar con `pnpm check:redirects` y revisando `sitemap.xml` en el build.
-- [ ] 3.4 Commit: `feat(navegacion): deriva el menú, el sitemap y los enlaces de paquetes desde los JSON`.
+- [x] 3.1 Derivar los hijos de "Paquetes integrales" en `navigation.ts` desde `getPublishedPortfolios()` y eliminar `healthPackages` y `HealthPackage` de `site.ts`. Verificar que ninguna isla cliente importa valores, solo tipos, de `navigation.ts` (`grep`), y que el menú muestra los 10 enlaces internos.
+- [x] 3.2 Ajustar el panel de submenú de `NavMenu`: más de 8 hijos → 2 o 3 columnas, alto máximo y scroll, siguiendo la skill `create-ui-component` (decisión 9). Verificar con 20 ítems simulados a 1280 × 720 que no se sale del viewport y que el orden de Tab es correcto. Verificar el menú móvil con los mismos 20.
+- [x] 3.3 Actualizar `sitemap.ts`, `redirects.ts` (`/latidos-de-vida` y `/mujer-sana` hacia su página), `services/programs.ts` (`packageHref` interno, sin `external`, enlaces para los 7 chequeos y "Crecer Bien") y `services/catalog.ts` (decisión 10). Verificar con `pnpm check:redirects` y revisando `sitemap.xml` en el build.
+- [x] 3.4 Commit: `feat(navegacion): deriva el menú, el sitemap y los enlaces de paquetes desde los JSON`.
 
 ## 4. Animaciones de presentación
 

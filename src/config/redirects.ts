@@ -44,8 +44,8 @@ const pageRedirects: LegacyRedirect[] = [
   },
   // Institutional and packages.
   { source: "/p-infraestructura", destination: "/nueva-infraestructura/" },
-  { source: "/latidos-de-vida", destination: "/paquetes-integrales/" },
-  { source: "/mujer-sana", destination: "/paquetes-integrales/" },
+  { source: "/latidos-de-vida", destination: "/paquetes-integrales/latidos-de-vida/" },
+  { source: "/mujer-sana", destination: "/paquetes-integrales/mujer-sana/" },
   // Broken links of the legacy theme that people may still have saved.
   { source: "/contact", destination: "/contacto/" },
   { source: "/about-us", destination: "/sobre-nosotros/" },

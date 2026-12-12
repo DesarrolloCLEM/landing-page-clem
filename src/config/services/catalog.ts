@@ -89,7 +89,7 @@ const otherPages: Record<string, { title: string; summary: string }> = {
   },
   "/paquetes-integrales/": {
     title: "Paquetes integrales",
-    summary: "Chequeos y paquetes disponibles en AppCLEM.",
+    summary: "Portafolios de chequeos con sus paquetes y precios. Pide el tuyo por WhatsApp.",
   },
 };
 

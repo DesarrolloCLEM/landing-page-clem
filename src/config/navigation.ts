@@ -1,9 +1,10 @@
-import { healthPackages } from "./site";
+import { getPublishedPortfolios } from "./packages";
+import { packageHref } from "./packages/href";
 
 export type NavLink = {
   label: string;
   href: string;
-  /** Opens outside the site (AppCLEM, WhatsApp...). */
+  /** Opens outside the site (WhatsApp, redes...). */
   external?: boolean;
 };
 
@@ -48,7 +49,10 @@ export const mainNav: NavItem[] = [
     href: "/paquetes-integrales/",
     children: [
       { label: "Todos los paquetes", href: "/paquetes-integrales/" },
-      ...healthPackages.map((item) => ({ label: item.name, href: item.href, external: true })),
+      ...getPublishedPortfolios().map(({ name, slug }) => ({
+        label: name,
+        href: packageHref(slug),
+      })),
     ],
   },
   {

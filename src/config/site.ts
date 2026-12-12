@@ -90,35 +90,3 @@ export const externalLinks = {
   googlePlay: "https://play.google.com/store/apps/details?id=com.clem.app_clem",
   appStore: "https://apps.apple.com/us/app/appclem/id6752122596",
 } as const;
-
-export type HealthPackage = {
-  slug: string;
-  name: string;
-  description: string;
-  href: string;
-};
-
-// TODO(clinica): replace the descriptions with the official ones from AppCLEM.
-export const healthPackages: HealthPackage[] = [
-  {
-    slug: "latidos-de-vida",
-    name: "Latidos de vida",
-    description:
-      "Paquete de valoración cardiovascular para conocer el estado de tu corazón y prevenir complicaciones.",
-    href: `${appClemBase}/paquetes-latidos-de-vida`,
-  },
-  {
-    slug: "mujer-sana",
-    name: "Mujer Sana",
-    description:
-      "Chequeo integral de la salud de la mujer con exámenes y valoraciones para cada etapa de la vida.",
-    href: `${appClemBase}/mujer-sana`,
-  },
-  {
-    slug: "listo-para-entrenar",
-    name: "Listo para entrenar",
-    description:
-      "Valoración médica para iniciar o retomar la actividad física de forma segura y con orientación profesional.",
-    href: `${appClemBase}/listo-para-entrenar`,
-  },
-];

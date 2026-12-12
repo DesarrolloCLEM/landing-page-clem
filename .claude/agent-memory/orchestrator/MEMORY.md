@@ -11,3 +11,8 @@
 ## Preferencias de trabajo
 
 ## Lecciones de delegación
+
+- Capturas: pedir viewport de alto real + scroll real; la captura de página completa deja opacity 0 por `motion-stagger`/`view()` (falso hueco en blanco).
+- Al sobrescribir colores de `buttonVariants`, sobrescribir también `hover:bg-*` (si no, sobrevive `hover:bg-primary-dark` y rompe contraste).
+- Builds en paralelo: un solo `.next` por árbol; el segundo developer va con `isolation: "worktree"`.
+- El scratchpad se borra entre días: no dejar ahí nada que el usuario necesite volver a abrir.
