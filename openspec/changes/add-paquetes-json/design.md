@@ -139,7 +139,7 @@ index.ts                       # exporta PackagesIndexPage, PortfolioPage
 
 - Rutas:
   - `src/app/(site)/paquetes-integrales/page.tsx` renderiza `<PackagesIndexPage />`.
-  - `src/app/(site)/paquetes-integrales/[slug]/page.tsx` define `generateStaticParams` desde `getPublishedPortfolios()`, `dynamicParams = false`, `generateMetadata` y llama a `notFound()`. Antes hay que consultar la guía de rutas dinámicas y metadata de Next 16.5 en `node_modules/next/dist/docs/`, porque los `params` son una Promise.
+  - `src/app/(site)/paquetes-integrales/[slug]/page.tsx` define `generateStaticParams` desde `getPublishedPortfolios()`, `ensureStatic = "navigation"` (en Next 16.5, `dynamicParams` no está disponible con Cache Components; un slug desconocido cae en `notFound()`), `generateMetadata` y llama a `notFound()`. Antes hay que consultar la guía de rutas dinámicas y metadata de Next 16.5 en `node_modules/next/dist/docs/`, porque los `params` son una Promise.
 - Se elimina `PackagesPage` de `app-clem` y su texto `packagesPage` en `data/app-clem.ts`.
 
 ### 7. Diseño visual de la página de portafolio ("presentación")

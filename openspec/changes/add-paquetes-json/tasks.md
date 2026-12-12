@@ -21,13 +21,13 @@
 
 ## 2. Páginas de paquetes
 
-- [ ] 2.1 Agregar a `globals.css` los tokens `--color-pkg-<tema>`, `-soft` e `-ink` para los 10 temas y las clases `pkg-theme-<tema>` que reasignan `--pkg-accent`, `--pkg-soft` e `--pkg-ink` (decisión 5). Verificar el contraste AA de cada par texto/fondo usado con el script o la herramienta de contraste del proyecto.
-- [ ] 2.2 Crear la feature `src/features/packages/` con `format-price`, `whatsapp-href`, `packages-copy` e `index.ts` (decisión 6). Verificar que `formatPrice(1000000)` devuelve `"$1.000.000"`, que `formatPrice(null)` devuelve `"Precio a consultar"` y que el href de WhatsApp lleva el mensaje codificado.
-- [ ] 2.3 Crear `PortfolioHero`, `ThemeDecor`, `PackageSlide`, `PackageCta` y `PortfolioPage` según la decisión 7: un `h1`, un `h2` por paquete, la barra de anclas, el "Incluye todo lo de X, más:", el cierre con otros portafolios y la nota de precios. Verificar a 375, 768 y 1440 px que la página se ve completa sin `heroImage`.
-- [ ] 2.4 Agregar el botón "Descargar portafolio (PDF)" en el hero, en el cierre y en la tarjeta, reutilizando o extendiendo `DocumentLink` (decisión 12). Verificar que descarga con el nombre `clinica-la-esperanza-<slug>.pdf`, que el nombre accesible incluye "PDF" y el tamaño, y que sin `brochure` no aparece.
-- [ ] 2.5 Crear `PortfolioCard` y `PackagesIndexPage`. Reescribir `src/app/(site)/paquetes-integrales/page.tsx` y crear `[slug]/page.tsx` con `generateStaticParams`, `dynamicParams = false`, `generateMetadata` (canonical y og:image desde `shareImage`) y `notFound()`. Verificar en la salida de `pnpm build` que se prerenderizan las 10 rutas y que `/paquetes-integrales/no-existe/` da 404.
-- [ ] 2.6 Eliminar `PackagesPage` y `packagesPage` de la feature `app-clem` y actualizar su `index.ts`. Verificar con `pnpm lint` que no quedan importaciones rotas.
-- [ ] 2.7 Commit: `feat(paquetes): agrega índice y páginas de portafolio con CTA de WhatsApp`.
+- [x] 2.1 Agregar a `globals.css` los tokens `--color-pkg-<tema>`, `-soft` e `-ink` para los 10 temas y las clases `pkg-theme-<tema>` que reasignan `--pkg-accent`, `--pkg-soft` e `--pkg-ink` (decisión 5). Verificar el contraste AA de cada par texto/fondo usado con el script o la herramienta de contraste del proyecto.
+- [x] 2.2 Crear la feature `src/features/packages/` con `format-price`, `whatsapp-href`, `packages-copy` e `index.ts` (decisión 6). Verificar que `formatPrice(1000000)` devuelve `"$1.000.000"`, que `formatPrice(null)` devuelve `"Precio a consultar"` y que el href de WhatsApp lleva el mensaje codificado.
+- [x] 2.3 Crear `PortfolioHero`, `ThemeDecor`, `PackageSlide`, `PackageCta` y `PortfolioPage` según la decisión 7: un `h1`, un `h2` por paquete, la barra de anclas, el "Incluye todo lo de X, más:", el cierre con otros portafolios y la nota de precios. Verificar a 375, 768 y 1440 px que la página se ve completa sin `heroImage`.
+- [x] 2.4 Agregar el botón "Descargar portafolio (PDF)" en el hero, en el cierre y en la tarjeta, reutilizando o extendiendo `DocumentLink` (decisión 12). Verificar que descarga con el nombre `clinica-la-esperanza-<slug>.pdf`, que el nombre accesible incluye "PDF" y el tamaño, y que sin `brochure` no aparece.
+- [x] 2.5 Crear `PortfolioCard` y `PackagesIndexPage`. Reescribir `src/app/(site)/paquetes-integrales/page.tsx` y crear `[slug]/page.tsx` con `generateStaticParams`, `ensureStatic = "navigation"` (`dynamicParams` no es compatible con Cache Components), `generateMetadata` (canonical y og:image desde `shareImage`) y `notFound()`. Verificar en la salida de `pnpm build` que se prerenderizan las 10 rutas y que `/paquetes-integrales/no-existe/` da 404.
+- [x] 2.6 Eliminar `PackagesPage` y `packagesPage` de la feature `app-clem` y actualizar su `index.ts`. Verificar con `pnpm lint` que no quedan importaciones rotas.
+- [x] 2.7 Commit: `feat(paquetes): agrega índice y páginas de portafolio con CTA de WhatsApp`.
 
 ## 3. Navegación, enlaces y SEO
 

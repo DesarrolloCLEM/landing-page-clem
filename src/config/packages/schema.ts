@@ -58,7 +58,7 @@ const localImage = z
     src: z
       .string()
       .regex(
-        /^\/images\/[\w\-/]+\.(webp|jpg|jpeg|png|avif)$/,
+        /^\/images\/(?:[\w-]+\/)*[\w-]+\.(webp|jpg|jpeg|png|avif)$/,
         "Debe ser una ruta local que empiece por /images/ (no se aceptan URLs externas).",
       )
       .describe("Ruta local de la imagen dentro de public/, por ejemplo /images/paquetes/x.webp."),
@@ -108,6 +108,10 @@ export const portfolioSchema = z
   .strictObject({
     $schema: z
       .string()
+      .regex(
+        /^(\.\.\/)+portfolio\.schema\.json$/,
+        "Debe ser la ruta relativa a portfolio.schema.json.",
+      )
       .optional()
       .describe("Ruta al JSON Schema, para validación y autocompletado en el editor."),
     schemaVersion: z.literal(PORTFOLIO_SCHEMA_VERSION).describe("Versión del esquema. Debe ser 1."),

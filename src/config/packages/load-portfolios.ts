@@ -79,9 +79,13 @@ let cache: Portfolio[] | undefined;
 
 /** Portafolios publicados, ordenados por `order` y luego por nombre. Se lee una vez por proceso. */
 export function loadPublishedPortfolios(): Portfolio[] {
-  cache ??= readPortfolioFiles()
-    .map(({ portfolio }) => portfolio)
-    .filter((portfolio) => portfolio.published)
-    .sort((a, b) => a.order - b.order || a.name.localeCompare(b.name, "es"));
+  const compute = () =>
+    readPortfolioFiles()
+      .map(({ portfolio }) => portfolio)
+      .filter((portfolio) => portfolio.published)
+      .sort((a, b) => a.order - b.order || a.name.localeCompare(b.name, "es"));
+  // En desarrollo no se memoiza, para ver las ediciones de los JSON sin reiniciar.
+  if (process.env.NODE_ENV === "development") return compute();
+  cache ??= compute();
   return cache;
 }

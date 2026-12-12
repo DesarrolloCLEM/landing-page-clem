@@ -51,6 +51,43 @@
   --color-emergency-strong: #d0101c;
   --color-emergency-50: #feeceb;
 
+  /*
+   * Package portfolio themes (openspec/changes/add-paquetes-json): accent, soft background
+   * and ink (text on the accent). Contrast: ink on accent >= 5.1:1 and navy on soft >= 12.9:1 in
+   * every theme. The accent never carries text by itself (it is 2.0-4.5:1 on soft): it fills
+   * pills, icon discs and shapes, and the text on them uses the -ink color.
+   */
+  --color-pkg-coral: #f26b1d;
+  --color-pkg-coral-soft: #fff0e6;
+  --color-pkg-coral-ink: #091f5b;
+  --color-pkg-sky: #4a6f94;
+  --color-pkg-sky-soft: #e6eef5;
+  --color-pkg-sky-ink: #ffffff;
+  --color-pkg-rose: #d6336c;
+  --color-pkg-rose-soft: #fde8f0;
+  --color-pkg-rose-ink: #ffffff;
+  --color-pkg-lavender: #4b68c8;
+  --color-pkg-lavender-soft: #e8edfb;
+  --color-pkg-lavender-ink: #ffffff;
+  --color-pkg-sand: #7a6c58;
+  --color-pkg-sand-soft: #f1ece4;
+  --color-pkg-sand-ink: #ffffff;
+  --color-pkg-teal: #2bb3d9;
+  --color-pkg-teal-soft: #e3f6fc;
+  --color-pkg-teal-ink: #091f5b;
+  --color-pkg-crimson: #c1121f;
+  --color-pkg-crimson-soft: #fdeaea;
+  --color-pkg-crimson-ink: #ffffff;
+  --color-pkg-navy: #1b3a8a;
+  --color-pkg-navy-soft: #e6ebf7;
+  --color-pkg-navy-ink: #ffffff;
+  --color-pkg-lime: #7bc043;
+  --color-pkg-lime-soft: #eef7e2;
+  --color-pkg-lime-ink: #091f5b;
+  --color-pkg-gold: #d9a521;
+  --color-pkg-gold-soft: #fbf3de;
+  --color-pkg-gold-ink: #091f5b;
+
   --color-ink: #1f242e;
   --color-ink-muted: #4b5563;
   /* Bone of the manual. */
@@ -123,6 +160,58 @@
   :focus-visible {
     @apply outline-2 outline-offset-2 outline-primary;
   }
+}
+
+/* Portfolio themes: the feature applies one class and its components read these variables. */
+.pkg-theme-coral {
+  --pkg-accent: var(--color-pkg-coral);
+  --pkg-soft: var(--color-pkg-coral-soft);
+  --pkg-ink: var(--color-pkg-coral-ink);
+}
+.pkg-theme-sky {
+  --pkg-accent: var(--color-pkg-sky);
+  --pkg-soft: var(--color-pkg-sky-soft);
+  --pkg-ink: var(--color-pkg-sky-ink);
+}
+.pkg-theme-rose {
+  --pkg-accent: var(--color-pkg-rose);
+  --pkg-soft: var(--color-pkg-rose-soft);
+  --pkg-ink: var(--color-pkg-rose-ink);
+}
+.pkg-theme-lavender {
+  --pkg-accent: var(--color-pkg-lavender);
+  --pkg-soft: var(--color-pkg-lavender-soft);
+  --pkg-ink: var(--color-pkg-lavender-ink);
+}
+.pkg-theme-sand {
+  --pkg-accent: var(--color-pkg-sand);
+  --pkg-soft: var(--color-pkg-sand-soft);
+  --pkg-ink: var(--color-pkg-sand-ink);
+}
+.pkg-theme-teal {
+  --pkg-accent: var(--color-pkg-teal);
+  --pkg-soft: var(--color-pkg-teal-soft);
+  --pkg-ink: var(--color-pkg-teal-ink);
+}
+.pkg-theme-crimson {
+  --pkg-accent: var(--color-pkg-crimson);
+  --pkg-soft: var(--color-pkg-crimson-soft);
+  --pkg-ink: var(--color-pkg-crimson-ink);
+}
+.pkg-theme-navy {
+  --pkg-accent: var(--color-pkg-navy);
+  --pkg-soft: var(--color-pkg-navy-soft);
+  --pkg-ink: var(--color-pkg-navy-ink);
+}
+.pkg-theme-lime {
+  --pkg-accent: var(--color-pkg-lime);
+  --pkg-soft: var(--color-pkg-lime-soft);
+  --pkg-ink: var(--color-pkg-lime-ink);
+}
+.pkg-theme-gold {
+  --pkg-accent: var(--color-pkg-gold);
+  --pkg-soft: var(--color-pkg-gold-soft);
+  --pkg-ink: var(--color-pkg-gold-ink);
 }
 
 /*

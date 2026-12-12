@@ -4,7 +4,8 @@
   "properties": {
     "$schema": {
       "description": "Ruta al JSON Schema, para validación y autocompletado en el editor.",
-      "type": "string"
+      "type": "string",
+      "pattern": "^(\\.\\.\\/)+portfolio\\.schema\\.json$"
     },
     "schemaVersion": {
       "type": "number",
@@ -118,7 +119,7 @@
       "properties": {
         "src": {
           "type": "string",
-          "pattern": "^\\/images\\/[\\w\\-/]+\\.(webp|jpg|jpeg|png|avif)$",
+          "pattern": "^\\/images\\/(?:[\\w-]+\\/)*[\\w-]+\\.(webp|jpg|jpeg|png|avif)$",
           "description": "Ruta local de la imagen dentro de public/, por ejemplo /images/paquetes/x.webp."
         },
         "alt": {
@@ -140,7 +141,7 @@
       "properties": {
         "src": {
           "type": "string",
-          "pattern": "^\\/images\\/[\\w\\-/]+\\.(webp|jpg|jpeg|png|avif)$",
+          "pattern": "^\\/images\\/(?:[\\w-]+\\/)*[\\w-]+\\.(webp|jpg|jpeg|png|avif)$",
           "description": "Ruta local de la imagen dentro de public/, por ejemplo /images/paquetes/x.webp."
         },
         "alt": {
