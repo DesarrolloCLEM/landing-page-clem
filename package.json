@@ -10,7 +10,8 @@
     "format": "prettier --write .",
     "format:check": "prettier --check .",
     "prepare": "husky",
-    "check:redirects": "node scripts/check-redirects.mjs"
+    "check:redirects": "node scripts/check-redirects.mjs",
+    "packages:schema": "node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON scripts/generate-packages-schema.mjs"
   },
   "dependencies": {
     "@vercel/analytics": "^2.0.1",
@@ -20,7 +21,8 @@
     "next": "16.5.0",
     "react": "19.3.0",
     "react-dom": "19.3.0",
-    "tailwind-merge": "^3.7.0"
+    "tailwind-merge": "^3.7.0",
+    "zod": "4.6.7"
   },
   "devDependencies": {
     "@commitlint/cli": "^21.2.4",

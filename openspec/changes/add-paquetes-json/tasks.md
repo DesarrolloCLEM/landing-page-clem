@@ -4,20 +4,20 @@
 
 ## 1. Estándar de datos y contenido
 
-- [ ] 1.1 Agregar `zod` (v4, versión exacta) con `pnpm add`. Verificar que `pnpm install --frozen-lockfile` pasa y que `pnpm audit --prod` no reporta vulnerabilidades altas ni críticas.
-- [ ] 1.2 Crear `src/config/packages/schema.ts` con `portfolioSchema`, `packageSchema`, los enums de tema e ícono, `localImage`, `PORTFOLIO_SCHEMA_VERSION = 1`, descripciones `.describe()` en español y las validaciones cruzadas (ids únicos e `includes` existente) (decisión 3). Verificar con un JSON de prueba temporal que se rechazan un campo desconocido, una imagen `https://…` y un `includes` inexistente.
-- [ ] 1.3 Crear `src/config/packages/load-portfolios.ts` (`server-only`; descubre, valida, detecta slugs duplicados, filtra `published` y ordena) e `index.ts` con `getPublishedPortfolios()`, `getPortfolio(slug)`, `packageHref(slug)` y los tipos inferidos (decisión 2). Antes, consultar en `node_modules/next/dist/docs/` si la E/S durante el prerender con `cacheComponents` requiere `"use cache"`. Verificar que un JSON inválido hace fallar `pnpm build` con un mensaje que incluye el archivo y la ruta del campo.
-- [ ] 1.4 Crear `scripts/generate-packages-schema.mjs` y el script `packages:schema` en `package.json`. Generar `src/config/packages/portfolio.schema.json` (decisión 4). Verificar que el archivo existe, que contiene las descripciones en español y que VS Code autocompleta un JSON que lo referencia con `$schema`.
-- [ ] 1.5 Cargar los 10 portafolios en `src/config/packages/portfolios/*.json` a partir del documento: bienestar-digestivo, crecer-bien, nace-con-esperanza, bienestar-urologico, embarazo-seguro, latidos-de-vida, mujer-sana, chequeo-ejecutivo, listo-para-entrenar y esperando-juntos.
+- [x] 1.1 Agregar `zod` (v4, versión exacta) con `pnpm add`. Verificar que `pnpm install --frozen-lockfile` pasa y que `pnpm audit --prod` no reporta vulnerabilidades altas ni críticas.
+- [x] 1.2 Crear `src/config/packages/schema.ts` con `portfolioSchema`, `packageSchema`, los enums de tema e ícono, `localImage`, `PORTFOLIO_SCHEMA_VERSION = 1`, descripciones `.describe()` en español y las validaciones cruzadas (ids únicos e `includes` existente) (decisión 3). Verificar con un JSON de prueba temporal que se rechazan un campo desconocido, una imagen `https://…` y un `includes` inexistente.
+- [x] 1.3 Crear `src/config/packages/load-portfolios.ts` (`server-only`; descubre, valida, detecta slugs duplicados, filtra `published` y ordena) e `index.ts` con `getPublishedPortfolios()`, `getPortfolio(slug)`, `packageHref(slug)` y los tipos inferidos (decisión 2). Antes, consultar en `node_modules/next/dist/docs/` si la E/S durante el prerender con `cacheComponents` requiere `"use cache"`. Verificar que un JSON inválido hace fallar `pnpm build` con un mensaje que incluye el archivo y la ruta del campo.
+- [x] 1.4 Crear `scripts/generate-packages-schema.mjs` y el script `packages:schema` en `package.json`. Generar `src/config/packages/portfolio.schema.json` (decisión 4). Verificar que el archivo existe, que contiene las descripciones en español y que VS Code autocompleta un JSON que lo referencia con `$schema`.
+- [x] 1.5 Cargar los 10 portafolios en `src/config/packages/portfolios/*.json` a partir del documento: bienestar-digestivo, crecer-bien, nace-con-esperanza, bienestar-urologico, embarazo-seguro, latidos-de-vida, mujer-sana, chequeo-ejecutivo, listo-para-entrenar y esperando-juntos.
   - Precios como enteros COP.
   - `null` en "Inicio seguro".
   - `includes` en Bienestar Integral → Esencial, Activo → Esencial y Élite → Activo.
   - Textos limpiados de errores de tipeo evidentes, sin alterar el sentido.
   - Las dudas de contenido van a `src/config/packages/CONTENT-TODO.md`.
   - Verificar que `pnpm build` valida los 10 sin errores.
-- [ ] 1.6 Convertir las 6 portadas a WebP de 1200 × 675 y ≤ 200 KB en `public/images/paquetes/<slug>-portada.webp` y referenciarlas como `shareImage`. Guardar los PNG originales en `assets/paquetes/`. Verificar los tamaños con `ls -l`.
-- [ ] 1.7 Exportar los 10 diseños de Canva a PDF (con el MCP de Canva si está conectado; si no, los exporta el usuario) en `public/documents/paquetes/<slug>.pdf`, con ≤ 5 MB cada uno y los metadatos personales limpiados. Agregar `brochure` a cada JSON y la validación de existencia en el cargador. Verificar que un `brochure` con una ruta inexistente hace fallar el build y que los 10 PDFs pesan ≤ 5 MB (`ls -l`).
-- [ ] 1.8 Commit: `feat(paquetes): agrega estándar JSON validado y los 10 portafolios`.
+- [x] 1.6 Convertir las 6 portadas a WebP de 1200 × 675 y ≤ 200 KB en `public/images/paquetes/<slug>-portada.webp` y referenciarlas como `shareImage`. Guardar los PNG originales en `assets/paquetes/`. Verificar los tamaños con `ls -l`.
+- [ ] 1.7 Exportar los 10 diseños de Canva a PDF (con el MCP de Canva si está conectado; si no, los exporta el usuario) en `public/documentos/paquetes/<slug>.pdf`, con ≤ 5 MB cada uno y los metadatos personales limpiados. Agregar `brochure` a cada JSON y la validación de existencia en el cargador. Verificar que un `brochure` con una ruta inexistente hace fallar el build y que los 10 PDFs pesan ≤ 5 MB (`ls -l`).
+- [x] 1.8 Commit: `feat(paquetes): agrega estándar JSON validado y los 10 portafolios`.
 
 ## 2. Páginas de paquetes
 

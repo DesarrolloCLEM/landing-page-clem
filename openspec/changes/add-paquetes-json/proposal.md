@@ -46,7 +46,7 @@ El menú "Paquetes integrales" hoy muestra 3 enlaces fijos en código (`healthPa
   - `src/config/packages/` (nueva): esquema, cargador y JSON.
   - `navigation.ts`, `site.ts`, `redirects.ts`, `services/programs.ts`, `services/catalog.ts`.
 - **Componentes:** `components/layout/nav-menu.tsx` y `mobile-nav.tsx` (submenú en columnas o con scroll), estilos y tokens en `globals.css`.
-- **Público:** `public/documents/paquetes/` con los folletos PDF, y `public/images/paquetes/` con las portadas (para og:image) y las fotos limpias del hero cuando la clínica las exporte de Canva.
+- **Público:** `public/documentos/paquetes/` con los folletos PDF, y `public/images/paquetes/` con las portadas (para og:image) y las fotos limpias del hero cuando la clínica las exporte de Canva.
 - **Dependencias:** `zod`. Pasa por revisión de seguridad.
 - **Scripts:** `scripts/generate-packages-schema.mjs` y la entrada `packages:schema` en `package.json`.
 

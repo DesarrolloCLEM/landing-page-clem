@@ -93,7 +93,7 @@ portfolioSchema = z.strictObject({
   $schema?: string, schemaVersion: z.literal(1), slug: kebab, published: boolean, order: int,
   name, tagline, description, theme, highlights?: array(1..4) of { icon, label },
   heroImage?: localImage, shareImage?: localImage,
-  brochure?: z.strictObject({ src: z.string().regex(/^\/documents\/paquetes\/[a-z0-9-]+\.pdf$/), sizeBytes: z.number().int().positive() }),
+  brochure?: z.strictObject({ src: z.string().regex(/^\/documentos\/paquetes\/[a-z0-9-]+\.pdf$/), sizeBytes: z.number().int().positive() }),
   packages: array(min 1) of packageSchema
 })
 ```
@@ -203,7 +203,7 @@ Restricciones:
 - **Fuente:** el diseño de Canva de cada portafolio (los 10 links del documento), exportado como PDF.
   - Con el MCP de Canva conectado, el orquestador exporta los PDFs.
   - Sin el MCP, el usuario los exporta a mano.
-  - El PDF se guarda en `public/documents/paquetes/<slug>.pdf`, con un objetivo de ≤ 5 MB (se usa la calidad "estándar" de Canva o se comprime).
+  - El PDF se guarda en `public/documentos/paquetes/<slug>.pdf`, con un objetivo de ≤ 5 MB (se usa la calidad "estándar" de Canva o se comprime).
 - **El JSON referencia el PDF** con `brochure: { src, sizeBytes }`.
   - El cargador verifica en build que el archivo exista con `fs.stat`.
   - Si el valor de `sizeBytes` no coincide con el archivo real, emite una advertencia, no un error, para no romper el build por una recompresión.

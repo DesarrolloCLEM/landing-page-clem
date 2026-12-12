@@ -92,7 +92,7 @@ El repositorio SHALL incluir un archivo JSON Schema generado a partir del mismo 
 
 ### Requirement: Contenido seguro
 
-Los textos de los JSON SHALL tratarse como texto plano: nunca se interpretan como HTML. Las rutas de imagen SHALL ser rutas locales del sitio, que empiezan por `/images/`, y la ruta del folleto SHALL ser local, empezar por `/documents/paquetes/` y terminar en `.pdf`. Las URLs absolutas o de otros dominios SHALL rechazarse.
+Los textos de los JSON SHALL tratarse como texto plano: nunca se interpretan como HTML. Las rutas de imagen SHALL ser rutas locales del sitio, que empiezan por `/images/`, y la ruta del folleto SHALL ser local, empezar por `/documentos/paquetes/` y terminar en `.pdf`. Las URLs absolutas o de otros dominios SHALL rechazarse.
 
 #### Scenario: Texto con etiquetas HTML
 

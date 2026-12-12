@@ -1,0 +1,126 @@
+{
+  "$schema": "../portfolio.schema.json",
+  "schemaVersion": 1,
+  "slug": "embarazo-seguro",
+  "published": true,
+  "order": 5,
+  "name": "Embarazo Seguro",
+  "tagline": "Porque cuidarte hoy es cuidar su futuro",
+  "description": "Un paquete para cada trimestre del embarazo, con controles, laboratorios y ecografías para acompañar a la gestante y al bebé.",
+  "theme": "sand",
+  "highlights": [
+    {
+      "icon": "calendar-heart",
+      "label": "Inicio seguro"
+    },
+    {
+      "icon": "scan-line",
+      "label": "Control avanzado"
+    },
+    {
+      "icon": "heart",
+      "label": "Últimos cuidados"
+    }
+  ],
+  "shareImage": {
+    "src": "/images/paquetes/embarazo-seguro-portada.webp",
+    "alt": "Portada del portafolio Embarazo Seguro de Clínica La Esperanza"
+  },
+  "packages": [
+    {
+      "id": "inicio-seguro",
+      "name": "Inicio seguro",
+      "audience": "Primer trimestre (0 a 13 semanas)",
+      "price": null,
+      "description": "Diseñado para acompañar a la gestante en la etapa inicial del embarazo, donde se confirma la gestación, se identifican riesgos tempranos y se establecen las bases para un desarrollo saludable.",
+      "items": [
+        {
+          "title": "Consulta gineco-obstétrica"
+        },
+        {
+          "title": "Laboratorios prenatales iniciales",
+          "detail": "Hemograma, glicemia basal, grupo sanguíneo y RH."
+        },
+        {
+          "title": "Estudios de orina",
+          "detail": "Parcial de orina y urocultivo."
+        },
+        {
+          "title": "Tamizaje de infecciones",
+          "detail": "VIH, sífilis (VDRL), hepatitis B y toxoplasmosis."
+        }
+      ]
+    },
+    {
+      "id": "control-avanzado",
+      "name": "Control avanzado",
+      "audience": "Segundo trimestre (14 a 27 semanas)",
+      "price": 800000,
+      "items": [
+        {
+          "title": "Consulta gineco-obstétrica",
+          "detail": "Seguimiento médico del embarazo."
+        },
+        {
+          "title": "Ecografía morfológica 2D–3D–4D en alta definición",
+          "detail": "Evaluación detallada de la anatomía fetal."
+        },
+        {
+          "title": "Doppler materno–fetal",
+          "detail": "Valoración del flujo sanguíneo materno y fetal."
+        },
+        {
+          "title": "Imágenes HD del bebé",
+          "detail": "Imágenes de alta definición del bebé."
+        },
+        {
+          "title": "Prueba de glucosa",
+          "detail": "Detección de alteraciones en el azúcar."
+        },
+        {
+          "title": "Control y registro de presión arterial"
+        },
+        {
+          "title": "Perfil de riesgo materno–fetal",
+          "detail": "Seguimiento del desarrollo del bebé."
+        },
+        {
+          "title": "Evaluación de placenta y cordón umbilical",
+          "detail": "Revisión de estructuras que nutren al bebé."
+        }
+      ]
+    },
+    {
+      "id": "ultimos-cuidados",
+      "name": "Últimos cuidados",
+      "audience": "Tercer trimestre (28 semanas en adelante)",
+      "price": 1000000,
+      "items": [
+        {
+          "title": "Consulta gineco-obstétrica",
+          "detail": "Control médico del embarazo."
+        },
+        {
+          "title": "Ecografía de crecimiento y bienestar fetal",
+          "detail": "Evaluación del desarrollo y bienestar del bebé."
+        },
+        {
+          "title": "Ecografía 3D–4D (rasgos y movimientos)",
+          "detail": "Visualización detallada de rasgos y movimientos del bebé."
+        },
+        {
+          "title": "Doppler de control avanzado",
+          "detail": "Evaluación de la circulación materno-fetal."
+        },
+        {
+          "title": "Monitoreo fetal (si aplica)",
+          "detail": "Registro del bienestar y actividad fetal."
+        },
+        {
+          "title": "Evaluación de líquido amniótico",
+          "detail": "Valoración del nivel de líquido que protege al bebé."
+        }
+      ]
+    }
+  ]
+}
