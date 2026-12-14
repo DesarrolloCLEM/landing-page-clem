@@ -5,6 +5,7 @@
 ## Decisiones del usuario
 
 - 2026-12-05: Equipo de agentes creado. El orquestador (Opus) es el hilo principal y delega en explorer (Haiku), developer (Sonnet) y qa (Sonnet). Sin merges ni push forzado.
+- [Servicios por área](project_servicios_por_area.md): 2026-12-14, 9 áreas en portafolio y sitio; ítems sin página → más cercana; apilada sobre paquetes
 
 - [Paquetes desde JSON](project_paquetes_json.md): 2026-12-05, 10 portafolios en JSON+Zod, página c/u, crecerá, panel futuro, CTA WhatsApp
 
