@@ -1,9 +1,11 @@
 import Image from "next/image";
+import { ViewTransition } from "react";
 
 import { Container } from "@/components/layout";
 import { Breadcrumbs, buttonVariants, Heading, Text } from "@/components/ui";
-import type { Portfolio } from "@/config/packages";
+import { packageHref, type Portfolio } from "@/config/packages";
 import { cn } from "@/lib/cn";
+import { transitionName } from "@/lib/transition-name";
 
 import { packagesCopy } from "../data/packages-copy";
 import { formatPrice } from "../lib/format-price";
@@ -113,45 +115,54 @@ export function PortfolioHero({ portfolio }: { portfolio: Portfolio }) {
           </div>
         </div>
 
-        <div
-          className={cn(
-            "pkg-visual relative aspect-[4/3] w-full overflow-hidden bg-(--pkg-accent) lg:aspect-square",
-            "rounded-tl-[4rem] rounded-tr-3xl rounded-br-[4rem] rounded-bl-3xl shadow-card",
-          )}
+        <ViewTransition
+          name={transitionName(packageHref(portfolio.slug))}
+          share="auto"
+          default="none"
         >
-          {heroImage ? (
-            <Image
-              src={heroImage.src}
-              alt={heroImage.alt}
-              fill
-              preload
-              sizes="(min-width: 1024px) 45vw, 100vw"
-              className="pkg-kenburns object-cover"
-            />
-          ) : (
-            <>
-              <ThemeDecor theme={portfolio.theme} />
-              <span
-                aria-hidden="true"
-                className="absolute top-1/2 left-1/2 inline-flex size-32 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full bg-white text-navy shadow-card sm:size-40 [&_svg]:size-14 sm:[&_svg]:size-16"
-              >
-                <CoverIcon />
-              </span>
-            </>
-          )}
-          <p className="absolute bottom-4 left-4 rounded-2xl bg-white px-4 py-2 text-sm text-ink shadow-card">
-            <span className="font-bold text-navy">
-              {packages.length}{" "}
-              {packages.length === 1 ? packagesCopy.card.packageOne : packagesCopy.card.packageMany}
-            </span>
-            {from !== null && (
+          <div
+            className={cn(
+              "pkg-visual relative aspect-[4/3] w-full overflow-hidden bg-(--pkg-accent) lg:aspect-square",
+              "rounded-tl-[4rem] rounded-tr-3xl rounded-br-[4rem] rounded-bl-3xl shadow-card",
+            )}
+          >
+            {heroImage ? (
+              <Image
+                src={heroImage.src}
+                alt={heroImage.alt}
+                fill
+                preload
+                sizes="(min-width: 1024px) 45vw, 100vw"
+                className="pkg-kenburns object-cover"
+              />
+            ) : (
               <>
-                {" · "}
-                {packagesCopy.hero.priceFrom} <span className="font-bold">{formatPrice(from)}</span>
+                <ThemeDecor theme={portfolio.theme} className="pkg-kenburns" />
+                <span
+                  aria-hidden="true"
+                  className="absolute top-1/2 left-1/2 inline-flex size-32 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full bg-white text-navy shadow-card sm:size-40 [&_svg]:size-14 sm:[&_svg]:size-16"
+                >
+                  <CoverIcon />
+                </span>
               </>
             )}
-          </p>
-        </div>
+            <p className="absolute bottom-4 left-4 rounded-2xl bg-white px-4 py-2 text-sm text-ink shadow-card">
+              <span className="font-bold text-navy">
+                {packages.length}{" "}
+                {packages.length === 1
+                  ? packagesCopy.card.packageOne
+                  : packagesCopy.card.packageMany}
+              </span>
+              {from !== null && (
+                <>
+                  {" · "}
+                  {packagesCopy.hero.priceFrom}{" "}
+                  <span className="font-bold">{formatPrice(from)}</span>
+                </>
+              )}
+            </p>
+          </div>
+        </ViewTransition>
       </Container>
     </section>
   );

@@ -26,10 +26,10 @@ export function PackageSlide({ pkg, portfolioName, index, includedPackage }: Pac
     <section
       id={pkg.id}
       aria-labelledby={titleId}
-      className="pkg-slide scroll-mt-40"
+      className="pkg-slide scroll-mt-16"
       style={indexStyle(index)}
     >
-      <div className="relative overflow-hidden rounded-[2rem] bg-(--pkg-soft) p-6 sm:p-10 lg:rounded-[2.5rem] lg:p-14">
+      <div className="relative overflow-clip rounded-[2rem] bg-(--pkg-soft) p-6 sm:p-10 lg:rounded-[2.5rem] lg:p-14">
         <span
           aria-hidden="true"
           className="pointer-events-none absolute top-2 right-6 font-heading text-[6rem] leading-none font-extrabold text-(--pkg-accent)/25 select-none sm:text-[12rem]"

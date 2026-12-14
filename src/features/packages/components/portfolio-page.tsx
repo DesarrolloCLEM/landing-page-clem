@@ -57,11 +57,7 @@ export function PortfolioPage({ portfolio }: { portfolio: Portfolio }) {
         </nav>
       )}
 
-      <Section
-        id={packagesAnchorId}
-        aria-label={packagesCopy.hero.sectionLabel}
-        className="scroll-mt-24"
-      >
+      <Section id={packagesAnchorId} aria-label={packagesCopy.hero.sectionLabel}>
         <Container className="flex flex-col gap-8 lg:gap-12">
           {packages.map((pkg, index) => (
             <PackageSlide

@@ -603,3 +603,181 @@
     }
   }
 }
+
+/*
+ * Health package portfolios (openspec/changes/add-paquetes-json), `pkg-*` classes.
+ * Same contract as `cine-*`: everything lives under `screen` + no-preference, and what follows
+ * the scroll also under @supports, so print, reduced motion and old browsers keep the complete
+ * static page. The hidden state exists only inside the keyframes (fill-mode both). Only
+ * transform (and its `translate`/`scale` siblings), opacity and clip-path are animated.
+ */
+@media screen and (prefers-reduced-motion: no-preference) {
+  /* Hero entrance (on load, so animation-delay applies). The whole sequence ends by 1.6 s. */
+  @keyframes pkg-word-in {
+    from {
+      transform: translateY(105%);
+    }
+  }
+  /* Each word rises inside its mask; the delay is capped so long names stay under 1 s. */
+  .pkg-word {
+    animation: pkg-word-in 600ms cubic-bezier(0.2, 0.7, 0.2, 1) both;
+    animation-delay: min(calc(var(--i, 0) * 60ms), 360ms);
+  }
+
+  /* Block reveal: the text uncovers left to right while an ink block sweeps in and out. */
+  @keyframes pkg-tagline-in {
+    from {
+      clip-path: inset(0 100% 0 0);
+    }
+    to {
+      clip-path: inset(0);
+    }
+  }
+  @keyframes pkg-tagline-sweep {
+    0% {
+      clip-path: inset(0 100% 0 0);
+    }
+    50% {
+      clip-path: inset(0);
+    }
+    100% {
+      clip-path: inset(0 0 0 100%);
+    }
+  }
+  .pkg-tagline {
+    position: relative;
+    animation: pkg-tagline-in 900ms cubic-bezier(0.7, 0, 0.2, 1) 250ms both;
+  }
+  .pkg-tagline::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    background: var(--pkg-ink);
+    pointer-events: none;
+    animation: pkg-tagline-sweep 900ms cubic-bezier(0.7, 0, 0.2, 1) 250ms both;
+  }
+
+  /* Ken Burns: slow settle of the photo or the themed composition. */
+  @keyframes pkg-kenburns {
+    from {
+      transform: scale(1.12);
+    }
+  }
+  .pkg-kenburns {
+    animation: pkg-kenburns 1600ms cubic-bezier(0.2, 0.6, 0.2, 1) both;
+  }
+
+  /* Highlights pop in a cascade, with a bouncy curve (the last one ends at 1.4 s). */
+  @keyframes pkg-pop-in {
+    from {
+      opacity: 0;
+      transform: scale(0.6);
+    }
+  }
+  .pkg-pop {
+    animation: pkg-pop-in 500ms cubic-bezier(0.34, 1.56, 0.64, 1) both;
+    animation-delay: calc(450ms + min(calc(var(--i, 0) * 90ms), 450ms));
+  }
+
+  /*
+   * Floating ornaments, the only loop allowed. Only in the hero (the index cards stay still),
+   * and with the `translate` property because some SVG groups already carry a transform attribute.
+   * A negative delay desynchronizes the groups without postponing the first frame.
+   */
+  @keyframes pkg-float {
+    from {
+      translate: 0 -6px;
+    }
+    to {
+      translate: 0 6px;
+    }
+  }
+  .pkg-visual .pkg-float {
+    animation: pkg-float 6s ease-in-out infinite alternate;
+    animation-delay: calc(var(--i, 0) * -2s);
+  }
+
+  /*
+   * Stacked slides: each one pins under the header and the anchors bar a little lower than the
+   * previous one, and the next slide covers it. Only where there is room for two columns and
+   * for the tallest slide (a pinned slide taller than the screen would hide its bottom).
+   */
+  @media (min-width: 64rem) and (min-height: 58rem) {
+    .pkg-slide {
+      position: sticky;
+      top: calc(var(--portfolio-header-h) + 5rem + var(--i, 0) * 0.75rem);
+    }
+    /* A focused control inside a covered slide comes forward so the next slide does not hide it. */
+    .pkg-slide:focus-within {
+      z-index: 1;
+    }
+  }
+
+  @supports (animation-timeline: view()) {
+    @keyframes pkg-visual-out {
+      to {
+        transform: translateY(1.5rem);
+      }
+    }
+    /* Slight parallax of the hero visual as the page scrolls away. */
+    .pkg-visual {
+      animation: pkg-visual-out linear both;
+      animation-timeline: scroll(root);
+      animation-range: 0 70svh;
+    }
+
+    @keyframes pkg-slide-in {
+      from {
+        transform: scale(0.92);
+      }
+    }
+    /*
+     * The scale grows from the top edge: an anchor jump measures the slide while it is still
+     * scaled, and a centered origin would shift its top edge and land the jump off target.
+     */
+    .pkg-slide {
+      transform-origin: 50% 0;
+      animation: pkg-slide-in linear both;
+      animation-timeline: view();
+      animation-range: entry 0% cover 30%;
+    }
+
+    @keyframes pkg-item-in {
+      from {
+        opacity: 0;
+        transform: translateY(1rem);
+      }
+    }
+    /*
+     * Scroll-driven animations ignore animation-delay, so the stagger shifts the range: each
+     * item starts a bit later and ends a bit later (capped so the last one still finishes).
+     */
+    .pkg-item {
+      animation: pkg-item-in linear both;
+      animation-timeline: view();
+      animation-range: entry calc(min(var(--i, 0), 8) * 4%) entry
+        calc(55% + min(var(--i, 0), 8) * 5%);
+    }
+  }
+}
+
+@media print {
+  .pkg-word,
+  .pkg-tagline,
+  .pkg-kenburns,
+  .pkg-pop,
+  .pkg-visual,
+  .pkg-visual .pkg-float,
+  .pkg-slide,
+  .pkg-item {
+    animation: none !important;
+    opacity: 1 !important;
+    transform: none !important;
+    translate: none !important;
+    clip-path: none !important;
+  }
+  .pkg-tagline::after {
+    display: none !important;
+  }
+}

@@ -24,16 +24,26 @@ La secuencia completa SHALL durar como máximo 1,6 s y no repetirse en bucle, sa
 
 Cada paquete SHALL comportarse como una diapositiva al recorrer la página:
 
-- Entra con escala y opacidad ligadas al scroll.
+- Entra con una escala ligada al scroll (sin bajar la opacidad del texto).
 - Sus ítems incluidos se revelan escalonados.
 - El precio cuenta hasta su valor una vez visible.
 
-En escritorio, las diapositivas SHALL apilarse: la siguiente se superpone a la anterior.
+En pantallas de al menos 64 rem de ancho y 58 rem de alto, las diapositivas SHALL apilarse: la siguiente se superpone a la anterior. En pantallas más bajas SHALL entrar animadas sin fijarse, para que una diapositiva fijada nunca tape su propio contenido. Un elemento enfocado dentro de una diapositiva cubierta SHALL quedar visible.
 
 #### Scenario: Recorrido de un portafolio con tres paquetes
 
-- **WHEN** un visitante en escritorio hace scroll por las diapositivas
+- **WHEN** un visitante con una ventana de 1440 × 900 hace scroll por las diapositivas
 - **THEN** cada diapositiva entra animada y se apila sobre la anterior, y el precio cuenta hasta el valor final
+
+#### Scenario: Ventana baja de portátil
+
+- **WHEN** un visitante con una ventana de 1366 × 768 hace scroll por las diapositivas
+- **THEN** las diapositivas entran animadas pero no se fijan, y ningún contenido queda tapado
+
+#### Scenario: Foco en una diapositiva cubierta
+
+- **WHEN** un usuario de teclado enfoca con Shift+Tab un botón de una diapositiva cubierta por la siguiente
+- **THEN** la diapositiva enfocada se muestra por encima y el botón es visible
 
 ### Requirement: Transición entre índice y portafolio
 

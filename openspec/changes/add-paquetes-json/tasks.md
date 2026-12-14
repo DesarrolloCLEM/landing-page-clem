@@ -38,10 +38,10 @@
 
 ## 4. Animaciones de presentación
 
-- [ ] 4.1 Animaciones de entrada del hero: `pkg-word`, el block reveal del eslogan, el Ken Burns, el pop de los destacados y la flotación de los adornos (decisión 8). Verificar que la secuencia dura ≤ 1,6 s, que con movimiento reducido emulado no hay animaciones y que el hero se ve completo.
-- [ ] 4.2 Diapositivas con `animation-timeline: view()`, apilado `sticky` en ≥ 48 rem, ítems escalonados por `animation-range` y precio con `CountUp`. Verificar en escritorio el apilado y, en un navegador sin `animation-timeline` (o con la regla desactivada), que todo se ve completo.
-- [ ] 4.3 Transición de elemento compartido entre `PortfolioCard` y el hero con `<ViewTransition>` y `transitionName`. Verificar con navegación real de índice → portafolio → atrás que la imagen se transforma y que la restauración del scroll al volver funciona.
-- [ ] 4.4 Commit: `feat(paquetes): agrega animaciones de presentación a los portafolios`.
+- [x] 4.1 Animaciones de entrada del hero: `pkg-word`, el block reveal del eslogan, el Ken Burns, el pop de los destacados y la flotación de los adornos (decisión 8). Verificar que la secuencia dura ≤ 1,6 s, que con movimiento reducido emulado no hay animaciones y que el hero se ve completo.
+- [x] 4.2 Diapositivas con `animation-timeline: view()`, apilado `sticky` con ≥ 64 rem de ancho y ≥ 58 rem de alto, ítems escalonados por `animation-range` y precio con `CountUp`. Verificar en escritorio el apilado y, en un navegador sin `animation-timeline` (o con la regla desactivada), que todo se ve completo.
+- [x] 4.3 Transición de elemento compartido entre `PortfolioCard` y el hero con `<ViewTransition>` y `transitionName`. Verificar con navegación real de índice → portafolio → atrás que la imagen se transforma y que la restauración del scroll al volver funciona.
+- [x] 4.4 Commit: `feat(paquetes): agrega animaciones de presentación a los portafolios`.
 
 ## 5. Verificación final
 
