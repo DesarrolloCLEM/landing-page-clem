@@ -9,6 +9,14 @@ export const infraestructuraPage: PortfolioPageContent = {
   blocks: [
     {
       kind: "banner",
+      // The four figures of "Expansión y crecimiento", shown in the bar of the hero.
+      facts: [
+        { value: "107", label: "Capacidad actual · camas habilitadas" },
+        { value: "7.285 m²", label: "Parte nueva y en construcción" },
+        { value: "12.537 m²", label: "Área total construida" },
+        { value: "236", label: "Proyección total · camas proyectadas" },
+      ],
+      focus: "center 65%",
       image: {
         src: "/images/portafolio/quienes-somos-fachada.png",
         alt: "Fachada de Clínica La Esperanza con su fuente y jardín",
@@ -21,24 +29,9 @@ export const infraestructuraPage: PortfolioPageContent = {
         "Un proyecto de expansión que fortalecerá nuestra capacidad instalada y la atención para miles de familias.",
     },
     {
-      kind: "stats",
-      title: "Expansión y crecimiento",
-      items: [
-        { value: "107", title: "Capacidad actual", body: "camas habilitadas" },
-        { value: "7.285 m²", title: "Parte nueva", body: "y en construcción" },
-        { value: "12.537 m²", title: "Área total", body: "construida" },
-        { value: "236", title: "Proyección total", body: "camas proyectadas" },
-      ],
-    },
-    {
-      kind: "feature",
-      body: [
-        "Las capacidades proyectadas estarán disponibles conforme avance el proceso de dotación, habilitación y puesta en operación de cada servicio.",
-      ],
-    },
-    {
       kind: "feature",
       title: "Ampliación y proyección",
+      naturalRatio: true,
       image: {
         src: "/images/portafolio/1-5-2-1290x725.webp",
         alt: "Render de la nueva torre de Clínica La Esperanza",
@@ -46,16 +39,6 @@ export const infraestructuraPage: PortfolioPageContent = {
       body: [
         "Nuestra gestión se orienta al mejoramiento continuo, la innovación y el fortalecimiento de las capacidades institucionales, consolidando una oferta de servicios que responde a los desafíos actuales del sector salud.",
         "Avanzamos en el fortalecimiento de nuestra infraestructura, tecnología y talento humano para ofrecer una atención más integral, segura y oportuna, con una visión de futuro y nuevas posibilidades para nuestros pacientes.",
-      ],
-    },
-    {
-      kind: "gallery",
-      title: "Galería del proyecto",
-      images: [
-        {
-          src: "/images/portafolio/diseno-sin-titulo.webp",
-          alt: "Fachada de Clínica La Esperanza",
-        },
       ],
     },
     {
@@ -72,6 +55,7 @@ export const infraestructuraPage: PortfolioPageContent = {
         { feature: "Cuidados Intensivos Pediátricos", values: ["7", "8", "15"] },
         { feature: "Total", values: ["107", "129", "236"] },
       ],
+      note: "Las capacidades proyectadas estarán disponibles conforme avance el proceso de dotación, habilitación y puesta en operación de cada servicio.",
     },
     {
       kind: "groups",
@@ -83,11 +67,8 @@ export const infraestructuraPage: PortfolioPageContent = {
           title: "Área total construida",
           body: "12.537 m², sumatoria de la parte antigua (5.252 m²) y la parte nueva y en construcción (7.285 m²).",
         },
+        { title: "Área sin construir", body: "Lote para parqueadero: 1.988,5 m²." },
       ],
-    },
-    {
-      kind: "feature",
-      body: ["Área sin construir — Lote para parqueadero: 1.988,5 m²."],
     },
     {
       kind: "closing",

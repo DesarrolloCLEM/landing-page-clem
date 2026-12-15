@@ -168,6 +168,8 @@ export type PortfolioBlock =
       image?: ImageRef;
       cta?: PortfolioQuickLink;
       reverse?: boolean;
+      /** Shows the photo in its own proportion instead of cropping it to 4:3 (wide photos stay sharp). */
+      naturalRatio?: boolean;
     }
   | { kind: "cards"; title?: string; body?: string; items: PortfolioCardItem[]; cols?: 2 | 3 | 4 }
   | { kind: "bullets"; title?: string; items: string[] }
@@ -194,6 +196,8 @@ export type PortfolioBlock =
       rowHeader?: string;
       columns: string[];
       rows: PortfolioComparisonRow[];
+      /** Short note shown under the table. */
+      note?: string;
     }
   /** Navy band that closes the page. */
   | { kind: "closing"; title: string; body?: string; cta?: PortfolioQuickLink };

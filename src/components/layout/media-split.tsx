@@ -21,6 +21,8 @@ export type MediaSplitProps = {
    * shrinks to it so the photo is never shown above half its resolution.
    */
   mediaWidth?: number;
+  /** Natural proportion of the photo (width / height); without it the photo is cropped to 4:3. */
+  mediaRatio?: number;
   /** Puts the media on the right from `lg`. */
   reverse?: boolean;
   className?: string;
@@ -41,6 +43,7 @@ export function MediaSplit({
   reverse = false,
   sizes,
   mediaWidth,
+  mediaRatio,
   className,
 }: MediaSplitProps) {
   const text = (
@@ -79,9 +82,13 @@ export function MediaSplit({
       )}
     >
       <div
-        style={mediaWidth ? { width: mediaWidth } : undefined}
+        style={{
+          ...(mediaWidth ? { width: mediaWidth } : null),
+          ...(mediaRatio ? { aspectRatio: mediaRatio } : null),
+        }}
         className={cn(
-          "relative aspect-[4/3] max-w-full overflow-hidden rounded-card bg-surface shadow-card",
+          "relative max-w-full overflow-hidden rounded-card bg-surface shadow-card",
+          !mediaRatio && "aspect-[4/3]",
           !mediaWidth && "w-full",
           reverse && "lg:order-last",
         )}

@@ -24,12 +24,12 @@ import type { ImageRef, PortfolioPageContent } from "../types";
 import { BlockCta, BlockFrame, type Tone } from "./block-parts";
 import {
   AccordionBlock,
-  ComparisonBlock,
   PhotoCardsBlock,
   PlansBlock,
   RoomsBlock,
   StatsBlock,
 } from "./detail-blocks";
+import { ComparisonBlock } from "./comparison-block";
 import { GroupsBlock } from "./groups-block";
 import { PageHero } from "./page-hero";
 
@@ -81,6 +81,12 @@ function narrowWidth(image: ImageRef | undefined) {
   return size && size.width < FULL_SPLIT_PHOTO_WIDTH ? Math.floor(size.width / 2) : undefined;
 }
 
+/** Proportion of a photo shown uncropped (width / height); `undefined` when its size is unknown. */
+function naturalRatio(image: ImageRef | undefined) {
+  const size = image ? getImageSize(image.src) : null;
+  return size ? size.width / size.height : undefined;
+}
+
 function SplitsSection({ items, tone }: { items: SplitUnit[]; tone: Tone }) {
   const images = items.map((item) =>
     item.image && isSharpEnough(item.image, MIN_SPLIT_PHOTO_WIDTH) ? item.image : undefined,
@@ -107,6 +113,9 @@ function SplitsSection({ items, tone }: { items: SplitUnit[]; tone: Tone }) {
               eyebrow={item.eyebrow}
               image={image}
               mediaWidth={narrowWidth(image)}
+              // A small photo shown at half its width keeps its own proportion: cropping it to
+              // 4:3 would upscale it again and blur it.
+              mediaRatio={item.naturalRatio || narrowWidth(image) ? naturalRatio(image) : undefined}
               icon={iconFor(item.title, index)}
               reverse={reverse}
             >

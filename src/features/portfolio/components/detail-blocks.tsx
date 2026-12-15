@@ -1,7 +1,6 @@
-import { Check, Minus } from "lucide-react";
+import { Check } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
-import type { ReactNode } from "react";
 
 import { Grid } from "@/components/layout";
 import { Accordion, AccordionItem, Badge } from "@/components/ui";
@@ -21,21 +20,6 @@ function slugify(value: string) {
     .replace(/\p{Diacritic}/gu, "")
     .replace(/[^a-z0-9]+/g, "-")
     .replace(/^-|-$/g, "");
-}
-
-function ComparisonValue({ value }: { value: boolean | string }): ReactNode {
-  if (typeof value === "string") return <span className="font-semibold text-navy">{value}</span>;
-  return value ? (
-    <>
-      <Check aria-hidden="true" className="mx-auto size-5 text-health-strong" />
-      <span className="sr-only">Incluido</span>
-    </>
-  ) : (
-    <>
-      <Minus aria-hidden="true" className="mx-auto size-5 text-ink-muted" />
-      <span className="sr-only">No incluido</span>
-    </>
-  );
 }
 
 export function StatsBlock({ block, ...frame }: { block: Kind<"stats"> } & FrameProps) {
@@ -235,46 +219,6 @@ export function PlansBlock({ block, ...frame }: { block: Kind<"plans"> } & Frame
           </li>
         ))}
       </ul>
-    </BlockFrame>
-  );
-}
-
-export function ComparisonBlock({ block, ...frame }: { block: Kind<"comparison"> } & FrameProps) {
-  return (
-    <BlockFrame {...frame} title={block.title}>
-      <div className="overflow-x-auto">
-        <table className="w-full min-w-xl border-collapse text-sm">
-          <thead>
-            <tr className="border-b border-border">
-              <th scope="col" className="p-3 text-left font-heading text-navy">
-                {block.rowHeader ?? "Característica"}
-              </th>
-              {block.columns.map((column) => (
-                <th key={column} scope="col" className="p-3 text-center font-heading text-navy">
-                  {column}
-                </th>
-              ))}
-            </tr>
-          </thead>
-          <tbody>
-            {block.rows.map((row) => (
-              <tr key={row.feature} className="border-b border-border/60">
-                <th scope="row" className="p-3 text-left font-normal text-ink-muted">
-                  {row.feature}
-                </th>
-                {row.values.map((value, index) => (
-                  <td
-                    key={`${row.feature}-${block.columns[index] ?? index}`}
-                    className="p-3 text-center text-ink-muted"
-                  >
-                    <ComparisonValue value={value} />
-                  </td>
-                ))}
-              </tr>
-            ))}
-          </tbody>
-        </table>
-      </div>
     </BlockFrame>
   );
 }

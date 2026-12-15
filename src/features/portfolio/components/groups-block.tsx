@@ -1,6 +1,7 @@
 import Link from "next/link";
 
 import { Heading, IconBox } from "@/components/ui";
+import { cn } from "@/lib/cn";
 import { iconFor } from "@/lib/icons";
 
 import type { PortfolioBlock, PortfolioGroupItem } from "../types";
@@ -45,18 +46,29 @@ export function GroupsBlock({
     ...parseGroup(group),
   }));
   const cards = groups.filter((entry) => entry.description || entry.chips.length > 0);
+  // Four plain cards fill a 2 x 2 grid; columns would leave the fourth one alone in its row.
+  const grid = cards.length === 4 && cards.every((entry) => entry.chips.length === 0);
   const strip = groups.filter((entry) => !entry.description && entry.chips.length === 0);
 
   return (
     <BlockFrame tone={tone} id={id} title={block.title} body={block.body}>
       {cards.length > 0 && (
-        <ul className="gap-5 [column-fill:balance] md:columns-2 lg:columns-3">
+        <ul
+          className={
+            grid
+              ? "grid gap-5 md:grid-cols-2"
+              : "gap-5 [column-fill:balance] md:columns-2 lg:columns-3"
+          }
+        >
           {cards.map(({ group, index, description, chips }) => {
             const Icon = iconFor(group.title, index);
             return (
               <li
                 key={group.title}
-                className="mb-5 flex break-inside-avoid flex-col gap-4 rounded-card border border-border bg-white p-6 shadow-card"
+                className={cn(
+                  "flex break-inside-avoid flex-col gap-4 rounded-card border border-border bg-white p-6 shadow-card",
+                  !grid && "mb-5",
+                )}
               >
                 <div className="flex items-center gap-4">
                   <IconBox>

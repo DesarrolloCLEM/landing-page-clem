@@ -39,6 +39,7 @@ export type PortfolioUnit =
       image?: ImageRef;
       cta?: PortfolioQuickLink;
       reverse?: boolean;
+      naturalRatio?: boolean;
     }
   | { kind: "prose"; body: string[] }
   /** A title that stands alone, shown as a highlight instead of a bare strip. */
@@ -246,6 +247,7 @@ export function composeBlocks(blocks: PortfolioBlock[]): PortfolioUnit[] {
           image: block.image,
           cta: block.cta,
           reverse: block.reverse,
+          naturalRatio: block.naturalRatio,
         });
         break;
       }
