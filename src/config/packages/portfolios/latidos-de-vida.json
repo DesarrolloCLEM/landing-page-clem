@@ -8,9 +8,17 @@
   "tagline": "¿Cómo sé si mi corazón está bien?",
   "description": "Chequeos cardiovasculares para conocer el estado de tu corazón y detectar a tiempo cualquier riesgo.",
   "theme": "crimson",
+  "coverSlide": {
+    "src": "/images/paquetes/latidos-de-vida-portada-canva.webp",
+    "alt": "Portada del portafolio Latidos de Vida: un médico ausculta con un estetoscopio a una paciente sonriente, junto a una búsqueda en pantalla «¿Cómo sé si mi corazón está bien?» que destaca la opción Latidos de Vida."
+  },
   "shareImage": {
-    "src": "/images/paquetes/latidos-de-vida-portada.webp",
-    "alt": "Portada del portafolio Latidos de Vida de Clínica La Esperanza"
+    "src": "/images/paquetes/latidos-de-vida-portada-og.webp",
+    "alt": "Portada del portafolio Latidos de Vida: un médico ausculta con un estetoscopio a una paciente sonriente, junto a una búsqueda en pantalla «¿Cómo sé si mi corazón está bien?» que destaca la opción Latidos de Vida."
+  },
+  "brochure": {
+    "src": "/documentos/paquetes/latidos-de-vida.pdf",
+    "sizeBytes": 4815970
   },
   "packages": [
     {
@@ -85,9 +93,5 @@
         }
       ]
     }
-  ],
-  "brochure": {
-    "src": "/documentos/paquetes/latidos-de-vida.pdf",
-    "sizeBytes": 419321
-  }
+  ]
 }

@@ -8,6 +8,18 @@
   "tagline": "Cuidado integral para la salud de la mujer",
   "description": "Chequeos de ginecología, ecografías y perfiles hormonales para cada etapa y necesidad de la salud femenina.",
   "theme": "rose",
+  "coverSlide": {
+    "src": "/images/paquetes/mujer-sana-portada-canva.webp",
+    "alt": "Portada del portafolio Mujer Sana: dos mujeres conversan en un parque con bebidas en la mano, con los paquetes Vital, Escudo Rosa y Armonía y el botón «Agenda aquí»."
+  },
+  "shareImage": {
+    "src": "/images/paquetes/mujer-sana-portada-og.webp",
+    "alt": "Portada del portafolio Mujer Sana: dos mujeres conversan en un parque con bebidas en la mano, con los paquetes Vital, Escudo Rosa y Armonía y el botón «Agenda aquí»."
+  },
+  "brochure": {
+    "src": "/documentos/paquetes/mujer-sana.pdf",
+    "sizeBytes": 4552057
+  },
   "packages": [
     {
       "id": "vital",
@@ -76,9 +88,5 @@
         }
       ]
     }
-  ],
-  "brochure": {
-    "src": "/documentos/paquetes/mujer-sana.pdf",
-    "sizeBytes": 442429
-  }
+  ]
 }

@@ -16,8 +16,7 @@
   - Las dudas de contenido van a `src/config/packages/CONTENT-TODO.md`.
   - Verificar que `pnpm build` valida los 10 sin errores.
 - [x] 1.6 Convertir las 6 portadas a WebP de 1200 × 675 y ≤ 200 KB en `public/images/paquetes/<slug>-portada.webp` y referenciarlas como `shareImage`. Guardar los PNG originales en `assets/paquetes/`. Verificar los tamaños con `ls -l`.
-- [ ] 1.7 Exportar los 10 diseños de Canva a PDF (con el MCP de Canva si está conectado; si no, los exporta el usuario) en `public/documentos/paquetes/<slug>.pdf`, con ≤ 5 MB cada uno y los metadatos personales limpiados. Agregar `brochure` a cada JSON y la validación de existencia en el cargador. Verificar que un `brochure` con una ruta inexistente hace fallar el build y que los 10 PDFs pesan ≤ 5 MB (`ls -l`).
-  - Estado 2026-12-14: Listo para Entrenar usa el PDF de Canva (66,5 MB reducido a 5,1 MB, imágenes a 2000 px y sin IDs de Canva). Los otros 9 son PDFs generados desde su página web como provisionales: se reemplazan copiando el PDF de Canva con el mismo nombre y actualizando `sizeBytes`.
+- [x] 1.7 Exportar los 10 diseños de Canva a PDF (con el MCP de Canva si está conectado; si no, los exporta el usuario) en `public/documentos/paquetes/<slug>.pdf`, con ≤ 5 MB cada uno y los metadatos personales limpiados. Agregar `brochure` a cada JSON y la validación de existencia en el cargador. Verificar que un `brochure` con una ruta inexistente hace fallar el build y que los 10 PDFs pesan ≤ 5 MB (`ls -l`).
 - [x] 1.8 Commit: `feat(paquetes): agrega estándar JSON validado y los 10 portafolios`.
 
 ## 2. Páginas de paquetes
@@ -53,3 +52,9 @@
   - Seguridad con la skill `security`: dependencia `zod`, sin `dangerouslySetInnerHTML`, imágenes solo locales, enlaces de WhatsApp con `rel` correcto.
 - [x] 5.3 Medir con Lighthouse móvil (3 corridas, build de producción) `/paquetes-integrales/` y `/paquetes-integrales/latidos-de-vida/`. Verificar Rendimiento ≥ 90, Accesibilidad 100 y CLS 0, y registrar los valores en `design.md`.
 - [x] 5.4 Revisión responsive a 375, 768 y 1440 px de índice, portafolio con 1 paquete (Bienestar Urológico) y portafolio con 4 (Chequeo Ejecutivo).
+
+## 6. Hero con la diapositiva de Canva
+
+- [x] 6.1 Agregar `coverSlide` al esquema (imagen local con `alt`) y a los 10 JSON con la primera diapositiva de cada PDF en WebP de 2880 px (calidad 92), y usar una versión de 1200 px como `shareImage`. Regenerar el JSON Schema con `pnpm packages:schema`.
+- [x] 6.2 Mostrar `coverSlide` completa (16:9, sin recortar) como pieza principal del hero, con `next/image` (`preload`, `quality={90}`), y el `<h1>`, el eslogan y los CTA debajo. Sin `coverSlide`, el hero recreado en código sigue de respaldo y la `ViewTransition` desde la tarjeta se conserva.
+- [x] 6.3 Verificar a 1440 y 375 px que la diapositiva se ve completa y nítida con el `<h1>` visible, y que `pnpm lint && pnpm format:check && pnpm build` pasan.

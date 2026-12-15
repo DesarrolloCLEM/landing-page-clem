@@ -22,9 +22,17 @@
       "label": "Bienestar"
     }
   ],
+  "coverSlide": {
+    "src": "/images/paquetes/bienestar-urologico-portada-canva.webp",
+    "alt": "Portada del portafolio Bienestar urológico: un hombre mayor y uno joven conversan en un sofá blanco, con el texto «Cuidamos la salud urinaria y prostática» y los valores Prevención, Confianza y Bienestar."
+  },
   "shareImage": {
-    "src": "/images/paquetes/bienestar-urologico-portada.webp",
-    "alt": "Portada del portafolio Bienestar Urológico de Clínica La Esperanza"
+    "src": "/images/paquetes/bienestar-urologico-portada-og.webp",
+    "alt": "Portada del portafolio Bienestar urológico: un hombre mayor y uno joven conversan en un sofá blanco, con el texto «Cuidamos la salud urinaria y prostática» y los valores Prevención, Confianza y Bienestar."
+  },
+  "brochure": {
+    "src": "/documentos/paquetes/bienestar-urologico.pdf",
+    "sizeBytes": 1724267
   },
   "packages": [
     {
@@ -55,9 +63,5 @@
         }
       ]
     }
-  ],
-  "brochure": {
-    "src": "/documentos/paquetes/bienestar-urologico.pdf",
-    "sizeBytes": 369116
-  }
+  ]
 }

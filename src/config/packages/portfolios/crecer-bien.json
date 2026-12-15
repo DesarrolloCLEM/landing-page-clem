@@ -22,9 +22,17 @@
       "label": "Etapa joven"
     }
   ],
+  "coverSlide": {
+    "src": "/images/paquetes/crecer-bien-portada-canva.webp",
+    "alt": "Portada del portafolio Crecer Bien: una niña juega sobre una alfombra con bloques de colores, junto al lema «Porque crecer sano lo cambia todo» y las etapas Primeros años, Crecer aprendiendo y Etapa joven."
+  },
   "shareImage": {
-    "src": "/images/paquetes/crecer-bien-portada.webp",
-    "alt": "Portada del portafolio Crecer Bien de Clínica La Esperanza"
+    "src": "/images/paquetes/crecer-bien-portada-og.webp",
+    "alt": "Portada del portafolio Crecer Bien: una niña juega sobre una alfombra con bloques de colores, junto al lema «Porque crecer sano lo cambia todo» y las etapas Primeros años, Crecer aprendiendo y Etapa joven."
+  },
+  "brochure": {
+    "src": "/documentos/paquetes/crecer-bien.pdf",
+    "sizeBytes": 5130653
   },
   "packages": [
     {
@@ -71,9 +79,5 @@
         }
       ]
     }
-  ],
-  "brochure": {
-    "src": "/documentos/paquetes/crecer-bien.pdf",
-    "sizeBytes": 405299
-  }
+  ]
 }

@@ -147,6 +147,9 @@ export const portfolioSchema = z
       .max(4)
       .optional()
       .describe("De 1 a 4 destacados que se muestran en el hero."),
+    coverSlide: localImage
+      .optional()
+      .describe("Primera diapositiva del folleto de Canva; se muestra completa (16:9) como hero."),
     heroImage: localImage.optional().describe("Foto limpia (sin texto incrustado) para el hero."),
     shareImage: localImage
       .optional()

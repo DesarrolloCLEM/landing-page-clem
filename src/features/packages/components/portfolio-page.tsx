@@ -7,11 +7,12 @@ import { getPublishedPortfolios, packageHref, type Portfolio } from "@/config/pa
 import { cn } from "@/lib/cn";
 
 import { packagesCopy } from "../data/packages-copy";
+import { packagesAnchorId } from "../lib/anchors";
 import { indexStyle } from "../lib/index-style";
 import { whatsappHref } from "../lib/whatsapp-href";
 import { BrochureLink } from "./brochure-link";
 import { PackageSlide } from "./package-slide";
-import { packagesAnchorId, PortfolioHero } from "./portfolio-hero";
+import { PortfolioHero } from "./portfolio-hero";
 
 const OTHER_PORTFOLIOS_COUNT = 3;
 const closingTitleId = "portfolio-closing-title";
