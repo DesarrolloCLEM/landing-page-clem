@@ -7,6 +7,13 @@ export const cardiologiaPediatricaPage: PortfolioPageContent = {
   back: { label: "Volver a servicios", href: "/portafolio/consulta-externa/" },
   blocks: [
     {
+      kind: "banner",
+      image: {
+        src: "/images/services/pediatria-portada.png",
+        alt: "Médico auscultando el corazón de un niño sonriente",
+      },
+    },
+    {
       kind: "feature",
       body: [
         "Cuidado especializado del corazón de los más pequeños. Diagnóstico oportuno, tratamiento avanzado y acompañamiento integral para cuidar cada latido de su corazón.",

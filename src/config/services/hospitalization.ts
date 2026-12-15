@@ -87,7 +87,7 @@ export const hospitalizationOptions: ServiceEntry[] = [
       "Un área diseñada para brindar una atención segura, cálida y especializada para los niños y sus familias.",
     image: {
       src: "/images/services/pediatria-portada.png",
-      alt: "Madre e hija sonriendo en la clínica",
+      alt: "Médico auscultando a un niño sonriente",
     },
     intro: [
       "En Clínica La Esperanza contamos con un área de Hospitalización Pediátrica diseñada para brindar una atención segura, cálida y especializada para los niños. Nuestro equipo médico y de enfermería acompaña a cada paciente y su familia durante todo el proceso de recuperación, ofreciendo un ambiente confortable, cercano y pensado para generar tranquilidad.",

@@ -1,9 +1,10 @@
-import { ArrowRight, Mail, MapPin, Phone } from "lucide-react";
+import { ArrowRight, BedDouble, Building2, Construction, Mail, MapPin, Phone } from "lucide-react";
+import { Fragment } from "react";
 import Image from "next/image";
 import Link from "next/link";
 
 import { Container, Grid, Section } from "@/components/layout";
-import { Badge, Heading, Text } from "@/components/ui";
+import { Badge, Heading, IconBox, Text } from "@/components/ui";
 import { contact, siteConfig } from "@/config/site";
 
 import {
@@ -101,20 +102,7 @@ export function PortfolioHomePage() {
               />
             </div>
           </div>
-          <ul className="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
-            {expansionHighlights.map((stat) => (
-              <li
-                key={stat.caption}
-                className="flex flex-col items-center gap-1 rounded-card border border-border bg-white p-6 text-center shadow-card"
-              >
-                <p className="font-heading text-sm font-bold tracking-wide text-primary uppercase">
-                  {stat.caption}
-                </p>
-                <p className="font-heading text-4xl font-extrabold text-navy">{stat.value}</p>
-                {stat.label ? <p className="text-sm text-ink-muted">{stat.label}</p> : null}
-              </li>
-            ))}
-          </ul>
+          <ExpansionHighlights />
         </Container>
       </Section>
 
@@ -188,5 +176,75 @@ export function PortfolioHomePage() {
         </Container>
       </Section>
     </>
+  );
+}
+
+const toNumber = (value: string) => Number(value.replace(/\D/g, ""));
+
+// The four figures of the clinic in the order of `expansionHighlights`: current beds, new
+// area, total area and projected beds. Beds tell a growth story (107 → 236), areas back it up.
+function ExpansionHighlights() {
+  const [current, newArea, totalArea, projected] = expansionHighlights;
+  if (!current || !newArea || !totalArea || !projected) return null;
+  const share = Math.round((toNumber(current.value) / toNumber(projected.value)) * 100);
+
+  return (
+    <div className="grid gap-4 lg:grid-cols-[1.4fr_1fr] lg:gap-6">
+      <div className="relative isolate flex flex-col gap-6 overflow-hidden rounded-[2rem] bg-linear-to-br from-primary to-navy p-6 text-white shadow-card sm:p-8">
+        <div
+          aria-hidden="true"
+          className="absolute -top-16 -right-16 -z-10 size-56 rounded-full bg-white/10"
+        />
+        <div className="flex items-center gap-3">
+          <IconBox className="bg-white/15 text-white">
+            <BedDouble />
+          </IconBox>
+          <p className="font-heading font-bold text-brand-100">Camas</p>
+        </div>
+        <div className="flex flex-col gap-3 sm:flex-row sm:items-end sm:gap-x-6">
+          {[current, projected].map((stat, index) => (
+            <Fragment key={stat.caption}>
+              {index > 0 && (
+                <ArrowRight
+                  aria-hidden="true"
+                  className="size-7 shrink-0 rotate-90 text-brand-100 sm:mb-8 sm:size-8 sm:rotate-0"
+                />
+              )}
+              <p className="flex flex-col gap-1">
+                <span className="text-sm text-brand-100">{stat.caption}</span>
+                <span className="font-heading text-5xl font-extrabold sm:text-6xl">
+                  {stat.value}
+                </span>
+                {stat.label ? <span className="text-sm text-brand-100">{stat.label}</span> : null}
+              </p>
+            </Fragment>
+          ))}
+        </div>
+        {/* Decorative: today's beds as a share of the projected capacity. */}
+        <div aria-hidden="true" className="h-3 overflow-hidden rounded-full bg-white/15">
+          <div className="h-full rounded-full bg-white" style={{ width: `${share}%` }} />
+        </div>
+      </div>
+
+      <ul className="grid gap-4 sm:grid-cols-2 lg:grid-cols-1 lg:gap-6">
+        {[
+          { stat: newArea, Icon: Construction },
+          { stat: totalArea, Icon: Building2 },
+        ].map(({ stat, Icon }) => (
+          <li
+            key={stat.caption}
+            className="flex items-start gap-4 rounded-[1.5rem] border border-border bg-white p-6 shadow-card"
+          >
+            <IconBox>
+              <Icon />
+            </IconBox>
+            <p className="flex flex-col gap-1">
+              <span className="font-heading text-4xl font-extrabold text-navy">{stat.value}</span>
+              <span className="text-ink-muted">{stat.caption}</span>
+            </p>
+          </li>
+        ))}
+      </ul>
+    </div>
   );
 }

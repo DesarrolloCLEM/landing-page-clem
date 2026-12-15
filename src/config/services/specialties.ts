@@ -1600,7 +1600,7 @@ export const specialties: ServiceEntry[] = [
       "En Clínica La Esperanza ofrecemos un servicio de Pediatría orientado a la prevención, el diagnóstico, el tratamiento y el seguimiento de la salud infantil, brindando una atención cercana, segura y humanizada.",
     image: {
       src: "/images/services/pediatria-portada.png",
-      alt: "Madre e hija sonriendo en la consulta pediátrica",
+      alt: "Médico auscultando a un niño sonriente en la consulta pediátrica",
     },
     intro: [
       "En Clínica La Esperanza ofrecemos un servicio de Pediatría orientado a la prevención, el diagnóstico, el tratamiento y el seguimiento de la salud infantil, brindando una atención cercana, segura y humanizada.",

@@ -17,7 +17,7 @@ export const hospitalizacionPediatricaPage: PortfolioPageContent = {
       kind: "banner",
       image: {
         src: "/images/services/pediatria-portada.png",
-        alt: "Madre e hija en la consulta pediátrica",
+        alt: "Médico auscultando a un niño sonriente en la consulta pediátrica",
       },
     },
     {

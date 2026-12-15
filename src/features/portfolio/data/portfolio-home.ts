@@ -24,7 +24,7 @@ export const hero: PortfolioHeroContent = {
   cta: { label: "Conoce más", href: "/portafolio/infraestructura/" },
   videoSrc: "/videos/portafolio-portada.mp4",
   poster: {
-    src: "/images/portafolio/infraestructura-portada.png",
+    src: "/images/home/fachada-jardin.webp",
     alt: "Fachada de Clínica La Esperanza",
   },
 };
@@ -214,7 +214,7 @@ export const newInfrastructure = {
     "Construimos el futuro de la atención en salud a través de un proyecto de expansión que fortalecerá nuestra capacidad instalada.",
   cta: { label: "Conoce más", href: "/portafolio/infraestructura/" },
   image: {
-    src: "/images/portafolio/infraestructura-portada.png",
+    src: "/images/home/fachada-jardin.webp",
     alt: "Fachada de Clínica La Esperanza",
   },
 };

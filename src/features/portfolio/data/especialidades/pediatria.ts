@@ -10,7 +10,7 @@ export const pediatriaPage: PortfolioPageContent = {
       kind: "banner",
       image: {
         src: "/images/services/pediatria-portada.png",
-        alt: "Madre e hija en la consulta pediátrica",
+        alt: "Médico auscultando a un niño sonriente en la consulta pediátrica",
       },
     },
     {
@@ -32,6 +32,7 @@ export const pediatriaPage: PortfolioPageContent = {
     },
     {
       kind: "bullets",
+      title: "Subespecialidades pediátricas",
       items: [
         "Cardiología Pediátrica",
         "Neumología pediátrica",
@@ -41,14 +42,6 @@ export const pediatriaPage: PortfolioPageContent = {
         "Neurocirugía pediátrica",
         "Oftalmología pediátrica",
         "Cirugía pediátrica",
-      ],
-    },
-    {
-      kind: "cards",
-      items: [
-        {
-          title: "UCI Adultos",
-        },
       ],
     },
     {

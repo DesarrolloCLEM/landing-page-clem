@@ -62,10 +62,6 @@ export const urologiaPage: PortfolioPageContent = {
           title: "Salud masculina",
           body: "Valoración de condiciones relacionadas con la salud urológica y reproductiva del hombre.",
         },
-        {
-          title: "UCI Adultos",
-          body: "Cuidados intensivos para pacientes adultos en estado crítico.",
-        },
       ],
     },
     {
