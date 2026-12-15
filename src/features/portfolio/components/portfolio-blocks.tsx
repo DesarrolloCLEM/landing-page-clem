@@ -13,6 +13,8 @@ import {
   Text,
 } from "@/components/ui";
 
+import { cn } from "@/lib/cn";
+
 import type { PortfolioBlock } from "../types";
 
 /** Blocks that paint their own background and ignore the alternating tone. */
@@ -206,7 +208,12 @@ function PortfolioBlockView({ block, tone }: { block: PortfolioBlock; tone: "whi
         <Section tone={tone} spacing="compact">
           <Container className="flex flex-col gap-8">
             <BlockHeading title={block.title} />
-            <dl className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+            <dl
+              className={cn(
+                "grid gap-6 sm:grid-cols-2",
+                block.items.length === 4 ? "lg:grid-cols-4" : "lg:grid-cols-3",
+              )}
+            >
               {block.items.map((item) => (
                 <div
                   key={`${item.value}-${item.title ?? ""}`}

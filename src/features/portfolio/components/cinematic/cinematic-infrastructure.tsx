@@ -90,7 +90,7 @@ export function CinematicInfrastructure() {
             ))}
           </div>
 
-          <dl className="grid gap-10 border-t border-white/20 pt-10 sm:grid-cols-3">
+          <dl className="grid gap-10 border-t border-white/20 pt-10 sm:grid-cols-2 lg:grid-cols-4">
             {expansionHighlights.map((stat) => (
               <div key={stat.caption} className="flex flex-col gap-2">
                 <dt className="order-2 flex flex-col text-white/80">

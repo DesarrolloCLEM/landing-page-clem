@@ -1,6 +1,5 @@
 // Mirror of https://clinicalaesperanza.co/p-infraestructura/
-// The capacity table keeps the figures published by the clinic even where the
-// rows do not add up (Total 105 + 101 = 206, published as 205).
+// Figures are the official ones delivered by the clinic on 2026-12-14.
 
 import type { PortfolioPageContent } from "../../types";
 
@@ -25,9 +24,10 @@ export const infraestructuraPage: PortfolioPageContent = {
       kind: "stats",
       title: "Expansión y crecimiento",
       items: [
-        { value: "123", title: "Capacidad actual", body: "camas habilitadas" },
-        { value: "7.764 m²", title: "Nueva torre", body: "de construcción" },
-        { value: "218", title: "Proyección total", body: "camas proyectadas" },
+        { value: "107", title: "Capacidad actual", body: "camas habilitadas" },
+        { value: "7.285 m²", title: "Parte nueva", body: "y en construcción" },
+        { value: "12.537 m²", title: "Área total", body: "construida" },
+        { value: "236", title: "Proyección total", body: "camas proyectadas" },
       ],
     },
     {
@@ -80,30 +80,24 @@ export const infraestructuraPage: PortfolioPageContent = {
       rowHeader: "Servicio",
       columns: ["Camas actuales", "Ampliación", "Proyección total"],
       rows: [
-        { feature: "Hospitalización General", values: ["26", "38", "64"] },
-        { feature: "Hospitalización Cuarto Piso", values: ["32", "32", "64"] },
-        { feature: "Cuidados Intensivos Adultos", values: ["12", "19", "19"] },
-        { feature: "Cuidados Intermedios Adultos", values: ["2", "11", "13"] },
-        { feature: "Cuidados Intensivos Neonatal", values: ["26", "4", "30"] },
+        { feature: "Hospitalización General", values: ["26", "35", "61"] },
+        { feature: "Hospitalización Cuarto Piso", values: ["34", "35", "69"] },
+        { feature: "Cuidados Intensivos Adultos", values: ["12", "15", "27"] },
+        { feature: "Cuidados Intermedios Adultos", values: ["2", "12", "14"] },
+        { feature: "Cuidados Intensivos Neonatal", values: ["26", "24", "50"] },
         { feature: "Cuidados Intensivos Pediátricos", values: ["7", "8", "15"] },
-        { feature: "Total", values: ["105", "101", "205"] },
+        { feature: "Total", values: ["107", "129", "236"] },
       ],
     },
     {
       kind: "groups",
       title: "Detalles del proyecto de ampliación",
       items: [
+        { title: "Parte antigua", body: "5.252 m² construidos." },
+        { title: "Parte nueva y en construcción", body: "7.285 m²." },
         {
-          title: "Edificio 1",
-          body: "Edificio principal, ubicado sobre la calle 12. Área del lote: 737 m². Área construida: 3.496 m².",
-        },
-        {
-          title: "Edificio 2",
-          body: "Pertenece al edificio ubicado sobre la carrera 7. Área del lote: 360 m². Área construida: 720 m². Área pendiente de construcción: 360 m².",
-        },
-        {
-          title: "Nueva construcción (Edificio 3)",
-          body: "Corresponde al edificio de la nueva construcción, ubicado sobre la calle 11. Área total: 7.764 m², distribuidos en Piso 1 (1.744,25 m² — habilitado), Piso 2 (1.744,25 m²), Piso 3 (1.744,25 m²), Piso 4 (1.266 m²), Piso 5 (1.266 m²).",
+          title: "Área total construida",
+          body: "12.537 m², sumatoria de la parte antigua (5.252 m²) y la parte nueva y en construcción (7.285 m²).",
         },
       ],
     },

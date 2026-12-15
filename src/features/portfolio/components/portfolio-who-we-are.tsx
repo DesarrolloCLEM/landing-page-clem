@@ -72,7 +72,7 @@ function CapacityPanel() {
 
 function GrowthPanel() {
   return (
-    <ul className="grid gap-6 sm:grid-cols-3">
+    <ul className="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
       {growthStats.map((stat) => (
         <li
           key={stat.caption}
