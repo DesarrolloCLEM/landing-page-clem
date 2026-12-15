@@ -23,8 +23,8 @@ export function PortfolioHero() {
       />
       <div
         aria-hidden="true"
-        // Neutral grey veil like the home hero, lighter because the video is already dark.
-        className="absolute inset-0 -z-10 bg-ink/60 lg:bg-transparent lg:bg-linear-to-r lg:from-ink/80 lg:via-ink/55 lg:via-60% lg:to-ink/10"
+        // Same grey veil as the home hero.
+        className="absolute inset-0 -z-10 bg-ink/75 lg:bg-transparent lg:bg-linear-to-r lg:from-ink/85 lg:via-ink/75 lg:via-65% lg:to-ink/10"
       />
 
       <Container className="flex min-h-[30rem] flex-col justify-center gap-6 py-20 lg:min-h-[34rem]">

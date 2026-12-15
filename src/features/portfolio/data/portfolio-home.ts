@@ -24,8 +24,8 @@ export const hero: PortfolioHeroContent = {
   cta: { label: "Conoce más", href: "/portafolio/infraestructura/" },
   videoSrc: "/videos/portafolio-portada.mp4",
   poster: {
-    src: "/images/home/fachada-jardin.webp",
-    alt: "Fachada de Clínica La Esperanza",
+    src: "/images/portafolio/hero-video-poster.webp",
+    alt: "Recepción de Clínica La Esperanza",
   },
 };
 
