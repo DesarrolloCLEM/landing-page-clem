@@ -10,7 +10,7 @@ export const urologiaPage: PortfolioPageContent = {
       kind: "banner",
       image: {
         src: "/images/services/cuidado-critico-2.webp",
-        alt: "Urología",
+        alt: "Especialistas revisando la historia clínica en tabletas",
       },
     },
     {
@@ -26,15 +26,6 @@ export const urologiaPage: PortfolioPageContent = {
       title: "Atención especializada en salud urológica",
       body: [
         "Algunas condiciones urológicas pueden generar molestias o afectar la calidad de vida. Una valoración oportuna permite identificar sus causas y establecer el manejo más adecuado.",
-      ],
-    },
-    {
-      kind: "gallery",
-      images: [
-        {
-          src: "/images/portafolio/chatgpt-image-5-sept-2026-11_25_48-410x231.webp",
-          alt: "Urología",
-        },
       ],
     },
     {
@@ -70,10 +61,6 @@ export const urologiaPage: PortfolioPageContent = {
         {
           title: "Salud masculina",
           body: "Valoración de condiciones relacionadas con la salud urológica y reproductiva del hombre.",
-        },
-        {
-          title: "UCI Adultos",
-          body: "Cuidados intensivos para pacientes adultos en estado crítico.",
         },
       ],
     },

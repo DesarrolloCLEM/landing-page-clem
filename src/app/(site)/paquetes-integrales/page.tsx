@@ -1,14 +1,14 @@
 import type { Metadata } from "next";
 
-import { PackagesPage } from "@/features/app-clem";
+import { PackagesIndexPage } from "@/features/packages";
 
 export const metadata: Metadata = {
   title: "Paquetes integrales",
   description:
-    "Paquetes de salud de Clínica La Esperanza: Latidos de vida, Mujer Sana y Listo para entrenar, disponibles en AppCLEM.",
+    "Portafolios de paquetes de salud de Clínica La Esperanza para cada etapa de la vida: compara los paquetes, consulta su precio y escríbenos por WhatsApp.",
   alternates: { canonical: "/paquetes-integrales/" },
 };
 
 export default function Page() {
-  return <PackagesPage />;
+  return <PackagesIndexPage />;
 }

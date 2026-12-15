@@ -1,0 +1,72 @@
+{
+  "$schema": "../portfolio.schema.json",
+  "schemaVersion": 1,
+  "slug": "bienestar-digestivo",
+  "published": true,
+  "order": 1,
+  "name": "Bienestar Digestivo",
+  "tagline": "Cuidamos tu digestión, cuidamos tu bienestar",
+  "description": "Chequeos para valorar tu salud digestiva con especialistas, estudios diagnósticos e informe médico con recomendaciones.",
+  "theme": "coral",
+  "coverSlide": {
+    "src": "/images/paquetes/bienestar-digestivo-portada-canva.webp",
+    "alt": "Portada del portafolio Bienestar Digestivo: una mujer bebe jugo de naranja en una cocina luminosa con el aparato digestivo resaltado, junto al lema «Cuidamos tu digestión, cuidamos tu bienestar» y los paquetes Esencial, Completo e Integral."
+  },
+  "shareImage": {
+    "src": "/images/paquetes/bienestar-digestivo-portada-og.webp",
+    "alt": "Portada del portafolio Bienestar Digestivo: una mujer bebe jugo de naranja en una cocina luminosa con el aparato digestivo resaltado, junto al lema «Cuidamos tu digestión, cuidamos tu bienestar» y los paquetes Esencial, Completo e Integral."
+  },
+  "brochure": {
+    "src": "/documentos/paquetes/bienestar-digestivo.pdf",
+    "sizeBytes": 2391210
+  },
+  "packages": [
+    {
+      "id": "bienestar-esencial",
+      "name": "Bienestar esencial",
+      "price": 1000000,
+      "items": [
+        {
+          "title": "Consulta con internista o gastroenterólogo",
+          "detail": "Valoración médica especializada."
+        },
+        {
+          "title": "Endoscopia digestiva alta",
+          "detail": "Visualización del tracto digestivo superior."
+        },
+        {
+          "title": "Informe médico",
+          "detail": "Resultados y recomendaciones."
+        }
+      ]
+    },
+    {
+      "id": "bienestar-integral",
+      "name": "Bienestar integral",
+      "price": 2000000,
+      "includes": "bienestar-esencial",
+      "items": [
+        {
+          "title": "Colonoscopia total",
+          "detail": "Evaluación completa del colon para detección temprana de lesiones."
+        },
+        {
+          "title": "Sedación supervisada",
+          "detail": "Comodidad y seguridad."
+        },
+        {
+          "title": "Biopsias (si aplica)",
+          "detail": "Toma de muestras para diagnóstico preciso."
+        },
+        {
+          "title": "Informe médico detallado",
+          "detail": "Resultados claros con recomendaciones personalizadas."
+        },
+        {
+          "title": "Valoración por nutrición",
+          "detail": "Consulta y dieta."
+        }
+      ]
+    }
+  ]
+}

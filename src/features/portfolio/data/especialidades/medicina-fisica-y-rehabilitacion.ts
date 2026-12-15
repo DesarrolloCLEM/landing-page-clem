@@ -7,13 +7,6 @@ export const medicinaFisicaPage: PortfolioPageContent = {
   back: { label: "Volver a servicios", href: "/portafolio/consulta-externa/" },
   blocks: [
     {
-      kind: "banner",
-      image: {
-        src: "/images/portafolio/ft.webp",
-        alt: "Medicina Física y Rehabilitación",
-      },
-    },
-    {
       kind: "intro",
       title: "Medicina Física y Rehabilitación",
       body: [
@@ -23,10 +16,6 @@ export const medicinaFisicaPage: PortfolioPageContent = {
     {
       kind: "feature",
       title: "Una nueva forma de avanzar",
-      image: {
-        src: "/images/portafolio/chatgpt-image-7-sept-2026-10_14_31-768x432.webp",
-        alt: "Medicina Física y Rehabilitación",
-      },
     },
     {
       kind: "cards",
@@ -54,34 +43,18 @@ export const medicinaFisicaPage: PortfolioPageContent = {
     {
       kind: "feature",
       title: "Rehabilitación que se adapta a ti",
-      image: {
-        src: "/images/portafolio/chatgpt-image-7-sept-2026-10_10_23-768x432.webp",
-        alt: "Medicina Física y Rehabilitación",
-      },
     },
     {
       kind: "feature",
       body: ["Evaluación", "Conocemos tus capacidades y limitaciones."],
-      image: {
-        src: "/images/portafolio/chatgpt-image-7-sept-2026-10_12_04-1024x576.webp",
-        alt: "Medicina Física y Rehabilitación",
-      },
     },
     {
       kind: "feature",
       body: ["Objetivos", "Definimos hacia dónde quieres llegar."],
-      image: {
-        src: "/images/portafolio/chatgpt-image-7-sept-2026-10_24_21-1024x576.webp",
-        alt: "Medicina Física y Rehabilitación",
-      },
     },
     {
       kind: "feature",
       body: ["Evolución", "Adaptamos el proceso a tus avances."],
-      image: {
-        src: "/images/portafolio/chatgpt-image-7-sept-2026-10_16_56-1024x576.webp",
-        alt: "Medicina Física y Rehabilitación",
-      },
     },
     {
       kind: "closing",

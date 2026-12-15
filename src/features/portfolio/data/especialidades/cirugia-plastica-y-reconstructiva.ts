@@ -7,13 +7,6 @@ export const cirugiaPlasticaPage: PortfolioPageContent = {
   back: { label: "Volver a servicios", href: "/portafolio/consulta-externa/" },
   blocks: [
     {
-      kind: "banner",
-      image: {
-        src: "/images/portafolio/228.webp",
-        alt: "Cirugía Plástica",
-      },
-    },
-    {
       kind: "intro",
       title: "Cirugía Plástica",
       body: [
@@ -33,18 +26,10 @@ export const cirugiaPlasticaPage: PortfolioPageContent = {
     {
       kind: "feature",
       title: "¿Qué ofrecemos?",
-      image: {
-        src: "/images/portafolio/chatgpt-image-5-sept-2026-10_57_56-410x231.webp",
-        alt: "Cirugía Plástica",
-      },
     },
     {
       kind: "feature",
       body: ["Cirugía estética"],
-      image: {
-        src: "/images/portafolio/chatgpt-image-5-sept-2026-11_03_36-1024x576.webp",
-        alt: "Cirugía Plástica",
-      },
     },
     {
       kind: "feature",

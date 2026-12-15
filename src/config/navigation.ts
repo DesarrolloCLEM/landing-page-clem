@@ -1,13 +1,19 @@
-import { healthPackages } from "./site";
+import { getPublishedPortfolios } from "./packages";
+import { packageHref } from "./packages/href";
+import { serviceAreas } from "./services";
 
 export type NavLink = {
   label: string;
   href: string;
-  /** Opens outside the site (AppCLEM, WhatsApp...). */
+  /** Opens outside the site (WhatsApp, redes...). */
   external?: boolean;
 };
 
-export type NavItem = NavLink & { children?: NavLink[] };
+/** Titled block of links inside a mega menu panel. */
+export type NavGroup = { id: string; label: string; links: NavLink[] };
+
+/** `groups` render as titled columns; `children` are plain links (the panel footer when both exist). */
+export type NavItem = NavLink & { children?: NavLink[]; groups?: NavGroup[] };
 
 export const mainNav: NavItem[] = [
   { label: "Inicio", href: "/" },
@@ -28,17 +34,12 @@ export const mainNav: NavItem[] = [
   {
     label: "Nuestros servicios",
     href: "/servicios/",
+    groups: serviceAreas.map(({ id, label, services }) => ({
+      id,
+      label,
+      links: services.map((service) => ({ label: service.label, href: service.href })),
+    })),
     children: [
-      { label: "Urgencias", href: "/servicios/urgencias/" },
-      { label: "Hospitalización", href: "/servicios/hospitalizacion/" },
-      { label: "Cirugía", href: "/servicios/cirugia/" },
-      { label: "Consulta externa", href: "/servicios/consulta-externa/" },
-      { label: "Cuidado crítico", href: "/servicios/cuidado-critico/" },
-      {
-        label: "Diagnóstico y apoyo terapéutico",
-        href: "/servicios/diagnostico-y-apoyo-terapeutico/",
-      },
-      { label: "Especialidades", href: "/servicios/#especialidades" },
       { label: "Programas especiales", href: "/servicios/programas/" },
       { label: "Todos los servicios", href: "/servicios/" },
     ],
@@ -48,7 +49,10 @@ export const mainNav: NavItem[] = [
     href: "/paquetes-integrales/",
     children: [
       { label: "Todos los paquetes", href: "/paquetes-integrales/" },
-      ...healthPackages.map((item) => ({ label: item.name, href: item.href, external: true })),
+      ...getPublishedPortfolios().map(({ name, slug }) => ({
+        label: name,
+        href: packageHref(slug),
+      })),
     ],
   },
   {

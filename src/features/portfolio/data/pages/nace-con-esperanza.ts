@@ -10,7 +10,7 @@ export const naceConEsperanzaPage: PortfolioPageContent = {
     {
       kind: "banner",
       image: {
-        src: "/images/services/nace-con-esperanza-portada.webp",
+        src: "/images/services/nace-con-esperanza-portada.png",
         alt: "Madre con su recién nacido",
       },
     },
@@ -177,7 +177,7 @@ export const naceConEsperanzaPage: PortfolioPageContent = {
       kind: "gallery",
       images: [
         {
-          src: "/images/services/nace-con-esperanza-3.webp",
+          src: "/images/services/nace-con-esperanza-3.png",
           alt: "Madre amamantando a su recién nacido",
         },
         {

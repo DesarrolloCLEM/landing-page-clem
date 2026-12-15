@@ -7,34 +7,9 @@ export const anestesiologiaPage: PortfolioPageContent = {
   back: { label: "Volver a servicios", href: "/portafolio/consulta-externa/" },
   blocks: [
     {
-      kind: "banner",
-      image: {
-        src: "/images/portafolio/bb.webp",
-        alt: "Anestesiología",
-      },
-    },
-    {
       kind: "intro",
       title: "Anestesiología",
       body: ["Un equipo dedicado a que cada procedimiento sea seguro, cómodo y libre de dolor."],
-    },
-    {
-      kind: "gallery",
-      images: [
-        {
-          src: "/images/portafolio/chatgpt-image-27-ago-2026-15_31_38-1024x696.webp",
-          alt: "Anestesiología",
-        },
-      ],
-    },
-    {
-      kind: "gallery",
-      images: [
-        {
-          src: "/images/portafolio/chatgpt-image-27-ago-2026-15_45_53-1024x576.webp",
-          alt: "Anestesiología",
-        },
-      ],
     },
     {
       kind: "cards",

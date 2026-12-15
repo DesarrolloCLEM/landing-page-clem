@@ -7,13 +7,6 @@ export const medicinaInternaPage: PortfolioPageContent = {
   back: { label: "Volver a servicios", href: "/portafolio/consulta-externa/" },
   blocks: [
     {
-      kind: "banner",
-      image: {
-        src: "/images/portafolio/md2.webp",
-        alt: "Medicina Interna",
-      },
-    },
-    {
       kind: "intro",
       title: "Medicina Interna",
       body: [
@@ -75,10 +68,6 @@ export const medicinaInternaPage: PortfolioPageContent = {
       body: [
         "Evaluamos cada caso considerando las diferentes condiciones que pueden influir en la salud del paciente, buscando establecer un diagnóstico y un plan de manejo acorde con sus necesidades.",
       ],
-      image: {
-        src: "/images/portafolio/chatgpt-image-3-sept-2026-09_31_07-410x231.webp",
-        alt: "Medicina Interna",
-      },
     },
     {
       kind: "feature",

@@ -11,7 +11,7 @@ export const consultaExternaPage: PortfolioPageContent = {
     {
       kind: "banner",
       image: {
-        src: "/images/services/consulta-externa-portada.webp",
+        src: "/images/services/consulta-externa-portada.png",
         alt: "Sala de espera de consulta externa",
       },
     },
@@ -26,7 +26,7 @@ export const consultaExternaPage: PortfolioPageContent = {
       kind: "feature",
       title: "Consultorios modernos y confortables",
       image: {
-        src: "/images/portafolio/r6ph7609-1-1024x683.webp",
+        src: "/images/services/consulta-externa-consultorios.jpg",
         alt: "Consultorio de consulta externa",
       },
       body: [
@@ -81,9 +81,14 @@ export const consultaExternaPage: PortfolioPageContent = {
       kind: "gallery",
       title: "Espacios pensados para el bienestar del paciente",
       images: [
-        { src: "/images/portafolio/r6ph7617-1-650x572.webp", alt: "Sala de espera" },
-        { src: "/images/portafolio/r6ph7615-650x572.webp", alt: "Consultorio médico" },
-        { src: "/images/portafolio/aws-1-650x572.webp", alt: "Área de consulta externa" },
+        {
+          src: "/images/services/consulta-externa-recepcion.jpg",
+          alt: "Recepción de la clínica con el logo sobre una pared de listones de madera",
+        },
+        {
+          src: "/images/services/consulta-externa-espacios.jpg",
+          alt: "Rincón de espera con mesón de madera, flores, una cruz y dos pufs azules",
+        },
       ],
     },
     {

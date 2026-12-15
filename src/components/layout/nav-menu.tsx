@@ -6,27 +6,34 @@ import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 
 import { ExternalLink } from "@/components/ui";
-import type { NavItem, NavLink } from "@/config/navigation";
+import type { NavGroup, NavItem, NavLink } from "@/config/navigation";
 import { cn } from "@/lib/cn";
 import { isActivePath } from "@/lib/is-active-path";
 
 // Client island: submenus need aria-expanded, Escape and click-outside handling,
 // which hover/focus-within CSS alone cannot provide accessibly.
 
+// Above this many children the submenu panel switches to columns with its own scroll.
+const MANY_CHILDREN = 10;
+
 const topLinkClassName =
   "inline-flex min-h-11 items-center gap-1 rounded-full px-3 font-heading text-[0.95rem] font-bold text-navy transition-colors hover:bg-brand-50 hover:text-primary";
 
 function SubmenuLink({
   link,
-  pathname,
+  isCurrent,
   onNavigate,
+  compact = false,
 }: {
   link: NavLink;
-  pathname: string;
+  isCurrent: boolean;
   onNavigate: () => void;
+  compact?: boolean;
 }) {
-  const className =
-    "block rounded-lg px-3 py-2.5 text-sm font-semibold text-ink transition-colors hover:bg-brand-50 hover:text-primary";
+  const className = cn(
+    "block rounded-lg px-3 text-sm font-semibold text-ink transition-colors hover:bg-brand-50 hover:text-primary",
+    compact ? "py-1.5" : "py-2.5",
+  );
 
   if (link.external) {
     return (
@@ -36,7 +43,6 @@ function SubmenuLink({
     );
   }
 
-  const isCurrent = pathname === link.href;
   return (
     <Link
       href={link.href}
@@ -46,6 +52,63 @@ function SubmenuLink({
     >
       {link.label}
     </Link>
+  );
+}
+
+/**
+ * Several services can share one destination, so only the first link that matches the
+ * page is marked as current (a single `aria-current="page"` per panel).
+ */
+function findCurrentLink(item: NavItem, pathname: string): NavLink | undefined {
+  const links = [...(item.groups?.flatMap((group) => group.links) ?? []), ...(item.children ?? [])];
+  return links.find((link) => !link.external && link.href.split("#")[0] === pathname);
+}
+
+function GroupsPanel({
+  groups,
+  footer,
+  current,
+  onNavigate,
+}: {
+  groups: NavGroup[];
+  footer: NavLink[];
+  current: NavLink | undefined;
+  onNavigate: () => void;
+}) {
+  return (
+    <div className="flex max-h-[calc(100svh-9rem)] flex-col rounded-card border border-border bg-white shadow-card-hover">
+      <ul className="min-h-0 flex-1 columns-3 gap-x-4 overflow-y-auto overscroll-contain p-3 2xl:columns-4">
+        {groups.map((group) => (
+          <li key={group.id} className="mb-4 break-inside-avoid">
+            <p
+              id={`${group.id}-title`}
+              className="px-3 py-1 font-heading text-sm font-bold text-navy"
+            >
+              {group.label}
+            </p>
+            <ul aria-labelledby={`${group.id}-title`} className="flex flex-col">
+              {group.links.map((link) => (
+                <li key={link.label}>
+                  <SubmenuLink
+                    link={link}
+                    isCurrent={link === current}
+                    onNavigate={onNavigate}
+                    compact
+                  />
+                </li>
+              ))}
+            </ul>
+          </li>
+        ))}
+      </ul>
+      <ul className="flex shrink-0 flex-wrap gap-x-2 border-t border-border p-2">
+        {footer.map((link) => (
+          <li key={link.href}>
+            <SubmenuLink link={link} isCurrent={link === current} onNavigate={onNavigate} />
+          </li>
+        ))}
+      </ul>
+    </div>
   );
 }
 
@@ -100,10 +163,15 @@ export function NavMenu({ items }: { items: NavItem[] }) {
 
           const isOpen = openIndex === index;
           const panelId = `submenu-${index}`;
+          const hasManyChildren = item.children.length > MANY_CHILDREN;
+          const hasGroups = Boolean(item.groups?.length);
+          const current = findCurrentLink(item, pathname);
           return (
             <li
               key={item.href}
-              className="relative"
+              // With groups the panel anchors to the (sticky) header to be centered under it,
+              // so the item grows its hover area down to the panel instead of being `relative`.
+              className={hasGroups ? "-my-6 py-6" : "relative"}
               onMouseEnter={() => setOpenIndex(index)}
               onMouseLeave={close}
               onBlur={(event) => {
@@ -129,15 +197,40 @@ export function NavMenu({ items }: { items: NavItem[] }) {
               <div
                 id={panelId}
                 hidden={!isOpen}
-                className="absolute top-full left-0 z-50 w-72 pt-2"
+                className={cn(
+                  "absolute top-full z-50 pt-2",
+                  hasGroups
+                    ? "left-1/2 w-[min(72rem,calc(100vw-3rem))] -translate-x-1/2"
+                    : cn("left-0", hasManyChildren ? "w-[32rem] 2xl:w-[46rem]" : "w-72"),
+                )}
               >
-                <ul className="flex flex-col gap-0.5 rounded-card border border-border bg-white p-2 shadow-card-hover">
-                  {item.children.map((child) => (
-                    <li key={child.href}>
-                      <SubmenuLink link={child} pathname={pathname} onNavigate={close} />
-                    </li>
-                  ))}
-                </ul>
+                {item.groups && hasGroups ? (
+                  <GroupsPanel
+                    groups={item.groups}
+                    footer={item.children}
+                    current={current}
+                    onNavigate={close}
+                  />
+                ) : (
+                  <ul
+                    className={cn(
+                      "rounded-card border border-border bg-white p-2 shadow-card-hover",
+                      hasManyChildren
+                        ? "grid max-h-[calc(100svh-9rem)] grid-cols-2 content-start gap-0.5 overflow-y-auto overscroll-contain 2xl:grid-cols-3"
+                        : "flex flex-col gap-0.5",
+                    )}
+                  >
+                    {item.children.map((child) => (
+                      <li key={child.href}>
+                        <SubmenuLink
+                          link={child}
+                          isCurrent={child === current}
+                          onNavigate={close}
+                        />
+                      </li>
+                    ))}
+                  </ul>
+                )}
               </div>
             </li>
           );

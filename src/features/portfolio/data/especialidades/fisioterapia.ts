@@ -7,13 +7,6 @@ export const fisioterapiaPage: PortfolioPageContent = {
   back: { label: "Volver a servicios", href: "/portafolio/consulta-externa/" },
   blocks: [
     {
-      kind: "banner",
-      image: {
-        src: "/images/portafolio/t.webp",
-        alt: "Fisioterapia",
-      },
-    },
-    {
       kind: "intro",
       title: "Fisioterapia",
       subtitle: "Recupera el movimiento, recupera tu bienestar.",
@@ -29,30 +22,22 @@ export const fisioterapiaPage: PortfolioPageContent = {
       ],
     },
     {
-      kind: "gallery",
-      images: [
-        {
-          src: "/images/portafolio/chatgpt-image-5-sept-2026-10_10_01-410x231.webp",
-          alt: "Fisioterapia",
-        },
-      ],
-    },
-    {
       kind: "cards",
+      title: "Nuestros servicios",
       items: [
         {
-          title: "Nuestros servicios",
-          body: "Rehabilitación Cardíaca Programa de recuperación y acondicionamiento físico para personas con enfermedades cardiovasculares o después de procedimientos cardíacos, orientado a mejorar la capacidad funcional y favorecer una recuperación segura. Terapia física y rehabilitación Intervenciones dirigidas a recuperar el movimiento, la fuerza y la funcionalidad después de lesiones, enfermedades, cirugías o condiciones que limitan la movilidad.",
+          title: "Rehabilitación Cardíaca",
+          body: "Programa de recuperación y acondicionamiento físico para personas con enfermedades cardiovasculares o después de procedimientos cardíacos, orientado a mejorar la capacidad funcional y favorecer una recuperación segura.",
+        },
+        {
+          title: "Terapia física y rehabilitación",
+          body: "Intervenciones dirigidas a recuperar el movimiento, la fuerza y la funcionalidad después de lesiones, enfermedades, cirugías o condiciones que limitan la movilidad.",
         },
       ],
     },
     {
       kind: "feature",
       title: "Movimiento y funcionalidad",
-      image: {
-        src: "/images/portafolio/chatgpt-image-5-sept-2026-10_11_38-410x231.webp",
-        alt: "Fisioterapia",
-      },
     },
     {
       kind: "cards",

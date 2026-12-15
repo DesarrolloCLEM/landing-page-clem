@@ -22,7 +22,7 @@ export const habitacionEstandarPage: PortfolioPageContent = {
     {
       kind: "gallery",
       images: [
-        { src: "/images/services/habitacion-estandar-portada.webp", alt: "Habitación Estándar" },
+        { src: "/images/services/habitacion-estandar-portada.png", alt: "Habitación Estándar" },
         {
           src: "/images/services/habitacion-estandar-1.webp",
           alt: "Cama de la Habitación Estándar",
@@ -54,7 +54,7 @@ export const habitacionPlusPage: PortfolioPageContent = {
     {
       kind: "gallery",
       images: [
-        { src: "/images/services/habitacion-plus-portada.webp", alt: "Habitación Plus" },
+        { src: "/images/services/habitacion-plus-portada.png", alt: "Habitación Plus" },
         {
           src: "/images/services/habitacion-plus-1.webp",
           alt: "Detalle de la cama de la Habitación Plus",
@@ -93,7 +93,7 @@ export const suiteSerenaPage: PortfolioPageContent = {
         { src: "/images/services/suite-serena-portada.webp", alt: "Suite Serena" },
         { src: "/images/services/suite-serena-1.webp", alt: "Sala de la Suite Serena" },
         { src: "/images/services/suite-serena-2.webp", alt: "Sofá y flores en la Suite Serena" },
-        { src: "/images/services/suite-serena-3.webp", alt: "Cama de la Suite Serena" },
+        { src: "/images/services/suite-serena-3.png", alt: "Cama de la Suite Serena" },
         {
           src: "/images/services/suite-serena-menu-desayuno.webp",
           alt: "Desayuno del menú de la Suite Serena",

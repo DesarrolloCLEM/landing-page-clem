@@ -6,6 +6,7 @@ export type {
   RoomFeature,
   SectionLayout,
   ServiceEntry,
+  ServiceFact,
   ServiceKind,
   SpecialtyArea,
 } from "./types";
@@ -32,3 +33,5 @@ export { programs, programsIntro } from "./programs";
 export { specialties } from "./specialties";
 
 export { units } from "./units";
+
+export { serviceAreas, type AreaService, type ServiceArea } from "./areas";

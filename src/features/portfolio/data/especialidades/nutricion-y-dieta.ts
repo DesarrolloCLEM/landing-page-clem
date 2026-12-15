@@ -7,13 +7,6 @@ export const nutricionPage: PortfolioPageContent = {
   back: { label: "Volver a servicios", href: "/portafolio/consulta-externa/" },
   blocks: [
     {
-      kind: "banner",
-      image: {
-        src: "/images/portafolio/nutricion.webp",
-        alt: "Nutrición y Dietética",
-      },
-    },
-    {
       kind: "intro",
       title: "Nutrición y Dieta",
       body: [
@@ -26,10 +19,6 @@ export const nutricionPage: PortfolioPageContent = {
       body: [
         "Una alimentación adecuada debe tener en cuenta las necesidades de cada persona, sus hábitos, preferencias y condiciones particulares. Nuestro servicio de Nutrición y Dieta busca ayudarte a construir una relación más consciente y equilibrada con la alimentación.",
       ],
-      image: {
-        src: "/images/portafolio/chatgpt-image-7-sept-2026-10_00_25-768x432.webp",
-        alt: "Nutrición y Dietética",
-      },
     },
     {
       kind: "cards",

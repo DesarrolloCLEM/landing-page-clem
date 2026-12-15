@@ -1,18 +1,16 @@
-import { ArrowRight, Mail, MapPin, Phone } from "lucide-react";
+import { ArrowRight, BedDouble, Building2, Construction, Mail, MapPin, Phone } from "lucide-react";
+import { Fragment } from "react";
 import Image from "next/image";
 import Link from "next/link";
 
 import { Container, Grid, Section } from "@/components/layout";
-import { Badge, Heading, ImageGallery, Text } from "@/components/ui";
+import { Badge, Heading, IconBox, Text } from "@/components/ui";
 import { contact, siteConfig } from "@/config/site";
 
 import {
   contactClosing,
   expansionHighlights,
-  institutionalInfrastructure,
   newInfrastructure,
-  numberedServices,
-  projectImages,
   serviceCards,
   servicesIntro,
   stories,
@@ -30,8 +28,9 @@ export function PortfolioHomePage() {
 
       <Section
         id="NuestrosServicios"
-        tone="surface"
         spacing="default"
+        // Brand tint instead of surface: it follows the grey tabs band and needs its own color.
+        className="bg-brand-50"
         aria-labelledby="services-title"
       >
         <Container className="flex flex-col gap-10">
@@ -43,37 +42,6 @@ export function PortfolioHomePage() {
               {servicesIntro}
             </Text>
           </div>
-
-          <Grid as="ul" cols={4} gap="sm" className="xl:grid-cols-5">
-            {numberedServices.map((service) => (
-              <li key={service.number}>
-                <Link
-                  href={service.href}
-                  className="group flex h-full flex-col overflow-hidden rounded-card border border-border bg-white shadow-card transition-shadow hover:shadow-card-hover"
-                >
-                  <div className="relative aspect-square">
-                    <Image
-                      src={service.image.src}
-                      alt={service.image.alt}
-                      fill
-                      sizes="(min-width: 1280px) 20vw, (min-width: 1024px) 25vw, (min-width: 640px) 50vw, 100vw"
-                      className="object-cover transition-transform duration-300 group-hover:scale-105 motion-reduce:transition-none"
-                    />
-                  </div>
-                  <div className="flex flex-1 flex-col gap-1.5 p-4">
-                    <h3 className="font-heading text-base font-bold text-navy">{service.title}</h3>
-                    <p className="text-sm leading-relaxed text-ink-muted">{service.summary}</p>
-                    <span
-                      aria-hidden="true"
-                      className="mt-auto pt-2 font-heading text-2xl font-extrabold text-primary/30"
-                    >
-                      {service.number}
-                    </span>
-                  </div>
-                </Link>
-              </li>
-            ))}
-          </Grid>
 
           <Grid as="ul" cols={4} gap="md">
             {serviceCards.map((card) => (
@@ -105,101 +73,36 @@ export function PortfolioHomePage() {
         </Container>
       </Section>
 
-      <Section spacing="default" aria-labelledby="project-title">
-        <Container className="flex flex-col gap-8">
-          <div className="flex flex-col gap-3">
-            <Heading as="h2" id="project-title" size="xl">
-              {newInfrastructure.title}
-            </Heading>
-            <Text tone="muted" className="max-w-3xl">
-              {newInfrastructure.description}
-            </Text>
-          </div>
-          <ImageGallery images={projectImages} />
-          <div className="flex flex-col items-start gap-4">
-            <Text size="lead" tone="muted" className="max-w-3xl">
-              {newInfrastructure.description}
-            </Text>
-            <Link
-              href={newInfrastructure.cta.href}
-              className="inline-flex min-h-12 items-center gap-2 rounded-full bg-primary px-6 font-heading font-bold text-white transition-opacity hover:opacity-90"
-            >
-              {newInfrastructure.cta.label}
-              <ArrowRight aria-hidden="true" className="size-4" />
-            </Link>
-          </div>
-        </Container>
-      </Section>
-
-      <Section tone="surface" spacing="default" aria-labelledby="institutional-title">
-        <Container className="flex flex-col gap-8">
-          <Heading as="h2" id="institutional-title" size="xl">
-            Infraestructura institucional
-          </Heading>
-          <Grid as="ul" cols={3} gap="md">
-            {institutionalInfrastructure.map((item) => (
-              <li
-                key={item.caption}
-                className="overflow-hidden rounded-card border border-border bg-white shadow-card"
-              >
-                <div className="relative aspect-[3/2]">
-                  <Image
-                    src={item.image.src}
-                    alt={item.image.alt}
-                    fill
-                    sizes="(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw"
-                    className="object-cover"
-                  />
-                </div>
-                <p className="p-5 font-heading text-lg font-bold text-navy">{item.caption}</p>
-              </li>
-            ))}
-          </Grid>
-        </Container>
-      </Section>
-
       <Section id="Infraestructura" spacing="default" aria-labelledby="growth-title">
-        <Container className="flex flex-col gap-8">
-          <div className="flex flex-col gap-3">
-            <Heading as="h2" id="growth-title" size="xl">
-              {newInfrastructure.title}
-            </Heading>
-            <Text tone="muted" className="max-w-3xl">
-              {newInfrastructure.description}
-            </Text>
-          </div>
-          <div className="relative aspect-[16/9] overflow-hidden rounded-card">
-            <Image
-              src={newInfrastructure.image.src}
-              alt={newInfrastructure.image.alt}
-              fill
-              sizes="(min-width: 1024px) 70vw, 100vw"
-              className="object-cover"
-            />
-          </div>
-          <ul className="grid gap-6 sm:grid-cols-3">
-            {expansionHighlights.map((stat) => (
-              <li
-                key={stat.caption}
-                className="flex flex-col items-center gap-1 rounded-card border border-border bg-white p-6 text-center shadow-card"
+        <Container className="flex flex-col gap-10">
+          <div className="grid items-center gap-8 lg:grid-cols-2 lg:gap-14">
+            <div className="flex flex-col items-start gap-5">
+              <Heading as="h2" id="growth-title" size="xl" className="lg:text-5xl">
+                {newInfrastructure.title}
+              </Heading>
+              <Text size="lead" tone="muted">
+                {newInfrastructure.description}
+              </Text>
+              <Link
+                href="/portafolio/infraestructura/"
+                className="inline-flex min-h-11 items-center gap-1 font-semibold text-emphasis hover:underline"
               >
-                <p className="font-heading text-sm font-bold tracking-wide text-primary uppercase">
-                  {stat.caption}
-                </p>
-                <p className="font-heading text-4xl font-extrabold text-navy">{stat.value}</p>
-                {stat.label ? <p className="text-sm text-ink-muted">{stat.label}</p> : null}
-              </li>
-            ))}
-          </ul>
-          <div>
-            <Link
-              href="/portafolio/infraestructura/"
-              className="inline-flex items-center gap-1 font-semibold text-primary hover:underline"
-            >
-              Conoce más sobre el proyecto
-              <ArrowRight aria-hidden="true" className="size-4" />
-            </Link>
+                Conoce más sobre el proyecto
+                <ArrowRight aria-hidden="true" className="size-4" />
+              </Link>
+            </div>
+            {/* The photo is 1672 px wide: it never shows above 836 px (half its width). */}
+            <div className="relative aspect-[16/9] w-full max-w-[52rem] overflow-hidden rounded-[1.75rem] shadow-card-hover lg:justify-self-end">
+              <Image
+                src={newInfrastructure.image.src}
+                alt={newInfrastructure.image.alt}
+                fill
+                sizes="(min-width: 1280px) 600px, (min-width: 1024px) 45vw, 100vw"
+                className="object-cover"
+              />
+            </div>
           </div>
+          <ExpansionHighlights />
         </Container>
       </Section>
 
@@ -273,5 +176,75 @@ export function PortfolioHomePage() {
         </Container>
       </Section>
     </>
+  );
+}
+
+const toNumber = (value: string) => Number(value.replace(/\D/g, ""));
+
+// The four figures of the clinic in the order of `expansionHighlights`: current beds, new
+// area, total area and projected beds. Beds tell a growth story (107 → 236), areas back it up.
+function ExpansionHighlights() {
+  const [current, newArea, totalArea, projected] = expansionHighlights;
+  if (!current || !newArea || !totalArea || !projected) return null;
+  const share = Math.round((toNumber(current.value) / toNumber(projected.value)) * 100);
+
+  return (
+    <div className="grid gap-4 lg:grid-cols-[1.4fr_1fr] lg:gap-6">
+      <div className="relative isolate flex flex-col gap-6 overflow-hidden rounded-[2rem] bg-linear-to-br from-primary to-navy p-6 text-white shadow-card sm:p-8">
+        <div
+          aria-hidden="true"
+          className="absolute -top-16 -right-16 -z-10 size-56 rounded-full bg-white/10"
+        />
+        <div className="flex items-center gap-3">
+          <IconBox className="bg-white/15 text-white">
+            <BedDouble />
+          </IconBox>
+          <p className="font-heading font-bold text-brand-100">Camas</p>
+        </div>
+        <div className="flex flex-col gap-3 sm:flex-row sm:items-end sm:gap-x-6">
+          {[current, projected].map((stat, index) => (
+            <Fragment key={stat.caption}>
+              {index > 0 && (
+                <ArrowRight
+                  aria-hidden="true"
+                  className="size-7 shrink-0 rotate-90 text-brand-100 sm:mb-8 sm:size-8 sm:rotate-0"
+                />
+              )}
+              <p className="flex flex-col gap-1">
+                <span className="text-sm text-brand-100">{stat.caption}</span>
+                <span className="font-heading text-5xl font-extrabold sm:text-6xl">
+                  {stat.value}
+                </span>
+                {stat.label ? <span className="text-sm text-brand-100">{stat.label}</span> : null}
+              </p>
+            </Fragment>
+          ))}
+        </div>
+        {/* Decorative: today's beds as a share of the projected capacity. */}
+        <div aria-hidden="true" className="h-3 overflow-hidden rounded-full bg-white/15">
+          <div className="h-full rounded-full bg-white" style={{ width: `${share}%` }} />
+        </div>
+      </div>
+
+      <ul className="grid gap-4 sm:grid-cols-2 lg:grid-cols-1 lg:gap-6">
+        {[
+          { stat: newArea, Icon: Construction },
+          { stat: totalArea, Icon: Building2 },
+        ].map(({ stat, Icon }) => (
+          <li
+            key={stat.caption}
+            className="flex items-start gap-4 rounded-[1.5rem] border border-border bg-white p-6 shadow-card"
+          >
+            <IconBox>
+              <Icon />
+            </IconBox>
+            <p className="flex flex-col gap-1">
+              <span className="font-heading text-4xl font-extrabold text-navy">{stat.value}</span>
+              <span className="text-ink-muted">{stat.caption}</span>
+            </p>
+          </li>
+        ))}
+      </ul>
+    </div>
   );
 }

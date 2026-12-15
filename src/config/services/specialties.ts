@@ -167,7 +167,7 @@ export const specialties: ServiceEntry[] = [
     summary:
       "La cirugía cardiovascular es una especialidad que se enfoca en el tratamiento quirúrgico de las enfermedades que afectan los vasos sanguíneos, incluyendo arterias y venas.",
     image: {
-      src: "/images/services/especialidades/cirugia-cardiovascular.webp",
+      src: "/images/services/cirugia-2.jpg",
       alt: "Cirujanos cardiovasculares preparándose en el quirófano",
     },
     intro: [
@@ -1074,7 +1074,7 @@ export const specialties: ServiceEntry[] = [
     area: "Especialidades clínicas",
     summary: "Cuidamos la salud de tu sistema nervioso.",
     image: {
-      src: "/images/services/especialidades/neurologia.webp",
+      src: "/images/portafolio/neurologia-portada.png",
       alt: "Neurólogos revisando estudios de imágenes del cerebro",
     },
     intro: ["Cuidamos la salud de tu sistema nervioso."],
@@ -1397,7 +1397,7 @@ export const specialties: ServiceEntry[] = [
     summary:
       "La ginecología y obstetricia es la especialidad médica dedicada a la salud sexual y reproductiva de las mujeres, con un enfoque integral en la gestación, el parto y la planificación familiar.",
     image: {
-      src: "/images/services/especialidades/ginecologia-y-obstetricia.webp",
+      src: "/images/services/especialidades/ginecologia-y-obstetricia.png",
       alt: "Manos sosteniendo un modelo del aparato reproductor femenino",
     },
     intro: [
@@ -1599,8 +1599,8 @@ export const specialties: ServiceEntry[] = [
     summary:
       "En Clínica La Esperanza ofrecemos un servicio de Pediatría orientado a la prevención, el diagnóstico, el tratamiento y el seguimiento de la salud infantil, brindando una atención cercana, segura y humanizada.",
     image: {
-      src: "/images/services/hospitalizacion-pediatrica-portada.webp",
-      alt: "Madre e hija sonriendo en la consulta pediátrica",
+      src: "/images/services/pediatria-portada.png",
+      alt: "Médico auscultando a un niño sonriente en la consulta pediátrica",
     },
     intro: [
       "En Clínica La Esperanza ofrecemos un servicio de Pediatría orientado a la prevención, el diagnóstico, el tratamiento y el seguimiento de la salud infantil, brindando una atención cercana, segura y humanizada.",
@@ -1950,7 +1950,7 @@ export const specialties: ServiceEntry[] = [
     summary:
       "Servicios de diagnóstico por imágenes para apoyar la detección, evaluación y seguimiento de diferentes condiciones de salud.",
     image: {
-      src: "/images/services/especialidades/radiologia.webp",
+      src: "/images/services/especialidades/radiologia.png",
       alt: "Tecnólogo en radiología posicionando un equipo de rayos X",
     },
     intro: [

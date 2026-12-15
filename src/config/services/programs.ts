@@ -1,8 +1,6 @@
-import { healthPackages } from "@/config/site";
+import { packageHref } from "@/config/packages/href";
 
 import type { ServiceEntry } from "./types";
-
-const packageHref = (slug: string) => healthPackages.find((item) => item.slug === slug)?.href;
 
 export const programsIntro = {
   title: "Programas especiales",
@@ -105,7 +103,7 @@ export const programs: ServiceEntry[] = [
     summary:
       "Un proceso respetuoso y cercano para cada madre, honrando su ritmo y sus decisiones, con todo el respaldo clínico disponible si se necesita.",
     image: {
-      src: "/images/services/nace-con-esperanza-portada.webp",
+      src: "/images/services/nace-con-esperanza-portada.png",
       alt: "Madre sosteniendo a su bebé recién nacido en la habitación",
     },
     intro: [
@@ -237,7 +235,7 @@ export const programs: ServiceEntry[] = [
         alt: "Valoración médica de una gestante",
       },
       {
-        src: "/images/services/nace-con-esperanza-3.webp",
+        src: "/images/services/nace-con-esperanza-3.png",
         alt: "Madre amamantando a su recién nacido",
       },
       {
@@ -280,41 +278,42 @@ export const programs: ServiceEntry[] = [
             description:
               "Un chequeo pensado para quienes practican deporte o quieren empezar, evaluando tu condición general antes de exigir a tu cuerpo.",
             href: packageHref("listo-para-entrenar"),
-            external: true,
           },
           {
             title: "Mujer Sana",
             description:
               "Un espacio de chequeo pensado para la mujer en distintas etapas de su vida, con un enfoque en su bienestar integral.",
             href: packageHref("mujer-sana"),
-            external: true,
           },
           {
             title: "Embarazo Seguro",
             description:
               "Un chequeo preventivo pensado para acompañar a la futura mamá y cuidar su bienestar y el de su bebé.",
+            href: packageHref("embarazo-seguro"),
           },
           {
             title: "Bienestar Digestivo",
             description:
               "Un chequeo enfocado en la salud digestiva, pensado para quienes quieren cuidar este aspecto de su bienestar de forma preventiva.",
+            href: packageHref("bienestar-digestivo"),
           },
           {
             title: "Bienestar Urológico",
             description:
               "Un chequeo enfocado en la salud urológica, pensado para la detección temprana y el cuidado preventivo.",
+            href: packageHref("bienestar-urologico"),
           },
           {
-            title: "Creciendo Bien",
+            title: "Crecer Bien",
             description:
               "Un chequeo pensado para acompañar el crecimiento y desarrollo de los más pequeños de la casa.",
+            href: packageHref("crecer-bien"),
           },
           {
             title: "Latidos de Vida",
             description:
               "Un chequeo enfocado en la salud del corazón, pensado para el cuidado preventivo de manera oportuna.",
             href: packageHref("latidos-de-vida"),
-            external: true,
           },
         ],
       },

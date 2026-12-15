@@ -1,0 +1,153 @@
+{
+  "$schema": "../portfolio.schema.json",
+  "schemaVersion": 1,
+  "slug": "chequeo-ejecutivo",
+  "published": true,
+  "order": 8,
+  "name": "Chequeo Ejecutivo",
+  "tagline": "Tu salud, a la medida de tu ritmo de vida",
+  "description": "Chequeos médicos completos en versión Platino y Gold, para mujeres y hombres que quieren conocer su estado de salud de forma integral.",
+  "theme": "navy",
+  "coverSlide": {
+    "src": "/images/paquetes/chequeo-ejecutivo-portada-canva.webp",
+    "alt": "Portada del portafolio Chequeos médicos ejecutivos: una pareja baila frente a unas cortinas blancas, con el lema «Prevención, bienestar y salud en un solo lugar»."
+  },
+  "shareImage": {
+    "src": "/images/paquetes/chequeo-ejecutivo-portada-og.webp",
+    "alt": "Portada del portafolio Chequeos médicos ejecutivos: una pareja baila frente a unas cortinas blancas, con el lema «Prevención, bienestar y salud en un solo lugar»."
+  },
+  "brochure": {
+    "src": "/documentos/paquetes/chequeo-ejecutivo.pdf",
+    "sizeBytes": 4166342
+  },
+  "packages": [
+    {
+      "id": "platino-mujer",
+      "name": "Chequeo ejecutivo Platino mujer",
+      "audience": "Mujer",
+      "price": 3500000,
+      "items": [
+        {
+          "title": "Perfil hormonal"
+        },
+        {
+          "title": "Perfil tiroideo"
+        },
+        {
+          "title": "Perfil hepático"
+        },
+        {
+          "title": "Perfil lipídico"
+        },
+        {
+          "title": "Estudio gastrointestinal"
+        },
+        {
+          "title": "Estudios diagnósticos"
+        },
+        {
+          "title": "Control metabólico y hematológico"
+        },
+        {
+          "title": "Estudios especializados"
+        }
+      ]
+    },
+    {
+      "id": "gold-mujer",
+      "name": "Chequeo ejecutivo Gold mujer",
+      "audience": "Mujer",
+      "price": 2000000,
+      "items": [
+        {
+          "title": "Perfil hormonal"
+        },
+        {
+          "title": "Perfil tiroideo"
+        },
+        {
+          "title": "Perfil hepático"
+        },
+        {
+          "title": "Perfil lipídico"
+        },
+        {
+          "title": "Estudio gastrointestinal"
+        },
+        {
+          "title": "Estudios diagnósticos"
+        },
+        {
+          "title": "Control metabólico y hematológico"
+        },
+        {
+          "title": "Estudios especializados"
+        }
+      ]
+    },
+    {
+      "id": "platino-hombre",
+      "name": "Chequeo ejecutivo Platino hombre",
+      "audience": "Hombre",
+      "price": 3500000,
+      "items": [
+        {
+          "title": "Perfil hormonal"
+        },
+        {
+          "title": "Perfil tiroideo"
+        },
+        {
+          "title": "Perfil hepático"
+        },
+        {
+          "title": "Perfil lipídico"
+        },
+        {
+          "title": "Estudio gastrointestinal"
+        },
+        {
+          "title": "Estudios diagnósticos"
+        },
+        {
+          "title": "Control metabólico y hematológico"
+        },
+        {
+          "title": "Estudios especializados"
+        }
+      ]
+    },
+    {
+      "id": "gold-hombre",
+      "name": "Chequeo ejecutivo Gold hombre",
+      "audience": "Hombre",
+      "price": 1800000,
+      "items": [
+        {
+          "title": "Perfil hormonal"
+        },
+        {
+          "title": "Perfil tiroideo"
+        },
+        {
+          "title": "Perfil hepático"
+        },
+        {
+          "title": "Perfil lipídico"
+        },
+        {
+          "title": "Estudio gastrointestinal"
+        },
+        {
+          "title": "Estudios diagnósticos"
+        },
+        {
+          "title": "Control metabólico y hematológico"
+        },
+        {
+          "title": "Estudios especializados"
+        }
+      ]
+    }
+  ]
+}

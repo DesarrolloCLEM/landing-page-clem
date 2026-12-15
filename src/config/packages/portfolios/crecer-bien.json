@@ -1,0 +1,83 @@
+{
+  "$schema": "../portfolio.schema.json",
+  "schemaVersion": 1,
+  "slug": "crecer-bien",
+  "published": true,
+  "order": 2,
+  "name": "Crecer Bien",
+  "tagline": "Porque crecer sano lo cambia todo",
+  "description": "Chequeos preventivos para acompañar el crecimiento y el desarrollo de niñas, niños y jóvenes en cada etapa.",
+  "theme": "teal",
+  "highlights": [
+    {
+      "icon": "baby",
+      "label": "Primeros años"
+    },
+    {
+      "icon": "graduation-cap",
+      "label": "Crecer aprendiendo"
+    },
+    {
+      "icon": "user-round",
+      "label": "Etapa joven"
+    }
+  ],
+  "coverSlide": {
+    "src": "/images/paquetes/crecer-bien-portada-canva.webp",
+    "alt": "Portada del portafolio Crecer Bien: una niña juega sobre una alfombra con bloques de colores, junto al lema «Porque crecer sano lo cambia todo» y las etapas Primeros años, Crecer aprendiendo y Etapa joven."
+  },
+  "shareImage": {
+    "src": "/images/paquetes/crecer-bien-portada-og.webp",
+    "alt": "Portada del portafolio Crecer Bien: una niña juega sobre una alfombra con bloques de colores, junto al lema «Porque crecer sano lo cambia todo» y las etapas Primeros años, Crecer aprendiendo y Etapa joven."
+  },
+  "brochure": {
+    "src": "/documentos/paquetes/crecer-bien.pdf",
+    "sizeBytes": 5130653
+  },
+  "packages": [
+    {
+      "id": "primeros-anos",
+      "name": "Primeros años",
+      "audience": "3 a 12 años",
+      "price": 400000,
+      "items": [
+        {
+          "title": "Consulta con pediatra o médico general",
+          "detail": "Evaluación del crecimiento."
+        },
+        {
+          "title": "Hemograma completo",
+          "detail": "Control general de salud."
+        },
+        {
+          "title": "Coprológico",
+          "detail": "Revisión digestiva."
+        },
+        {
+          "title": "Valoración por Fonoaudiología",
+          "detail": "Evaluación del lenguaje."
+        }
+      ]
+    },
+    {
+      "id": "etapa-joven",
+      "name": "Etapa joven",
+      "audience": "12 a 17 años",
+      "price": 600000,
+      "items": [
+        {
+          "title": "Perfil lipídico básico",
+          "detail": "Control de colesterol y salud cardiovascular."
+        },
+        {
+          "title": "Valoración nutricional",
+          "detail": "Evaluación de hábitos y estado nutricional."
+        },
+        {
+          "title": "Psicología preventiva",
+          "detail": "Acompañamiento emocional y bienestar mental."
+        }
+      ]
+    }
+  ]
+}

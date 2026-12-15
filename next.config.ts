@@ -62,8 +62,9 @@ const nextConfig: NextConfig = {
   cacheComponents: true,
   poweredByHeader: false,
   images: {
-    // 75 is the default for every image; 90 is used only by the home hero photo.
-    qualities: [75, 90],
+    // A single allowed quality: every image is served at 90, because `quality` values outside
+    // this list are coerced to the closest allowed one (including the default of 75).
+    qualities: [90],
   },
   // The legacy WordPress URLs end with a slash; keep the same format.
   trailingSlash: true,

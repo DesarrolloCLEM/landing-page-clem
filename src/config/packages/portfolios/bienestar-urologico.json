@@ -1,0 +1,67 @@
+{
+  "$schema": "../portfolio.schema.json",
+  "schemaVersion": 1,
+  "slug": "bienestar-urologico",
+  "published": true,
+  "order": 4,
+  "name": "Bienestar Urológico",
+  "tagline": "Prevención, confianza y bienestar para tu salud urológica",
+  "description": "Cuidamos la salud urinaria y prostática a través de evaluaciones médicas preventivas, diagnósticos oportunos y acompañamiento especializado.",
+  "theme": "sky",
+  "highlights": [
+    {
+      "icon": "shield-check",
+      "label": "Prevención"
+    },
+    {
+      "icon": "hand-helping",
+      "label": "Confianza"
+    },
+    {
+      "icon": "hand-heart",
+      "label": "Bienestar"
+    }
+  ],
+  "coverSlide": {
+    "src": "/images/paquetes/bienestar-urologico-portada-canva.webp",
+    "alt": "Portada del portafolio Bienestar urológico: un hombre mayor y uno joven conversan en un sofá blanco, con el texto «Cuidamos la salud urinaria y prostática» y los valores Prevención, Confianza y Bienestar."
+  },
+  "shareImage": {
+    "src": "/images/paquetes/bienestar-urologico-portada-og.webp",
+    "alt": "Portada del portafolio Bienestar urológico: un hombre mayor y uno joven conversan en un sofá blanco, con el texto «Cuidamos la salud urinaria y prostática» y los valores Prevención, Confianza y Bienestar."
+  },
+  "brochure": {
+    "src": "/documentos/paquetes/bienestar-urologico.pdf",
+    "sizeBytes": 1724267
+  },
+  "packages": [
+    {
+      "id": "bienestar-urologico",
+      "name": "Bienestar Urológico",
+      "price": 700000,
+      "description": "Permite una evaluación completa de la salud urinaria y prostática en un solo estudio, combinando prevención, diagnóstico temprano y control integral.",
+      "items": [
+        {
+          "title": "Consulta urológica especializada",
+          "detail": "Valoración médica preventiva y seguimiento profesional."
+        },
+        {
+          "title": "Antígeno Prostático Específico (PSA)",
+          "detail": "Examen para el control y evaluación prostática."
+        },
+        {
+          "title": "Creatinina sérica",
+          "detail": "Permite evaluar la función renal."
+        },
+        {
+          "title": "Hemograma automatizado",
+          "detail": "Análisis clínico para valorar el estado general de salud."
+        },
+        {
+          "title": "Ecografía de vías urinarias",
+          "detail": "Estudio diagnóstico del sistema urinario."
+        }
+      ]
+    }
+  ]
+}

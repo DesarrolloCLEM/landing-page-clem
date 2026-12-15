@@ -16,8 +16,8 @@ export const hospitalizacionPediatricaPage: PortfolioPageContent = {
     {
       kind: "banner",
       image: {
-        src: "/images/services/hospitalizacion-pediatrica-portada.webp",
-        alt: "Madre e hija en la consulta pediátrica",
+        src: "/images/services/pediatria-portada.png",
+        alt: "Médico auscultando a un niño sonriente en la consulta pediátrica",
       },
     },
     {
@@ -45,7 +45,7 @@ export const hospitalizacionPediatricaPage: PortfolioPageContent = {
         },
         {
           title: "Neumología pediátrica",
-          image: { src: "/images/services/urgencias-portada.webp", alt: "" },
+          image: { src: "/images/services/urgencias-portada.jpg", alt: "" },
         },
         {
           title: "Infectología pediátrica",
@@ -58,43 +58,43 @@ export const hospitalizacionPediatricaPage: PortfolioPageContent = {
         {
           title: "Neurocirugía pediátrica",
           image: {
-            src: "/images/portafolio/chatgpt-image-27-ago-2026-12_00_23-e1787850518925-840x542.webp",
+            src: "/images/services/especialidades/ginecologia-y-obstetricia.png",
             alt: "",
           },
         },
         {
           title: "Oncología",
-          image: { src: "/images/portafolio/r6ph7609-1-1-1024x683.webp", alt: "" },
+          image: { src: "/images/services/consulta-externa-consultorios.jpg", alt: "" },
         },
         {
           title: "Endocrinología",
           image: {
-            src: "/images/services/diagnostico-portada.webp",
+            src: "/images/services/diagnostico-portada.png",
             alt: "",
           },
         },
         {
           title: "Nefrología",
           image: {
-            src: "/images/services/hospitalizacion-pediatrica-portada.webp",
+            src: "/images/services/pediatria-portada.png",
             alt: "",
           },
         },
         {
           title: "Oftalmología",
           image: {
-            src: "/images/portafolio/chatgpt-image-27-ago-2026-12_00_23-e1787850518925-840x542.webp",
+            src: "/images/services/especialidades/ginecologia-y-obstetricia.png",
             alt: "",
           },
         },
         {
           title: "Gastroenterología",
-          image: { src: "/images/portafolio/r6ph7609-1-1-1024x683.webp", alt: "" },
+          image: { src: "/images/services/consulta-externa-consultorios.jpg", alt: "" },
         },
         {
           title: "Cirugía pediátrica",
           image: {
-            src: "/images/services/diagnostico-portada.webp",
+            src: "/images/services/diagnostico-portada.png",
             alt: "",
           },
         },

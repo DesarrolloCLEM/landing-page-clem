@@ -9,14 +9,14 @@ export const cardiologiaPediatricaPage: PortfolioPageContent = {
     {
       kind: "banner",
       image: {
-        src: "/images/portafolio/pp.webp",
-        alt: "Cardiología Pediátrica",
+        src: "/images/services/pediatria-portada.png",
+        alt: "Médico auscultando el corazón de un niño sonriente",
       },
     },
     {
       kind: "feature",
       body: [
-        "Cuidado especializado del corazón de los más pequeños. Diagnóstico oportuno, tratamiento avanzado y acompañemiento integral para cuidar cada latdo de su corazon.",
+        "Cuidado especializado del corazón de los más pequeños. Diagnóstico oportuno, tratamiento avanzado y acompañamiento integral para cuidar cada latido de su corazón.",
       ],
     },
     {
@@ -33,15 +33,48 @@ export const cardiologiaPediatricaPage: PortfolioPageContent = {
       ],
     },
     {
+      kind: "feature",
+      title: "Especialistas en el corazón de tu hijo",
+      body: [
+        "En Clínica La Esperanza contamos con un equipo de cardiólogos pediátricos altamente capacitados y tecnología avanzada para evaluar, diagnosticar y tratar enfermedades del corazón en niños y adolescentes. Nuestro enfoque integral y humano nos permite brindar atención segura, personalizada y centrada en el bienestar de cada paciente y su familia.",
+      ],
+    },
+    {
       kind: "cards",
+      title: "¿Qué condiciones tratamos?",
+      body: "Diagnóstico y tratamiento de enfermedades cardíacas congénitas y adquiridas en niños y adolescentes.",
       items: [
         {
-          title: "Especialistas en el corazón de tu hijo",
-          body: "En Clínica La Esperanza contamos con un equipo de cardiólogos pediátricos altamente capacitados y tecnología avanzada para evaluar, diagnosticar y tratar enfermedades del corazón en niños y adolescentes. Nuestro enfoque integral y humano nos permite brindar atención segura, personalizada y centrada en el bienestar de cada paciente y su familia.",
+          title: "Cardiopatías congénitas",
+          body: "Evaluación y manejo de malformaciones cardíacas presentes desde el nacimiento.",
         },
         {
-          title: "¿Qué condiciones tratamos?",
-          body: "Diagnóstico y tratamiento de enfermedades cardíacas congónitas y adquiridas en niños y adolescentes. Cardiopatías congénitas Evaluación y manejo de malformaciones cardíacas presentes desde el nacimiento. Arritmias Diagnóstico y tratamiento de alteraciones en el ritmo cardíaco. Insuficiencia cardíaca Manejo integral para mejorar la función cardíaca y la calidad de vida. Hipertensión pulmonar Diagnóstico y tratamiento especializaco para esta condición. Evaluación predeportiva Valoración cardiológica para actividad física segura. Ecocardiograma pediátrico Estudios avanzados para visualizar la estructura y función del corazón. Seguimiento integral Control y acompañamiento continuo en cada etapa del crecimiento. Acompañamiento a familias Orientación y apoyo emocional durante todo el proceso.",
+          title: "Arritmias",
+          body: "Diagnóstico y tratamiento de alteraciones en el ritmo cardíaco.",
+        },
+        {
+          title: "Insuficiencia cardíaca",
+          body: "Manejo integral para mejorar la función cardíaca y la calidad de vida.",
+        },
+        {
+          title: "Hipertensión pulmonar",
+          body: "Diagnóstico y tratamiento especializado para esta condición.",
+        },
+        {
+          title: "Evaluación predeportiva",
+          body: "Valoración cardiológica para actividad física segura.",
+        },
+        {
+          title: "Ecocardiograma pediátrico",
+          body: "Estudios avanzados para visualizar la estructura y función del corazón.",
+        },
+        {
+          title: "Seguimiento integral",
+          body: "Control y acompañamiento continuo en cada etapa del crecimiento.",
+        },
+        {
+          title: "Acompañamiento a familias",
+          body: "Orientación y apoyo emocional durante todo el proceso.",
         },
       ],
     },

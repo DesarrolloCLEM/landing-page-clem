@@ -17,11 +17,18 @@ import {
 // own speed from 768px (`.cine-layer-*`); on mobile the columns dissolve into a 2-column grid.
 const fullSizeLabel = "Ver imagen en tamaño completo (abre en una pestaña nueva)";
 const [corridor, room, care, exterior] = projectImages;
+// `projectImages` may hold fewer renders than columns (two were retired with the AI images),
+// so missing ones are dropped instead of breaking the prerender.
 const columns = [
   { layer: "cine-layer-fast", images: [corridor, room] },
   { layer: "cine-layer-slow", images: [exterior, newInfrastructure.image] },
   { layer: "cine-layer-fast", images: [care] },
-];
+]
+  .map((column) => ({
+    ...column,
+    images: column.images.filter((image) => image !== undefined),
+  }))
+  .filter((column) => column.images.length > 0);
 
 /**
  * "Nueva infraestructura" and "Infraestructura institucional". The current home repeats the
@@ -90,7 +97,7 @@ export function CinematicInfrastructure() {
             ))}
           </div>
 
-          <dl className="grid gap-10 border-t border-white/20 pt-10 sm:grid-cols-3">
+          <dl className="grid gap-10 border-t border-white/20 pt-10 sm:grid-cols-2 lg:grid-cols-4">
             {expansionHighlights.map((stat) => (
               <div key={stat.caption} className="flex flex-col gap-2">
                 <dt className="order-2 flex flex-col text-white/80">

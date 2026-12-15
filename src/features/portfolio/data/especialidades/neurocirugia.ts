@@ -7,13 +7,6 @@ export const neurocirugiaPage: PortfolioPageContent = {
   back: { label: "Volver a servicios", href: "/portafolio/consulta-externa/" },
   blocks: [
     {
-      kind: "banner",
-      image: {
-        src: "/images/portafolio/neurocirugia_2048x427.webp",
-        alt: "Neurocirugía",
-      },
-    },
-    {
       kind: "intro",
       title: "Neurocirugía",
       body: [
@@ -47,10 +40,6 @@ export const neurocirugiaPage: PortfolioPageContent = {
       body: [
         "La neurocirugía requiere conocimiento especializado, tecnología y una planificación cuidadosa para abordar estructuras complejas del sistema nervioso.",
       ],
-      image: {
-        src: "/images/portafolio/chatgpt-image-2-sept-2026-08_55_52-768x432.webp",
-        alt: "Neurocirugía",
-      },
     },
     {
       kind: "feature",

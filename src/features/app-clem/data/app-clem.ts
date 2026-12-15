@@ -30,11 +30,3 @@ export const appClemPage = {
     ],
   },
 };
-
-export const packagesPage = {
-  title: "Paquetes integrales",
-  description:
-    "Chequeos y paquetes de salud pensados para cada etapa de la vida. Conoce cada paquete y adquiérelo en AppCLEM.",
-  action: "Ver paquete en AppCLEM",
-  note: "Los paquetes se consultan y adquieren en la plataforma AppCLEM.",
-};

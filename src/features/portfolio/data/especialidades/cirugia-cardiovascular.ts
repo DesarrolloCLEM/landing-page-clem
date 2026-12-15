@@ -9,7 +9,7 @@ export const cirugiaCardiovascularPage: PortfolioPageContent = {
     {
       kind: "banner",
       image: {
-        src: "/images/services/especialidades/cirugia-cardiovascular.webp",
+        src: "/images/services/cirugia-2.jpg",
         alt: "Cirugía cardiovascular en el quirófano",
       },
     },
@@ -61,10 +61,6 @@ export const cirugiaCardiovascularPage: PortfolioPageContent = {
       body: [
         "Las procedimientos cardioavasculares requieren una planificacion detallada, equipos especializados y un mancjo coordinado antes, durante y después de cada intervencion.",
       ],
-      image: {
-        src: "/images/portafolio/chatgpt-image-5-sept-2026-10_47_11-410x231.webp",
-        alt: "Cirugía Cardiovascular",
-      },
     },
     {
       kind: "feature",

@@ -22,7 +22,7 @@ export function ServiceCardGrid({ items }: { items: ServiceHighlight[] }) {
       {items.map((item) => (
         <Card as="li" key={item.href} interactive>
           <ViewTransition name={transitionName(item.href)} share="auto" default="none">
-            <CardMedia>
+            <CardMedia className="aspect-[4/3]">
               <Image
                 src={item.image.src}
                 alt={item.image.alt}
@@ -34,7 +34,8 @@ export function ServiceCardGrid({ items }: { items: ServiceHighlight[] }) {
           </ViewTransition>
           <CardHeader>
             <CardTitle>{item.title}</CardTitle>
-            <CardDescription>{item.summary}</CardDescription>
+            {/* Three lines keep the four cards short and even; the full text is one click away. */}
+            <CardDescription className="line-clamp-3">{item.summary}</CardDescription>
           </CardHeader>
           <CardFooter>
             <TextLink href={item.href} withArrow>

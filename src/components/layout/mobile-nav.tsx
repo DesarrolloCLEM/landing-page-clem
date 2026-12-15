@@ -6,8 +6,7 @@ import { usePathname } from "next/navigation";
 import { useEffect, useRef } from "react";
 
 import { buttonVariants, ExternalLink, SocialIcon } from "@/components/ui";
-import type { NavItem, NavLink } from "@/config/navigation";
-import { appointmentLink } from "@/config/navigation";
+import type { NavGroup, NavItem, NavLink } from "@/config/navigation";
 import { contact, socialLinks } from "@/config/site";
 import { cn } from "@/lib/cn";
 import { isActivePath } from "@/lib/is-active-path";
@@ -20,11 +19,11 @@ const rowClassName =
 
 function MobileLink({
   link,
-  pathname,
+  isCurrent,
   nested = false,
 }: {
   link: NavLink;
-  pathname: string;
+  isCurrent: boolean;
   nested?: boolean;
 }) {
   const className = cn(rowClassName, nested && "font-body font-semibold text-ink");
@@ -37,7 +36,6 @@ function MobileLink({
     );
   }
 
-  const isCurrent = pathname === link.href;
   return (
     <Link
       href={link.href}
@@ -49,7 +47,63 @@ function MobileLink({
   );
 }
 
-export function MobileNav({ items }: { items: NavItem[] }) {
+/** Only the first link of a destination is current: several services can share a page. */
+function findCurrentLink(item: NavItem, pathname: string): NavLink | undefined {
+  const links = [...(item.groups?.flatMap((group) => group.links) ?? []), ...(item.children ?? [])];
+  return links.find((link) => !link.external && link.href.split("#")[0] === pathname);
+}
+
+function MobileGroup({ group, current }: { group: NavGroup; current: NavLink | undefined }) {
+  return (
+    <details className="group/sub">
+      <summary
+        className={cn(
+          rowClassName,
+          "min-h-11 cursor-pointer list-none py-1.5 text-sm [&::-webkit-details-marker]:hidden",
+        )}
+      >
+        {group.label}
+        <ChevronDown
+          aria-hidden="true"
+          className="size-4 shrink-0 transition-transform group-open/sub:rotate-180"
+        />
+      </summary>
+      <ul className="ms-3 flex flex-col gap-0.5 border-s border-border ps-2 pb-2">
+        {group.links.map((link) => (
+          <li key={link.label}>
+            <MobileLink link={link} isCurrent={link === current} nested />
+          </li>
+        ))}
+      </ul>
+    </details>
+  );
+}
+
+function MobileSubmenu({ item, pathname }: { item: NavItem; pathname: string }) {
+  const current = findCurrentLink(item, pathname);
+  return (
+    <ul className="ms-3 flex flex-col gap-0.5 border-s border-border ps-2 pb-2">
+      {item.groups?.map((group) => (
+        <li key={group.id}>
+          <MobileGroup group={group} current={current} />
+        </li>
+      ))}
+      {item.children?.map((child) => (
+        <li key={child.href}>
+          <MobileLink link={child} isCurrent={child === current} nested />
+        </li>
+      ))}
+    </ul>
+  );
+}
+
+export function MobileNav({
+  items,
+  appointmentLink,
+}: {
+  items: NavItem[];
+  appointmentLink: NavLink;
+}) {
   const pathname = usePathname();
   const dialogRef = useRef<HTMLDialogElement>(null);
 
@@ -115,16 +169,10 @@ export function MobileNav({ items }: { items: NavItem[] }) {
                           className="size-5 transition-transform group-open:rotate-180"
                         />
                       </summary>
-                      <ul className="ms-3 flex flex-col gap-0.5 border-s border-border ps-2 pb-2">
-                        {item.children.map((child) => (
-                          <li key={child.href}>
-                            <MobileLink link={child} pathname={pathname} nested />
-                          </li>
-                        ))}
-                      </ul>
+                      <MobileSubmenu item={item} pathname={pathname} />
                     </details>
                   ) : (
-                    <MobileLink link={item} pathname={pathname} />
+                    <MobileLink link={item} isCurrent={pathname === item.href} />
                   )}
                 </li>
               ))}

@@ -9,8 +9,8 @@ export const radiologiaPage: PortfolioPageContent = {
     {
       kind: "banner",
       image: {
-        src: "/images/portafolio/radio.webp",
-        alt: "Radiología",
+        src: "/images/services/diagnostico-2.png",
+        alt: "Tecnólogo programando el tomógrafo",
       },
     },
     {
@@ -27,8 +27,8 @@ export const radiologiaPage: PortfolioPageContent = {
         "Contamos con tecnología especializada para obtener imágenes claras y apoyar decisiones médicas oportunas.",
       ],
       image: {
-        src: "/images/portafolio/chatgpt-image-5-sept-2026-09_37_55-410x231.webp",
-        alt: "Radiología",
+        src: "/images/services/especialidades/radiologia.png",
+        alt: "Tecnólogo posicionando el equipo de rayos X para una radiografía de tobillo",
       },
     },
     {
@@ -57,10 +57,6 @@ export const radiologiaPage: PortfolioPageContent = {
       body: [
         "Cada estudio se realiza con atención a tus necesidades y con el respaldo de un equipo especializado.",
       ],
-      image: {
-        src: "/images/portafolio/chatgpt-image-5-sept-2026-09_44_31-768x432.webp",
-        alt: "Radiología",
-      },
     },
     {
       kind: "closing",

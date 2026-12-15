@@ -7,13 +7,6 @@ export const saludMentalPage: PortfolioPageContent = {
   back: { label: "Volver a servicios", href: "/portafolio/consulta-externa/" },
   blocks: [
     {
-      kind: "banner",
-      image: {
-        src: "/images/portafolio/psi.webp",
-        alt: "Salud Mental",
-      },
-    },
-    {
       kind: "intro",
       title: "Salud Mental",
       subtitle: "Un espacio para cuidar tu bienestar emocional.",
@@ -26,15 +19,6 @@ export const saludMentalPage: PortfolioPageContent = {
       title: "Cuidar tu mente también es cuidar de ti.",
       body: [
         "Encontrar apoyo profesional puede ser el primer paso para comprender lo que estás viviendo y encontrar herramientas para afrontarlo.",
-      ],
-    },
-    {
-      kind: "gallery",
-      images: [
-        {
-          src: "/images/portafolio/chatgpt-image-5-sept-2026-09_04_49-768x432.webp",
-          alt: "Salud Mental",
-        },
       ],
     },
     {
@@ -52,10 +36,6 @@ export const saludMentalPage: PortfolioPageContent = {
       body: [
         "La atención en salud mental parte de escuchar y comprender la experiencia de cada persona. A través de una valoración profesional se pueden identificar las necesidades particulares y establecer el acompañamiento más adecuado.",
       ],
-      image: {
-        src: "/images/portafolio/chatgpt-image-3-sept-2026-14_39_05-768x432.webp",
-        alt: "Salud Mental",
-      },
     },
     {
       kind: "cards",

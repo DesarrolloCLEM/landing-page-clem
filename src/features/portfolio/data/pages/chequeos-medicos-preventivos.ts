@@ -9,13 +9,6 @@ export const chequeosPreventivosPage: PortfolioPageContent = {
   back: { label: "Volver a servicios", href: "/portafolio/programas/" },
   blocks: [
     {
-      kind: "banner",
-      image: {
-        src: "/images/portafolio/mki.webp",
-        alt: "Chequeos médicos preventivos de Clínica La Esperanza",
-      },
-    },
-    {
       kind: "intro",
       title: "Chequeos médicos preventivos",
       subtitle:

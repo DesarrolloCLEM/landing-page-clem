@@ -9,7 +9,7 @@ export const ginecologiaPage: PortfolioPageContent = {
     {
       kind: "banner",
       image: {
-        src: "/images/services/especialidades/ginecologia-y-obstetricia.webp",
+        src: "/images/services/especialidades/ginecologia-y-obstetricia.png",
         alt: "Control obstétrico en una habitación de la clínica",
       },
     },
@@ -25,7 +25,7 @@ export const ginecologiaPage: PortfolioPageContent = {
       kind: "feature",
       title: "Obstetricia",
       image: {
-        src: "/images/services/diagnostico-3.webp",
+        src: "/images/services/obstetricia-ecografia.png",
         alt: "Atención obstétrica en Clínica La Esperanza",
       },
       body: [
@@ -49,7 +49,7 @@ export const ginecologiaPage: PortfolioPageContent = {
       reverse: true,
       title: "Ginecología",
       image: {
-        src: "/images/portafolio/chatgpt-image-27-ago-2026-10_15_45-1024x766.webp",
+        src: "/images/portafolio/ginecologia.png",
         alt: "Consulta ginecológica en Clínica La Esperanza",
       },
       body: [
@@ -103,7 +103,7 @@ export const ginecologiaPage: PortfolioPageContent = {
       kind: "feature",
       title: "Parto humanizado",
       image: {
-        src: "/images/portafolio/chatgpt-image-27-ago-2026-10_39_36-1024x682.webp",
+        src: "/images/portafolio/parto-humanizado.png",
         alt: "Acompañamiento en el parto humanizado",
       },
       body: [
@@ -120,7 +120,7 @@ export const ginecologiaPage: PortfolioPageContent = {
           alt: "Valoración médica de una gestante",
         },
         {
-          src: "/images/services/nace-con-esperanza-3.webp",
+          src: "/images/services/nace-con-esperanza-3.png",
           alt: "Madre amamantando a su recién nacido",
         },
         {

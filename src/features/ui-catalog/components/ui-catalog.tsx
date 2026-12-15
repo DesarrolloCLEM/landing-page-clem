@@ -3,6 +3,7 @@ import { SectionHeading } from "@/components/ui";
 
 import { catalogIntro } from "../data/samples";
 import { ActionsShowcase } from "./actions-showcase";
+import { BlocksShowcase } from "./blocks-showcase";
 import { ContentShowcase } from "./content-showcase";
 import { FormsShowcase } from "./forms-showcase";
 import { LayoutShowcase } from "./layout-showcase";
@@ -30,6 +31,7 @@ export function UiCatalog() {
       <TypographyShowcase />
       <ContentShowcase />
       <MediaShowcase />
+      <BlocksShowcase />
       <MotionShowcase />
       <NavigationShowcase />
       <FormsShowcase />

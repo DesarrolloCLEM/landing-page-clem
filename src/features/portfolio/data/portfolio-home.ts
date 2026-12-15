@@ -24,8 +24,8 @@ export const hero: PortfolioHeroContent = {
   cta: { label: "Conoce más", href: "/portafolio/infraestructura/" },
   videoSrc: "/videos/portafolio-portada.mp4",
   poster: {
-    src: "/images/portafolio/chatgpt-image-17-sept-2026-14_59_16-890x664.webp",
-    alt: "Render exterior de la nueva torre de Clínica La Esperanza",
+    src: "/images/portafolio/hero-video-poster.webp",
+    alt: "Recepción de Clínica La Esperanza",
   },
 };
 
@@ -45,8 +45,8 @@ export const whoWeAre = {
   description:
     "Somos una institución prestadora de servicios de salud de mediana y alta complejidad que integra infraestructura, tecnología y talento humano para ofrecer una atención segura, oportuna y centrada en la calidad asistencial.",
   image: {
-    src: "/images/portafolio/chatgpt-image-17-sept-2026-15_20_47-1024x1024.webp",
-    alt: "Equipo asistencial de Clínica La Esperanza",
+    src: "/images/services/urgencias-1.jpg",
+    alt: "Equipo de enfermería de Clínica La Esperanza",
   },
 };
 
@@ -61,7 +61,7 @@ export const presentationTab = {
   description:
     "Nuestra gestión se orienta al mejoramiento continuo, la innovación y el fortalecimiento de las capacidades institucionales, consolidando una oferta de servicios que responde a los desafíos actuales del sector salud.",
   image: {
-    src: "/images/portafolio/1-1-1-e1787776597267-410x280.webp",
+    src: "/images/portafolio/quienes-somos-fachada.png",
     alt: "Fachada de Clínica La Esperanza",
   },
 };
@@ -99,18 +99,19 @@ export const whyChooseUs: PortfolioWhyItem[] = [
 /** Tab 3: "Capacidad instalada". */
 export const capacityStats: PortfolioCapacityStat[] = [
   { value: "60", label: "Camas adultos" },
-  { value: "16", label: "Camas pediatría" },
+  { value: "7", label: "Camas pediatría" },
   { value: "14", label: "UCI/UCIM adultos" },
   { value: "38", label: "Cubículos urgencias" },
   { value: "2", label: "Salas de cirugía" },
-  { value: "123", label: "Camas habilitadas" },
+  { value: "107", label: "Camas habilitadas" },
 ];
 
 /** Tab 4: "Crecimiento". */
 export const growthStats: PortfolioGrowthStat[] = [
-  { caption: "Capacidad actual", value: "123", label: "Camas habilitadas" },
-  { caption: "En construcción", value: "7.764 m²", label: "nueva torre" },
-  { caption: "Nueva torre", value: "218", label: "Camas proyectadas" },
+  { caption: "Capacidad actual", value: "107", label: "Camas habilitadas" },
+  { caption: "En construcción", value: "7.285 m²", label: "parte nueva" },
+  { caption: "Área total", value: "12.537 m²", label: "construida" },
+  { caption: "Proyección", value: "236", label: "Camas proyectadas" },
 ];
 
 export const servicesIntro =
@@ -129,35 +130,35 @@ export const numberedServices: PortfolioNumberedService[] = [
     title: "Hospitalización",
     summary: numberedServicesSummary,
     href: "/portafolio/hospitalizacion/",
-    image: { src: "/images/services/hospitalizacion-portada.webp", alt: "" },
+    image: { src: "/images/services/hospitalizacion-portada.jpeg", alt: "" },
   },
   {
     number: "02",
     title: "Urgencias",
     summary: numberedServicesSummary,
     href: "/portafolio/urgencias/",
-    image: { src: "/images/services/urgencias-portada.webp", alt: "" },
+    image: { src: "/images/services/urgencias-portada.jpg", alt: "" },
   },
   {
     number: "03",
     title: "Cuidado crítico",
     summary: numberedServicesSummary,
     href: "/portafolio/cuidado-critico/",
-    image: { src: "/images/services/cuidado-critico-portada.webp", alt: "" },
+    image: { src: "/images/services/cuidado-critico-portada.jpg", alt: "" },
   },
   {
     number: "04",
     title: "Cirugía",
     summary: numberedServicesSummary,
     href: "/portafolio/cirugia/",
-    image: { src: "/images/services/cirugia-portada.webp", alt: "" },
+    image: { src: "/images/services/cirugia-portada.png", alt: "" },
   },
   {
     number: "05",
     title: "Ginecología y obstetricia",
     summary: numberedServicesSummary,
     href: "/portafolio/ginecologia-y-obstetricia/",
-    image: { src: "/images/services/especialidades/ginecologia-y-obstetricia.webp", alt: "" },
+    image: { src: "/images/services/especialidades/ginecologia-y-obstetricia.png", alt: "" },
   },
 ];
 
@@ -170,7 +171,7 @@ export const serviceCards: PortfolioServiceCard[] = [
   {
     title: "Urgencias",
     href: "/portafolio/urgencias/",
-    image: { src: "/images/services/urgencias-1.webp", alt: "" },
+    image: { src: "/images/services/urgencias-1.jpg", alt: "" },
   },
   {
     title: "Cuidado Crítico",
@@ -186,24 +187,24 @@ export const serviceCards: PortfolioServiceCard[] = [
     title: "Ginecología y obstetricia",
     href: "/portafolio/ginecologia-y-obstetricia/",
     image: {
-      src: "/images/portafolio/chatgpt-image-27-ago-2026-12_00_23-e1787850518925-840x542.webp",
+      src: "/images/services/especialidades/ginecologia-y-obstetricia.png",
       alt: "",
     },
   },
   {
     title: "Consulta externa especializada",
     href: "/portafolio/consulta-externa/",
-    image: { src: "/images/services/consulta-externa-portada.webp", alt: "" },
+    image: { src: "/images/services/consulta-externa-portada.png", alt: "" },
   },
   {
     title: "Diagnóstico y Apoyo Terapéutico",
     href: "/portafolio/diagnostico-y-apoyo-terapeutico/",
-    image: { src: "/images/services/diagnostico-portada.webp", alt: "" },
+    image: { src: "/images/services/diagnostico-portada.png", alt: "" },
   },
   {
     title: "Programas especiales",
     href: "/portafolio/programas/",
-    image: { src: "/images/services/nace-con-esperanza-portada.webp", alt: "" },
+    image: { src: "/images/services/nace-con-esperanza-portada.png", alt: "" },
   },
 ];
 
@@ -213,16 +214,17 @@ export const newInfrastructure = {
     "Construimos el futuro de la atención en salud a través de un proyecto de expansión que fortalecerá nuestra capacidad instalada.",
   cta: { label: "Conoce más", href: "/portafolio/infraestructura/" },
   image: {
-    src: "/images/portafolio/diseno-sin-titulo-3.webp",
+    src: "/images/home/fachada-jardin.webp",
     alt: "Fachada de Clínica La Esperanza",
   },
 };
 
 /** Figures of the "Nueva infraestructura" section of the home page. */
 export const expansionHighlights: PortfolioGrowthStat[] = [
-  { caption: "Capacidad actual", value: "123", label: "Camas habilitadas" },
-  { caption: "Nueva torre", value: "7.764 m²" },
-  { caption: "Proyección", value: "218", label: "Camas proyectadas" },
+  { caption: "Capacidad actual", value: "107", label: "Camas habilitadas" },
+  { caption: "Parte nueva y en construcción", value: "7.285 m²" },
+  { caption: "Área total construida", value: "12.537 m²" },
+  { caption: "Proyección", value: "236", label: "Camas proyectadas" },
 ];
 
 export const projectImages: ImageRef[] = [
@@ -231,16 +233,8 @@ export const projectImages: ImageRef[] = [
     alt: "Render del pasillo de la nueva torre",
   },
   {
-    src: "/images/portafolio/chatgpt-image-17-sept-2026-15_38_32-768x512.webp",
+    src: "/images/portafolio/programas-especiales-sala.png",
     alt: "Render de una habitación de la nueva torre",
-  },
-  {
-    src: "/images/portafolio/chatgpt-image-19-sept-2026-10_59_23-768x512.webp",
-    alt: "Render de un área asistencial de la nueva torre",
-  },
-  {
-    src: "/images/portafolio/chatgpt-image-17-sept-2026-14_59_16-890x664.webp",
-    alt: "Render exterior de la nueva torre",
   },
 ];
 
@@ -251,7 +245,7 @@ export const institutionalInfrastructure: PortfolioCaptionedImage[] = [
   },
   {
     caption: "Urgencias",
-    image: { src: "/images/portafolio/chatgpt-image-26-ago-2026-10_30_49-1024x683.webp", alt: "" },
+    image: { src: "/images/services/urgencias-pasillo.jpg", alt: "" },
   },
   {
     caption: "Cuidado crítico",

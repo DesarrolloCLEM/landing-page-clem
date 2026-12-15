@@ -9,8 +9,8 @@ export const pediatriaPage: PortfolioPageContent = {
     {
       kind: "banner",
       image: {
-        src: "/images/portafolio/gh.webp",
-        alt: "Pediatría",
+        src: "/images/services/pediatria-portada.png",
+        alt: "Médico auscultando a un niño sonriente en la consulta pediátrica",
       },
     },
     {
@@ -24,24 +24,24 @@ export const pediatriaPage: PortfolioPageContent = {
       title: "Pediatría",
     },
     {
-      kind: "gallery",
-      images: [
-        {
-          src: "/images/services/hospitalizacion-pediatrica-portada.webp",
-          alt: "Pediatría",
-        },
+      kind: "feature",
+      title: "Consultorios cómodos y adecuados para la atención infantil",
+      body: [
+        "Nuestros consultorios brindan un ambiente cómodo, seguro y acogedor para que cada niño reciba una atención especializada en espacios diseñados para favorecer su bienestar y el de su familia.",
       ],
     },
     {
-      kind: "cards",
+      kind: "bullets",
+      title: "Subespecialidades pediátricas",
       items: [
-        {
-          title: "Consultorios cómodos y adecuados para la atención infantil",
-          body: "Nuestros consultorios brindan un ambiente cómodo, seguro y acogedor para que cada niño reciba una atención especializada en espacios diseñados para favorecer su bienestar y el de su familia. Cardiología Pediátrica Neumología pediátrica Infectología pediátrica Hemato-oncología pediátrica Endocrinología pediátrica Neurocirugía pediátrica Oftalmología pediátrica Cirugía pediátrica",
-        },
-        {
-          title: "UCI Adultos",
-        },
+        "Cardiología Pediátrica",
+        "Neumología pediátrica",
+        "Infectología pediátrica",
+        "Hemato-oncología pediátrica",
+        "Endocrinología pediátrica",
+        "Neurocirugía pediátrica",
+        "Oftalmología pediátrica",
+        "Cirugía pediátrica",
       ],
     },
     {

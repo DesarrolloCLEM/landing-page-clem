@@ -1,4 +1,11 @@
+import { installedCapacity } from "../stats";
 import type { ServiceEntry } from "./types";
+
+// Urgencias figures come from the shared institutional stats so they never disagree.
+const emergencyCubicles = installedCapacity.find((stat) => stat.id === "erCubicles");
+if (!emergencyCubicles) {
+  throw new Error('Missing "erCubicles" in installedCapacity (src/config/stats.ts)');
+}
 
 const specialty = (slug: string) => `/servicios/especialidades/${slug}/`;
 
@@ -12,8 +19,12 @@ export const units: ServiceEntry[] = [
     summary:
       "Nuestro servicio de urgencias de mediana y alta complejidad está en la capacidad de atender cualquier tipo de urgencia médica, con una infraestructura amplia y renovada.",
     emergency: true,
+    facts: [
+      { value: emergencyCubicles.value, label: emergencyCubicles.label },
+      { value: "24 h", label: "Atención todos los días" },
+    ],
     image: {
-      src: "/images/services/urgencias-portada.webp",
+      src: "/images/services/urgencias-portada.jpg",
       alt: "Pasillo de cubículos del servicio de urgencias",
     },
     intro: [
@@ -55,12 +66,16 @@ export const units: ServiceEntry[] = [
     ],
     gallery: [
       {
-        src: "/images/services/urgencias-1.webp",
+        src: "/images/services/urgencias-1.jpg",
         alt: "Equipo de enfermería de urgencias",
       },
       {
         src: "/images/services/urgencias-2.webp",
         alt: "Cubículos de urgencias",
+      },
+      {
+        src: "/images/services/urgencias-valoracion.jpg",
+        alt: "Recepción y valoración de urgencias",
       },
     ],
     related: [
@@ -82,7 +97,7 @@ export const units: ServiceEntry[] = [
     summary:
       "Cuidado integral y acompañamiento continuo para pacientes que requieren manejo intrahospitalario, con seguimiento médico y de enfermería enfocado en la seguridad y la recuperación.",
     image: {
-      src: "/images/services/hospitalizacion-portada.webp",
+      src: "/images/services/hospitalizacion-portada.jpeg",
       alt: "Habitación de hospitalización con cama clínica y sillón para el acompañante",
     },
     intro: [
@@ -213,7 +228,7 @@ export const units: ServiceEntry[] = [
     ],
     gallery: [
       {
-        src: "/images/services/hospitalizacion-1.webp",
+        src: "/images/services/hospitalizacion-1.png",
         alt: "Sistema de llamado de enfermería junto a la cama",
       },
       {
@@ -221,8 +236,12 @@ export const units: ServiceEntry[] = [
         alt: "Cama clínica con mesa auxiliar en una habitación de hospitalización",
       },
       {
-        src: "/images/services/hospitalizacion-3.webp",
+        src: "/images/services/hospitalizacion-3.png",
         alt: "Detalle de la cama clínica",
+      },
+      {
+        src: "/images/services/hospitalizacion-estar-enfermeria.png",
+        alt: "Estar de enfermería de la unidad de hospitalización",
       },
     ],
     related: ["/servicios/cuidado-critico/", "/servicios/cirugia/", "/servicios/urgencias/"],
@@ -242,7 +261,7 @@ export const units: ServiceEntry[] = [
     summary:
       "Valoración y manejo quirúrgico de patologías frecuentes y de mayor complejidad, con un enfoque seguro, oportuno y humanizado.",
     image: {
-      src: "/images/services/cirugia-portada.webp",
+      src: "/images/services/cirugia-portada.png",
       alt: "Quirófano de Clínica La Esperanza",
     },
     intro: [
@@ -460,15 +479,15 @@ export const units: ServiceEntry[] = [
     ],
     gallery: [
       {
-        src: "/images/services/cirugia-1.webp",
+        src: "/images/services/cirugia-1.jpg",
         alt: "Cirujano preparando el instrumental quirúrgico",
       },
       {
-        src: "/images/services/cirugia-2.webp",
+        src: "/images/services/cirugia-2.jpg",
         alt: "Equipo quirúrgico durante un procedimiento",
       },
       {
-        src: "/images/services/cirugia-3.webp",
+        src: "/images/services/cirugia-3.jpg",
         alt: "Equipo de la Unidad Quirúrgica",
       },
     ],
@@ -491,7 +510,7 @@ export const units: ServiceEntry[] = [
     summary:
       "Atención médica programada para valoración, diagnóstico, tratamiento y seguimiento de pacientes, con especialistas de diferentes áreas.",
     image: {
-      src: "/images/services/consulta-externa-portada.webp",
+      src: "/images/services/consulta-externa-portada.png",
       alt: "Sala de espera de consulta externa con el logo de la clínica",
     },
     intro: [
@@ -639,12 +658,12 @@ export const units: ServiceEntry[] = [
     ],
     gallery: [
       {
-        src: "/images/services/consulta-externa-consultorios.webp",
+        src: "/images/services/consulta-externa-consultorios.jpg",
         alt: "Pasillo de consultorios de consulta externa",
       },
-      { src: "/images/services/consulta-externa-recepcion.webp", alt: "Recepción de la clínica" },
+      { src: "/images/services/consulta-externa-recepcion.jpg", alt: "Recepción de la clínica" },
       {
-        src: "/images/services/consulta-externa-espacios.webp",
+        src: "/images/services/consulta-externa-espacios.jpg",
         alt: "Área de espera con decoración en madera",
       },
     ],
@@ -668,7 +687,7 @@ export const units: ServiceEntry[] = [
     summary:
       "Unidades de cuidado intensivo e intermedio para adultos, niños y recién nacidos, con monitoreo y vigilancia permanente.",
     image: {
-      src: "/images/services/cuidado-critico-portada.webp",
+      src: "/images/services/cuidado-critico-portada.jpg",
       alt: "Especialista en la unidad de cuidado crítico neonatal",
     },
     intro: [
@@ -771,7 +790,7 @@ export const units: ServiceEntry[] = [
     summary:
       "Imágenes diagnósticas, laboratorio clínico y servicios de apoyo terapéutico que respaldan los procesos clínicos de la clínica.",
     image: {
-      src: "/images/services/diagnostico-portada.webp",
+      src: "/images/services/diagnostico-sala-tomografia.jpg",
       alt: "Tomógrafo General Electric Revolution Ascend de la clínica",
     },
     intro: [
@@ -852,11 +871,11 @@ export const units: ServiceEntry[] = [
         alt: "Tomógrafo GE Revolution Ascend",
       },
       {
-        src: "/images/services/diagnostico-2.webp",
+        src: "/images/services/diagnostico-2.png",
         alt: "Tecnólogo programando el tomógrafo",
       },
       {
-        src: "/images/services/diagnostico-3.webp",
+        src: "/images/services/obstetricia-ecografia.png",
         alt: "Ecografía obstétrica",
       },
       {

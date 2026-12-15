@@ -1,0 +1,92 @@
+{
+  "$schema": "../portfolio.schema.json",
+  "schemaVersion": 1,
+  "slug": "mujer-sana",
+  "published": true,
+  "order": 7,
+  "name": "Mujer Sana",
+  "tagline": "Cuidado integral para la salud de la mujer",
+  "description": "Chequeos de ginecología, ecografías y perfiles hormonales para cada etapa y necesidad de la salud femenina.",
+  "theme": "rose",
+  "coverSlide": {
+    "src": "/images/paquetes/mujer-sana-portada-canva.webp",
+    "alt": "Portada del portafolio Mujer Sana: dos mujeres conversan en un parque con bebidas en la mano, con los paquetes Vital, Escudo Rosa y Armonía y el botón «Agenda aquí»."
+  },
+  "shareImage": {
+    "src": "/images/paquetes/mujer-sana-portada-og.webp",
+    "alt": "Portada del portafolio Mujer Sana: dos mujeres conversan en un parque con bebidas en la mano, con los paquetes Vital, Escudo Rosa y Armonía y el botón «Agenda aquí»."
+  },
+  "brochure": {
+    "src": "/documentos/paquetes/mujer-sana.pdf",
+    "sizeBytes": 4552057
+  },
+  "packages": [
+    {
+      "id": "vital",
+      "name": "Vital",
+      "price": 700000,
+      "description": "Ideal para mujeres en edad fértil, pacientes en su primera consulta ginecológica o quienes buscan un control anual de rutina.",
+      "items": [
+        {
+          "title": "Consulta con ginecología",
+          "detail": "Valoración completa y orientación personalizada."
+        },
+        {
+          "title": "Ecografía pélvica transvaginal o ecografía mamaria",
+          "detail": "Evaluación detallada de tu salud reproductiva."
+        },
+        {
+          "title": "Perfil tiroideo",
+          "detail": "Hormona estimulante del tiroides ultrasensible, triyodotironina libre, tiroxina libre."
+        }
+      ]
+    },
+    {
+      "id": "escudo-rosa",
+      "name": "Escudo Rosa",
+      "price": 1000000,
+      "description": "Ideal para mujeres sexualmente activas o con antecedentes de infecciones cervicales.",
+      "items": [
+        {
+          "title": "Hormona Folículo Estimulante",
+          "detail": "Evalúa cómo están funcionando los ovarios y la fertilidad."
+        },
+        {
+          "title": "Hormona Luteinizante",
+          "detail": "Estudia la fertilidad, ciclos irregulares y síndrome de ovario poliquístico."
+        },
+        {
+          "title": "Estradiol",
+          "detail": "Evalúa función ovárica, ovulación y cambios hormonales."
+        },
+        {
+          "title": "Prolactina",
+          "detail": "Ayuda a detectar problemas hormonales."
+        }
+      ]
+    },
+    {
+      "id": "armonia",
+      "name": "Armonía",
+      "price": 1400000,
+      "description": "Ideal para mujeres con irregularidades menstruales, síntomas hormonales o en procesos de planificación familiar.",
+      "items": [
+        {
+          "title": "Consulta con ginecología",
+          "detail": "Evaluación integral y acompañamiento."
+        },
+        {
+          "title": "Ecografía pélvica transvaginal o ecografía mamaria",
+          "detail": "Control de tu salud femenina."
+        },
+        {
+          "title": "Perfil hormonal completo",
+          "detail": "Análisis para equilibrar tu bienestar."
+        },
+        {
+          "title": "Tipificación por VPH"
+        }
+      ]
+    }
+  ]
+}

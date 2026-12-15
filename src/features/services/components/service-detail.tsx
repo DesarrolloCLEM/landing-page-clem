@@ -1,23 +1,16 @@
-import { ArrowRight, CalendarCheck, Phone } from "lucide-react";
-import Link from "next/link";
 import type { ReactNode } from "react";
 
-import { Container, CtaBand, Grid, PageHeader, Section } from "@/components/layout";
-import {
-  Badge,
-  buttonVariants,
-  Heading,
-  ImageGallery,
-  SectionHeading,
-  Text,
-} from "@/components/ui";
-import { appointmentLink } from "@/config/navigation";
+import { Container, CtaBand, Section } from "@/components/layout";
+import { Heading, MosaicGallery, Text } from "@/components/ui";
 import { contact } from "@/config/site";
-import { transitionName } from "@/lib/transition-name";
 
-import { breadcrumbsFor, relatedServices, type ServiceEntry } from "@/config/services";
+import { relatedServices, type ServiceEntry } from "@/config/services";
+import { heroKind } from "@/lib/hero-kind";
+import { getImageSize } from "@/lib/server/image-size";
 import { ContentSections } from "./content-sections";
 import { PlansSection } from "./plans-section";
+import { RelatedServices } from "./related-services";
+import { ServiceHero, type HeroFact } from "./service-hero";
 
 export type ServiceDetailProps = {
   entry: ServiceEntry;
@@ -25,46 +18,41 @@ export type ServiceDetailProps = {
   children?: ReactNode;
 };
 
+// A `stats` section short enough to read in a data bar moves to the hero.
+const MAX_FACT_LABEL_LENGTH = 60;
+
+function pickFacts(entry: ServiceEntry): { facts?: HeroFact[]; liftedSectionId?: string } {
+  if (entry.facts && entry.facts.length > 0) return { facts: entry.facts };
+
+  const stats = entry.sections.find(
+    (section) =>
+      section.layout === "stats" &&
+      section.items &&
+      section.items.length >= 2 &&
+      section.items.length <= 4 &&
+      section.items.every((item) => (item.description?.length ?? 0) <= MAX_FACT_LABEL_LENGTH),
+  );
+  if (!stats?.items) return {};
+  return {
+    facts: stats.items.map((item) => ({ value: item.title, label: item.description ?? "" })),
+    liftedSectionId: stats.id,
+  };
+}
+
 export function ServiceDetail({ entry, children }: ServiceDetailProps) {
-  const [lead, ...rest] = entry.intro;
+  const [, ...rest] = entry.intro;
   const related = relatedServices(entry);
+  const kind = heroKind(getImageSize(entry.image.src)?.width ?? null);
+
+  // Only the photo hero has a data bar; elsewhere the stats stay as a section.
+  const { facts, liftedSectionId } = kind === "photo" ? pickFacts(entry) : {};
+  const sections = liftedSectionId
+    ? entry.sections.filter((section) => section.id !== liftedSectionId)
+    : entry.sections;
 
   return (
     <>
-      <PageHeader
-        eyebrow={entry.area ?? entry.tagline}
-        title={entry.title}
-        description={lead ?? entry.summary}
-        image={{ ...entry.image, transitionName: transitionName(entry.href) }}
-        breadcrumbs={breadcrumbsFor(entry)}
-      >
-        <div className="flex flex-col gap-3 sm:flex-row sm:flex-wrap">
-          {entry.emergency && (
-            <a
-              href={contact.emergencyPhone.href}
-              className={buttonVariants({ variant: "emergency", size: "lg" })}
-            >
-              <Phone aria-hidden="true" />
-              Llamar a urgencias
-            </a>
-          )}
-          <Link
-            href={appointmentLink.href}
-            className={buttonVariants({
-              variant: entry.emergency ? "secondary" : "primary",
-              size: "lg",
-            })}
-          >
-            <CalendarCheck aria-hidden="true" />
-            Agendar cita
-          </Link>
-          {entry.emergency && (
-            <Badge tone="emergency" className="self-start sm:self-center">
-              Atención 24 horas
-            </Badge>
-          )}
-        </div>
-      </PageHeader>
+      <ServiceHero entry={entry} kind={kind} facts={facts} />
 
       {rest.length > 0 && (
         <Section spacing="compact" aria-label={`Sobre ${entry.title}`}>
@@ -78,7 +66,11 @@ export function ServiceDetail({ entry, children }: ServiceDetailProps) {
         </Section>
       )}
 
-      <ContentSections sections={entry.sections} startTone={rest.length > 0 ? 1 : 0} />
+      <ContentSections
+        sections={sections}
+        emergency={entry.emergency}
+        startTone={rest.length > 0 ? 1 : 0}
+      />
 
       {children}
 
@@ -90,37 +82,15 @@ export function ServiceDetail({ entry, children }: ServiceDetailProps) {
             <Heading as="h2" id="gallery-title" size="lg">
               Conoce nuestros espacios
             </Heading>
-            <ImageGallery images={entry.gallery} />
+            <MosaicGallery images={entry.gallery} />
           </Container>
         </Section>
       )}
 
-      {related.length > 0 && (
-        <Section spacing="compact" aria-labelledby="related-title">
-          <Container className="flex flex-col gap-6">
-            <SectionHeading titleId="related-title" title="Servicios relacionados" size="md" />
-            <Grid as="ul" cols={3} gap="sm">
-              {related.map((item) => (
-                <li key={item.href}>
-                  <Link
-                    href={item.href}
-                    className="group flex h-full flex-col gap-2 rounded-card border border-border bg-white p-5 shadow-card transition-shadow hover:shadow-card-hover"
-                  >
-                    <span className="flex items-center justify-between gap-2 font-heading font-bold text-navy">
-                      {item.title}
-                      <ArrowRight
-                        aria-hidden="true"
-                        className="size-4 shrink-0 text-primary transition-transform group-hover:translate-x-0.5"
-                      />
-                    </span>
-                    <span className="line-clamp-3 text-sm text-ink-muted">{item.summary}</span>
-                  </Link>
-                </li>
-              ))}
-            </Grid>
-          </Container>
-        </Section>
-      )}
+      <RelatedServices
+        items={related}
+        usedSrcs={[entry.image.src, ...(entry.gallery ?? []).map((photo) => photo.src)]}
+      />
 
       <CtaBand
         title={entry.closing?.title}

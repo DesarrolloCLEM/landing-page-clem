@@ -1,0 +1,50 @@
+{
+  "$schema": "../portfolio.schema.json",
+  "schemaVersion": 1,
+  "slug": "esperando-juntos",
+  "published": true,
+  "order": 10,
+  "name": "Esperando Juntos",
+  "tagline": "Acompañamiento completo para mamá y bebé",
+  "description": "Pensando en el bienestar de mamá y bebé, contamos con una Suite VIP diseñada para brindar comodidad, privacidad y tranquilidad durante la estancia hospitalaria.",
+  "theme": "gold",
+  "coverSlide": {
+    "src": "/images/paquetes/esperando-juntos-portada-canva.webp",
+    "alt": "Portada del portafolio Esperando juntos, «Un momento único»: una mujer embarazada sostiene un osito de peluche sobre su vientre, con el texto sobre el acompañamiento al nacimiento de tu bebé."
+  },
+  "shareImage": {
+    "src": "/images/paquetes/esperando-juntos-portada-og.webp",
+    "alt": "Portada del portafolio Esperando juntos, «Un momento único»: una mujer embarazada sostiene un osito de peluche sobre su vientre, con el texto sobre el acompañamiento al nacimiento de tu bebé."
+  },
+  "brochure": {
+    "src": "/documentos/paquetes/esperando-juntos.pdf",
+    "sizeBytes": 1247988
+  },
+  "packages": [
+    {
+      "id": "esperando-juntos",
+      "name": "Esperando juntos",
+      "price": 3534840,
+      "items": [
+        {
+          "title": "Una ecografía obstétrica transvaginal"
+        },
+        {
+          "title": "Un tamizaje de aneuploidías"
+        },
+        {
+          "title": "Una ecografía de detalle anatómico"
+        },
+        {
+          "title": "Tres ecografías obstétricas transabdominales"
+        },
+        {
+          "title": "Una ecografía obstétrica 4D"
+        },
+        {
+          "title": "Ocho controles prenatales con ginecobstetra"
+        }
+      ]
+    }
+  ]
+}

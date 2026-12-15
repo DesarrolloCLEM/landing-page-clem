@@ -9,7 +9,7 @@ export const cirugiaPage: PortfolioPageContent = {
     {
       kind: "banner",
       image: {
-        src: "/images/services/cirugia-portada.webp",
+        src: "/images/services/cirugia-portada.png",
         alt: "Quirófano de Clínica La Esperanza",
       },
     },
@@ -131,14 +131,14 @@ export const cirugiaPage: PortfolioPageContent = {
       title: "Conoce nuestra Unidad Quirúrgica",
       images: [
         {
-          src: "/images/services/cirugia-1.webp",
+          src: "/images/services/cirugia-1.jpg",
           alt: "Cirujano preparando el instrumental quirúrgico",
         },
         {
-          src: "/images/services/cirugia-2.webp",
+          src: "/images/services/cirugia-2.jpg",
           alt: "Equipo quirúrgico durante un procedimiento",
         },
-        { src: "/images/services/cirugia-3.webp", alt: "Equipo de la Unidad Quirúrgica" },
+        { src: "/images/services/cirugia-3.jpg", alt: "Equipo de la Unidad Quirúrgica" },
       ],
     },
     {

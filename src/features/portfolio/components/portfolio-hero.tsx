@@ -8,7 +8,7 @@ import { hero, heroLinks } from "../data/portfolio-home";
 
 export function PortfolioHero() {
   return (
-    <section aria-label="Presentación" className="relative isolate overflow-hidden bg-navy">
+    <section aria-label="Presentación" className="relative isolate overflow-hidden bg-ink">
       <video
         // Decorative background: muted and looping, so it needs no controls or captions.
         aria-hidden="true"
@@ -23,7 +23,8 @@ export function PortfolioHero() {
       />
       <div
         aria-hidden="true"
-        className="absolute inset-0 -z-10 bg-linear-to-r from-navy/95 via-navy/80 to-navy/45"
+        // Same grey veil as the home hero.
+        className="absolute inset-0 -z-10 bg-ink/75 lg:bg-transparent lg:bg-linear-to-r lg:from-ink/85 lg:via-ink/75 lg:via-65% lg:to-ink/10"
       />
 
       <Container className="flex min-h-[30rem] flex-col justify-center gap-6 py-20 lg:min-h-[34rem]">

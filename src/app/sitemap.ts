@@ -1,5 +1,6 @@
 import type { MetadataRoute } from "next";
 
+import { getPublishedPortfolios, packageHref } from "@/config/packages";
 import { siteConfig } from "@/config/site";
 import { serviceHrefs } from "@/features/services";
 
@@ -28,7 +29,8 @@ const pages = [
 ];
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  return [...pages, ...serviceHrefs()].map((path) => ({
+  const portfolioHrefs = getPublishedPortfolios().map((portfolio) => packageHref(portfolio.slug));
+  return [...pages, ...portfolioHrefs, ...serviceHrefs()].map((path) => ({
     url: `${siteConfig.url}${path}`,
     changeFrequency: "monthly",
     priority: path === "/" ? 1 : path.split("/").length > 3 ? 0.6 : 0.8,

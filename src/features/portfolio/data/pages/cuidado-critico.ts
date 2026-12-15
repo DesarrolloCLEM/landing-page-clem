@@ -9,7 +9,7 @@ export const cuidadoCriticoPage: PortfolioPageContent = {
     {
       kind: "banner",
       image: {
-        src: "/images/services/cuidado-critico-portada.webp",
+        src: "/images/services/cuidado-critico-portada.jpg",
         alt: "Especialista en la unidad de cuidado crítico neonatal",
       },
     },

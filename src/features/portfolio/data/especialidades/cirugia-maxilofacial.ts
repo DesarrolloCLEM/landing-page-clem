@@ -7,13 +7,6 @@ export const cirugiaMaxilofacialPage: PortfolioPageContent = {
   back: { label: "Volver a servicios", href: "/portafolio/consulta-externa/" },
   blocks: [
     {
-      kind: "banner",
-      image: {
-        src: "/images/portafolio/228.webp",
-        alt: "Cirugía Maxilofacial",
-      },
-    },
-    {
       kind: "intro",
       title: "Cirugía Maxilofacial",
       subtitle: "Cuidado especializado de la cara, boca y maxilares.",
@@ -26,15 +19,6 @@ export const cirugiaMaxilofacialPage: PortfolioPageContent = {
       title: "Función y bienestar",
       body: [
         "La región maxilofacial reúne estructuras fundamentales para funciones como hablar, masticar y respirar. Nuestro servicio aborda alteraciones que pueden afectar su funcionamiento y apariencia, ofreciendo una valoración especializada para definir el tratamiento más adecuado.",
-      ],
-    },
-    {
-      kind: "gallery",
-      images: [
-        {
-          src: "/images/portafolio/chatgpt-image-5-sept-2026-11_14_56-410x231.webp",
-          alt: "Cirugía Maxilofacial",
-        },
       ],
     },
     {

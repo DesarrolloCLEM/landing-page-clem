@@ -3,7 +3,7 @@ export const agenda = {
   description:
     "Permítenos atenderte a través de nuestro canal de atención vía WhatsApp, recuerda tener la documentación requerida para tu solicitud de cita.",
   image: {
-    src: "/images/appointments/recepcion-clinica.webp",
+    src: "/images/services/consulta-externa-recepcion.jpg",
     alt: "Recepción principal de Clínica La Esperanza",
   },
   action: "Agendar por WhatsApp",

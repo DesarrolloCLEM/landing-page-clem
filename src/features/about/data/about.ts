@@ -42,7 +42,7 @@ export const history = {
     "Desde los inicios la visión fue crear una institución cuyos usuarios fueran pacientes pertenecientes al régimen subsidiado, con el fin de brindarle a esta población vulnerable una atención con altos estándares de calidad, como las mejores clínicas del país.",
   ],
   images: [
-    { src: "/images/services/consulta-externa-portada.webp", alt: "Sala de espera de la clínica" },
+    { src: "/images/services/consulta-externa-portada.png", alt: "Sala de espera de la clínica" },
     { src: "/images/about/recepcion.webp", alt: "Recepción principal de Clínica La Esperanza" },
   ] satisfies ImageAsset[],
 };
@@ -120,7 +120,7 @@ export const subpages = {
     },
     {
       title: "Nueva infraestructura",
-      description: "El proyecto de la nueva torre de 7.764 m².",
+      description: "El proyecto de la nueva construcción de 7.285 m².",
       href: "/nueva-infraestructura/",
     },
   ] satisfies SubpageLink[],
