@@ -15,7 +15,7 @@ export const projectionsHeader = {
 };
 
 // TODO(clinica): these figures come from /nuestras-proyecciones/ and do not match the
-// official figures in src/config/stats.ts (125 vs 107 current beds). Kept on purpose: the
+// official figures in src/config/stats.ts (125 vs 142 current beds). Kept on purpose: the
 // clinic's 2026-12-14 update only covered the infrastructure figures.
 export const projections: Projection[] = [
   { label: "Consultorios", current: 3, projected: 4 },

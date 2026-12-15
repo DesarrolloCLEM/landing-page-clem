@@ -11,7 +11,7 @@ export const infraestructuraPage: PortfolioPageContent = {
       kind: "banner",
       // The four figures of "Expansión y crecimiento", shown in the bar of the hero.
       facts: [
-        { value: "107", label: "Capacidad actual · camas habilitadas" },
+        { value: "142", label: "Capacidad actual · camas habilitadas" },
         { value: "7.285 m²", label: "Parte nueva y en construcción" },
         { value: "12.537 m²", label: "Área total construida" },
         { value: "236", label: "Proyección total · camas proyectadas" },

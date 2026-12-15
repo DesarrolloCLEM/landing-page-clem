@@ -103,12 +103,12 @@ export const capacityStats: PortfolioCapacityStat[] = [
   { value: "14", label: "UCI/UCIM adultos" },
   { value: "38", label: "Cubículos urgencias" },
   { value: "2", label: "Salas de cirugía" },
-  { value: "107", label: "Camas habilitadas" },
+  { value: "142", label: "Camas habilitadas" },
 ];
 
 /** Tab 4: "Crecimiento". */
 export const growthStats: PortfolioGrowthStat[] = [
-  { caption: "Capacidad actual", value: "107", label: "Camas habilitadas" },
+  { caption: "Capacidad actual", value: "142", label: "Camas habilitadas" },
   { caption: "En construcción", value: "7.285 m²", label: "parte nueva" },
   { caption: "Área total", value: "12.537 m²", label: "construida" },
   { caption: "Proyección", value: "236", label: "Camas proyectadas" },
@@ -221,7 +221,7 @@ export const newInfrastructure = {
 
 /** Figures of the "Nueva infraestructura" section of the home page. */
 export const expansionHighlights: PortfolioGrowthStat[] = [
-  { caption: "Capacidad actual", value: "107", label: "Camas habilitadas" },
+  { caption: "Capacidad actual", value: "142", label: "Camas habilitadas" },
   { caption: "Parte nueva y en construcción", value: "7.285 m²" },
   { caption: "Área total construida", value: "12.537 m²" },
   { caption: "Proyección", value: "236", label: "Camas proyectadas" },
