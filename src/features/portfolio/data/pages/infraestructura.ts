@@ -10,8 +10,8 @@ export const infraestructuraPage: PortfolioPageContent = {
     {
       kind: "banner",
       image: {
-        src: "/images/portafolio/infraestructura-portada.png",
-        alt: "Render del proyecto de expansión de Clínica La Esperanza",
+        src: "/images/portafolio/quienes-somos-fachada.png",
+        alt: "Fachada de Clínica La Esperanza con su fuente y jardín",
       },
     },
     {

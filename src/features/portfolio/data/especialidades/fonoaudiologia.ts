@@ -7,13 +7,6 @@ export const fonoaudiologiaPage: PortfolioPageContent = {
   back: { label: "Volver a servicios", href: "/portafolio/consulta-externa/" },
   blocks: [
     {
-      kind: "banner",
-      image: {
-        src: "/images/portafolio/fono.webp",
-        alt: "Fonoaudiología",
-      },
-    },
-    {
       kind: "intro",
       title: "Fonoadiología",
       body: [

@@ -1,25 +1,15 @@
 import { CalendarCheck, Clock, Phone } from "lucide-react";
 import Link from "next/link";
-import { createElement } from "react";
 
-import { Container, PageHeader, PhotoHero, Section } from "@/components/layout";
-import {
-  Badge,
-  Breadcrumbs,
-  buttonVariants,
-  Eyebrow,
-  Heading,
-  IconBox,
-  Text,
-} from "@/components/ui";
+import { PageHeader, PhotoHero, TypeHero } from "@/components/layout";
+import { Badge, buttonVariants } from "@/components/ui";
 import { appointmentLink } from "@/config/navigation";
 import { breadcrumbsFor, type ServiceEntry } from "@/config/services";
 import { contact } from "@/config/site";
-import { cn } from "@/lib/cn";
 import { transitionName } from "@/lib/transition-name";
 
-import { type HeroKind } from "../lib/hero-kind";
-import { iconFor } from "../lib/icons";
+import { type HeroKind } from "@/lib/hero-kind";
+import { iconFor } from "@/lib/icons";
 
 export type HeroFact = { value: string; label: string };
 
@@ -106,34 +96,13 @@ export function ServiceHero({ entry, kind, facts }: ServiceHeroProps) {
   }
 
   return (
-    <Section tone="surface" spacing="compact" aria-labelledby="page-title">
-      <Container className="grid items-center gap-8 lg:grid-cols-[1fr_auto] lg:gap-16">
-        <div className="flex flex-col gap-5">
-          <Breadcrumbs items={breadcrumbs} />
-          <div className="flex flex-col gap-3">
-            {eyebrow && <Eyebrow>{eyebrow}</Eyebrow>}
-            <Heading as="h1" id="page-title" size="xl">
-              {entry.title}
-            </Heading>
-            <Text size="lead" tone="muted" className="max-w-2xl">
-              {description}
-            </Text>
-          </div>
-          <div className="flex flex-col gap-3 sm:flex-row sm:flex-wrap">
-            <HeroActions entry={entry} onPhoto={false} />
-          </div>
-        </div>
-        <div
-          aria-hidden="true"
-          className={cn(
-            "hidden size-56 items-center justify-center rounded-full bg-brand-50 lg:flex",
-          )}
-        >
-          <IconBox size="xl" className="size-32 bg-white shadow-card [&_svg]:size-16">
-            {createElement(iconFor(entry.title))}
-          </IconBox>
-        </div>
-      </Container>
-    </Section>
+    <TypeHero
+      eyebrow={eyebrow}
+      title={entry.title}
+      description={description}
+      breadcrumbs={breadcrumbs}
+      icon={iconFor(entry.title)}
+      actions={<HeroActions entry={entry} onPhoto={false} />}
+    />
   );
 }

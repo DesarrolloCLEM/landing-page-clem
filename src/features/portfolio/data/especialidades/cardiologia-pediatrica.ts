@@ -7,13 +7,6 @@ export const cardiologiaPediatricaPage: PortfolioPageContent = {
   back: { label: "Volver a servicios", href: "/portafolio/consulta-externa/" },
   blocks: [
     {
-      kind: "banner",
-      image: {
-        src: "/images/portafolio/pp.webp",
-        alt: "Cardiología Pediátrica",
-      },
-    },
-    {
       kind: "feature",
       body: [
         "Cuidado especializado del corazón de los más pequeños. Diagnóstico oportuno, tratamiento avanzado y acompañemiento integral para cuidar cada latdo de su corazon.",

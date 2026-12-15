@@ -7,13 +7,6 @@ export const anestesiologiaPage: PortfolioPageContent = {
   back: { label: "Volver a servicios", href: "/portafolio/consulta-externa/" },
   blocks: [
     {
-      kind: "banner",
-      image: {
-        src: "/images/portafolio/bb.webp",
-        alt: "Anestesiología",
-      },
-    },
-    {
       kind: "intro",
       title: "Anestesiología",
       body: ["Un equipo dedicado a que cada procedimiento sea seguro, cómodo y libre de dolor."],

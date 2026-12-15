@@ -10,7 +10,7 @@ export const radiologiaPage: PortfolioPageContent = {
       kind: "banner",
       image: {
         src: "/images/services/diagnostico-2.png",
-        alt: "Radiología",
+        alt: "Tecnólogo programando el tomógrafo",
       },
     },
     {
@@ -28,7 +28,7 @@ export const radiologiaPage: PortfolioPageContent = {
       ],
       image: {
         src: "/images/services/especialidades/radiologia.png",
-        alt: "Radiología",
+        alt: "Tecnólogo posicionando el equipo de rayos X para una radiografía de tobillo",
       },
     },
     {

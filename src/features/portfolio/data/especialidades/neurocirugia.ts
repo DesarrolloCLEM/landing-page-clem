@@ -7,13 +7,6 @@ export const neurocirugiaPage: PortfolioPageContent = {
   back: { label: "Volver a servicios", href: "/portafolio/consulta-externa/" },
   blocks: [
     {
-      kind: "banner",
-      image: {
-        src: "/images/portafolio/neurocirugia_2048x427.webp",
-        alt: "Neurocirugía",
-      },
-    },
-    {
       kind: "intro",
       title: "Neurocirugía",
       body: [

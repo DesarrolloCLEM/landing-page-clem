@@ -7,7 +7,7 @@ import { Container, Section } from "@/components/layout";
 import { SectionHeading } from "@/components/ui";
 
 import { allServices } from "@/config/services";
-import { iconFor } from "../lib/icons";
+import { iconFor } from "@/lib/icons";
 
 type RelatedItem = { href: string; title: string; summary: string };
 

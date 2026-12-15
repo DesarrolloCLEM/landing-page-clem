@@ -10,7 +10,7 @@ export const urologiaPage: PortfolioPageContent = {
       kind: "banner",
       image: {
         src: "/images/services/cuidado-critico-2.webp",
-        alt: "Urología",
+        alt: "Especialistas revisando la historia clínica en tabletas",
       },
     },
     {

@@ -25,9 +25,9 @@ function layoutFor(count: number): Layout {
   switch (count) {
     case 1:
       return {
-        grid: "",
-        cell: () => "aspect-[16/9]",
-        sizes: () => "(min-width: 1280px) 1200px, 100vw",
+        grid: "mx-auto w-full max-w-3xl",
+        cell: () => "aspect-[3/2]",
+        sizes: () => "(min-width: 768px) 768px, 100vw",
       };
     case 2:
       return { grid: "sm:grid-cols-2", cell: () => "aspect-[4/3]", sizes: () => half };

@@ -7,13 +7,6 @@ export const nutricionPage: PortfolioPageContent = {
   back: { label: "Volver a servicios", href: "/portafolio/consulta-externa/" },
   blocks: [
     {
-      kind: "banner",
-      image: {
-        src: "/images/portafolio/nutricion.webp",
-        alt: "Nutrición y Dietética",
-      },
-    },
-    {
       kind: "intro",
       title: "Nutrición y Dieta",
       body: [

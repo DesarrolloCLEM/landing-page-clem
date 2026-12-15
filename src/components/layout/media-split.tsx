@@ -14,14 +14,17 @@ export type MediaSplitProps = {
   /** Photo beside the text. Without it, `icon` fills the media side. */
   image?: { src: string | StaticImageData; alt: string };
   icon?: LucideIcon;
+  /** `sizes` of the photo when the default (half of the container) does not fit. */
+  sizes?: string;
   /** Puts the media on the right from `lg`. */
   reverse?: boolean;
   className?: string;
 };
 
 /**
- * Image and text side by side. Without a photo it shows a large icon on a `brand-50` panel, so
- * sections never carry a low-resolution or generic image. Stack several inside one `Section`.
+ * Image and text side by side. Without a photo it drops the media column and shows a large icon
+ * beside the text, so sections never carry a low-resolution image nor an empty panel. Stack
+ * several inside one `Section`.
  */
 export function MediaSplit({
   title,
@@ -31,51 +34,51 @@ export function MediaSplit({
   image,
   icon: Icon,
   reverse = false,
+  sizes,
   className,
 }: MediaSplitProps) {
-  const hasMedia = Boolean(image) || Boolean(Icon);
-  return (
-    <div
-      className={cn("grid items-center gap-6 lg:gap-12", hasMedia && "lg:grid-cols-2", className)}
-    >
-      {image ? (
-        <div
-          className={cn(
-            "relative aspect-[4/3] overflow-hidden rounded-card bg-surface shadow-card",
-            reverse && "lg:order-last",
-          )}
-        >
-          <Image
-            src={image.src}
-            alt={image.alt}
-            fill
-            sizes="(min-width: 1024px) 50vw, 100vw"
-            className="object-cover"
-          />
-        </div>
-      ) : (
-        Icon && (
-          <div
-            className={cn(
-              "flex aspect-[16/9] items-center justify-center rounded-card bg-brand-50 lg:aspect-[4/3]",
-              reverse && "lg:order-last",
-            )}
-          >
-            <IconBox size="xl" className="bg-white shadow-card">
-              <Icon />
-            </IconBox>
-          </div>
-        )
+  const text = (
+    <div className="flex min-w-0 flex-col items-start gap-3">
+      {eyebrow && <Eyebrow>{eyebrow}</Eyebrow>}
+      <Heading as={titleAs} size="lg">
+        {title}
+      </Heading>
+      {children && (
+        <div className="flex flex-col gap-3 text-base leading-relaxed text-muted">{children}</div>
       )}
-      <div className="flex flex-col items-start gap-3">
-        {eyebrow && <Eyebrow>{eyebrow}</Eyebrow>}
-        <Heading as={titleAs} size="lg">
-          {title}
-        </Heading>
-        {children && (
-          <div className="flex flex-col gap-3 text-base leading-relaxed text-muted">{children}</div>
+    </div>
+  );
+
+  if (!image) {
+    return (
+      <div className={cn("flex flex-col gap-5 sm:flex-row sm:gap-8", className)}>
+        {Icon && (
+          <IconBox size="lg" className="sm:mt-1">
+            <Icon />
+          </IconBox>
         )}
+        <div className="max-w-3xl">{text}</div>
       </div>
+    );
+  }
+
+  return (
+    <div className={cn("grid items-center gap-6 lg:grid-cols-2 lg:gap-12", className)}>
+      <div
+        className={cn(
+          "relative aspect-[4/3] overflow-hidden rounded-card bg-surface shadow-card",
+          reverse && "lg:order-last",
+        )}
+      >
+        <Image
+          src={image.src}
+          alt={image.alt}
+          fill
+          sizes={sizes ?? "(min-width: 1280px) 600px, (min-width: 1024px) 45vw, 100vw"}
+          className="object-cover"
+        />
+      </div>
+      {text}
     </div>
   );
 }

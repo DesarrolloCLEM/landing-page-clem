@@ -9,13 +9,6 @@ export const programasEspecialesPage: PortfolioPageContent = {
   back: { label: "Volver a servicios", href: "/portafolio/" },
   blocks: [
     {
-      kind: "banner",
-      image: {
-        src: "/images/portafolio/aw.webp",
-        alt: "Programas especiales de Clínica La Esperanza",
-      },
-    },
-    {
       kind: "intro",
       title: "Programas Especiales",
       subtitle: "Servicios diferenciales e innovadores.",

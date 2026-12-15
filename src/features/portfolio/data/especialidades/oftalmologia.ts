@@ -7,13 +7,6 @@ export const oftalmologiaPage: PortfolioPageContent = {
   back: { label: "Volver a servicios", href: "/portafolio/consulta-externa/" },
   blocks: [
     {
-      kind: "banner",
-      image: {
-        src: "/images/portafolio/oftalmologo.webp",
-        alt: "Oftalmología y Oculoplastia",
-      },
-    },
-    {
       kind: "intro",
       title: "Oftalmología y oculoplastia",
       subtitle:

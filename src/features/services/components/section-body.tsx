@@ -6,7 +6,7 @@ import { ExternalLink, IconCardGrid, SignalList, StatCard } from "@/components/u
 import { cn } from "@/lib/cn";
 
 import type { ContentItem, ContentSection } from "@/config/services";
-import { iconFor } from "../lib/icons";
+import { iconFor } from "@/lib/icons";
 
 const statColumns: Record<number, string> = {
   1: "mx-auto max-w-xs",

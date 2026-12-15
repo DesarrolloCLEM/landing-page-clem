@@ -15,3 +15,4 @@ export { Stack, stackVariants, type StackProps } from "./stack";
 export { TopBar } from "./top-bar";
 export { MediaSplit, type MediaSplitProps } from "./media-split";
 export { PhotoHero, type PhotoHeroFact, type PhotoHeroProps } from "./photo-hero";
+export { TypeHero, type TypeHeroProps } from "./type-hero";

@@ -7,13 +7,6 @@ export const fisioterapiaPage: PortfolioPageContent = {
   back: { label: "Volver a servicios", href: "/portafolio/consulta-externa/" },
   blocks: [
     {
-      kind: "banner",
-      image: {
-        src: "/images/portafolio/t.webp",
-        alt: "Fisioterapia",
-      },
-    },
-    {
       kind: "intro",
       title: "Fisioterapia",
       subtitle: "Recupera el movimiento, recupera tu bienestar.",

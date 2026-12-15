@@ -7,13 +7,6 @@ export const cirugiaGeneralPage: PortfolioPageContent = {
   back: { label: "Volver a servicios", href: "/portafolio/consulta-externa/" },
   blocks: [
     {
-      kind: "banner",
-      image: {
-        src: "/images/portafolio/228.webp",
-        alt: "Cirugía General",
-      },
-    },
-    {
       kind: "intro",
       title: "Cirugía General",
       body: [
@@ -32,7 +25,7 @@ export const cirugiaGeneralPage: PortfolioPageContent = {
       title: "Procedimientos quirúrgicos",
       image: {
         src: "/images/services/cirugia-3.jpg",
-        alt: "Cirugía General",
+        alt: "Equipo de la Unidad Quirúrgica",
       },
     },
     {

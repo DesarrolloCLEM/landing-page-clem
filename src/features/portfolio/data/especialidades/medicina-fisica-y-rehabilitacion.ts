@@ -7,13 +7,6 @@ export const medicinaFisicaPage: PortfolioPageContent = {
   back: { label: "Volver a servicios", href: "/portafolio/consulta-externa/" },
   blocks: [
     {
-      kind: "banner",
-      image: {
-        src: "/images/portafolio/ft.webp",
-        alt: "Medicina Física y Rehabilitación",
-      },
-    },
-    {
       kind: "intro",
       title: "Medicina Física y Rehabilitación",
       body: [

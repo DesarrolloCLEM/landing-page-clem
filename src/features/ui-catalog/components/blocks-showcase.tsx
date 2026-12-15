@@ -34,8 +34,8 @@ const photos = [
 ].map((file) => ({ src: photo(file), alt: "Foto de ejemplo" }));
 
 const icons = [Users, Stethoscope, Bed, Clock, ClipboardList, HeartPulse, LogIn];
-const cards = icons.map((icon, index) => ({
-  icon,
+const cards = Array.from({ length: 17 }, (_, index) => ({
+  icon: icons[index % icons.length],
   title: `Tarjeta ${index + 1}`,
   description: "Texto de ejemplo para comprobar que la altura se iguala entre tarjetas.",
 }));
@@ -48,6 +48,7 @@ const steps = [
 ];
 
 const counts = [1, 2, 3, 4, 5, 6, 7];
+const cardCounts = Array.from({ length: 17 }, (_, index) => index + 1);
 
 export function BlocksShowcase() {
   return (
@@ -97,7 +98,7 @@ export function BlocksShowcase() {
           <ProcessSteps steps={steps} />
         </ShowcaseBlock>
 
-        {counts.map((count) => (
+        {cardCounts.map((count) => (
           <ShowcaseBlock key={`cards-${count}`} title={`IconCardGrid · n = ${count}`}>
             <IconCardGrid items={cards.slice(0, count)} />
           </ShowcaseBlock>
@@ -151,7 +152,7 @@ export function BlocksShowcase() {
               <p>Texto de ejemplo del bloque con imagen a la derecha.</p>
             </MediaSplit>
             <MediaSplit title="Sin foto" icon={Stethoscope}>
-              <p>Variante con ícono grande sobre fondo brand-50.</p>
+              <p>Variante sin foto: ícono grande junto al título.</p>
             </MediaSplit>
           </div>
         </ShowcaseBlock>

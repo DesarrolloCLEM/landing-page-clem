@@ -7,13 +7,6 @@ export const saludMentalPage: PortfolioPageContent = {
   back: { label: "Volver a servicios", href: "/portafolio/consulta-externa/" },
   blocks: [
     {
-      kind: "banner",
-      image: {
-        src: "/images/portafolio/psi.webp",
-        alt: "Salud Mental",
-      },
-    },
-    {
       kind: "intro",
       title: "Salud Mental",
       subtitle: "Un espacio para cuidar tu bienestar emocional.",

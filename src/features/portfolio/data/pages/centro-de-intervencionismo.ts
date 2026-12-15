@@ -7,13 +7,6 @@ export const centroIntervencionismoPage: PortfolioPageContent = {
   back: { label: "Volver a servicios", href: "/portafolio/programas/" },
   blocks: [
     {
-      kind: "banner",
-      image: {
-        src: "/images/portafolio/xc.webp",
-        alt: "Sala del Centro de Intervencionismo Cardiovascular",
-      },
-    },
-    {
       kind: "intro",
       title: "Centro de Intervencionismo Cardiovascular",
       subtitle: "Procedimientos cardiovasculares de mínima invasión, con tecnología de punta.",

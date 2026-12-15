@@ -1,5 +1,7 @@
 // Mirror of https://clinicalaesperanza.co/p-urgencias/
 
+import { getUnit } from "@/config/services";
+
 import type { PortfolioPageContent } from "../../types";
 
 export const urgenciasPage: PortfolioPageContent = {
@@ -8,6 +10,8 @@ export const urgenciasPage: PortfolioPageContent = {
   blocks: [
     {
       kind: "banner",
+      // The same figures as the main site, so the two never disagree.
+      facts: getUnit("urgencias")?.facts,
       image: {
         src: "/images/services/urgencias-portada.jpg",
         alt: "Pasillo del servicio de urgencias",
@@ -35,13 +39,15 @@ export const urgenciasPage: PortfolioPageContent = {
       ],
     },
     {
-      kind: "feature",
+      kind: "steps",
       title: "Modelo de atención en urgencias",
-      image: {
-        src: "/images/portafolio/captura-de-pantalla-2026-08-26-100715.webp",
-        alt: "Esquema del modelo de atención en urgencias",
-      },
-      body: ["Atención médica para pacientes adultos que requieren valoración y manejo oportuno."],
+      body: "Atención médica para pacientes adultos que requieren valoración y manejo oportuno.",
+      items: [
+        { title: "Ingreso" },
+        { title: "Triage" },
+        { title: "Valoración médica" },
+        { title: "Atención" },
+      ],
     },
     {
       kind: "gallery",

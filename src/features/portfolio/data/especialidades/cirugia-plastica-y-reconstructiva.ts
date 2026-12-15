@@ -7,13 +7,6 @@ export const cirugiaPlasticaPage: PortfolioPageContent = {
   back: { label: "Volver a servicios", href: "/portafolio/consulta-externa/" },
   blocks: [
     {
-      kind: "banner",
-      image: {
-        src: "/images/portafolio/228.webp",
-        alt: "Cirugía Plástica",
-      },
-    },
-    {
       kind: "intro",
       title: "Cirugía Plástica",
       body: [

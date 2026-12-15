@@ -7,13 +7,6 @@ export const ortopediaPage: PortfolioPageContent = {
   back: { label: "Volver a servicios", href: "/portafolio/consulta-externa/" },
   blocks: [
     {
-      kind: "banner",
-      image: {
-        src: "/images/portafolio/ort.webp",
-        alt: "Ortopedia y Traumatología",
-      },
-    },
-    {
       kind: "intro",
       title: "Ortopedia y Traumatología",
       body: [

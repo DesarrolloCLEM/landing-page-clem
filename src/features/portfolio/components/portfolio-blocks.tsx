@@ -1,574 +1,291 @@
-import { ArrowRight, Check, Minus } from "lucide-react";
-import Image from "next/image";
 import Link from "next/link";
+import type { ReactNode } from "react";
 
-import { Container, Grid, Section } from "@/components/layout";
+import { Container, CtaBand, MediaSplit, Section } from "@/components/layout";
 import {
-  Accordion,
-  AccordionItem,
-  Badge,
-  Eyebrow,
-  Heading,
-  ImageGallery,
+  HighlightBlock,
+  IconCardGrid,
+  MosaicGallery,
+  ProcessSteps,
+  SignalList,
   Text,
 } from "@/components/ui";
+import { iconFor } from "@/lib/icons";
+import { getImageSize } from "@/lib/server/image-size";
 
-import { cn } from "@/lib/cn";
+import {
+  composeBlocks,
+  extractHero,
+  type PortfolioHeroSource,
+  type PortfolioUnit,
+} from "../lib/compose-blocks";
+import type { ImageRef, PortfolioPageContent } from "../types";
+import { BlockCta, BlockFrame, type Tone } from "./block-parts";
+import {
+  AccordionBlock,
+  ComparisonBlock,
+  GroupsBlock,
+  PhotoCardsBlock,
+  PlansBlock,
+  RoomsBlock,
+  StatsBlock,
+} from "./detail-blocks";
+import { PageHero } from "./page-hero";
 
-import type { PortfolioBlock } from "../types";
+type SplitUnit = Extract<PortfolioUnit, { kind: "split" }>;
+type HighlightUnit = Extract<PortfolioUnit, { kind: "highlight" }>;
+type BlockUnit = Extract<PortfolioUnit, { kind: "block" }>;
 
-/** Blocks that paint their own background and ignore the alternating tone. */
-const selfToned = new Set(["banner", "closing"]);
+type PageSection =
+  | { kind: "splits"; items: SplitUnit[] }
+  | { kind: "highlights"; items: HighlightUnit[] }
+  | { kind: "unit"; unit: Exclude<PortfolioUnit, SplitUnit | HighlightUnit> };
 
-/** Anchor id for an accordion item, derived from its title. */
-function slugify(value: string) {
-  return value
-    .toLowerCase()
-    .normalize("NFD")
-    .replace(/[̀-ͯ]/g, "")
-    .replace(/[^a-z0-9]+/g, "-")
-    .replace(/^-|-$/g, "");
-}
+// A photo beside the text is shown at about 600 px; below this width it would look soft even at 1x.
+const MIN_SPLIT_PHOTO_WIDTH = 1000;
+// Gallery cells are smaller, so only the thumbnails that are clearly too small are left out.
+const MIN_GALLERY_PHOTO_WIDTH = 600;
+// Above this ratio a photo is a tinted strip, not a photo.
+const MAX_PHOTO_RATIO = 2.4;
 
-function blockKey(block: PortfolioBlock, index: number) {
-  const label = "title" in block ? block.title : undefined;
-  return `${index}-${block.kind}-${label ?? ""}`;
-}
-
-/** Alternates white and surface backgrounds, skipping the self-toned blocks. */
-function resolveTones(blocks: PortfolioBlock[]): ("white" | "surface")[] {
-  const tones: ("white" | "surface")[] = [];
-  let toneIndex = 0;
-  for (const block of blocks) {
-    if (selfToned.has(block.kind)) {
-      tones.push("white");
-      continue;
+/** Consecutive splits share one section, and so do consecutive highlights. */
+function groupUnits(units: PortfolioUnit[]): PageSection[] {
+  const sections: PageSection[] = [];
+  for (const unit of units) {
+    const last = sections.at(-1);
+    if (unit.kind === "split") {
+      if (last?.kind === "splits") last.items.push(unit);
+      else sections.push({ kind: "splits", items: [unit] });
+    } else if (unit.kind === "highlight") {
+      if (last?.kind === "highlights") last.items.push(unit);
+      else sections.push({ kind: "highlights", items: [unit] });
+    } else {
+      sections.push({ kind: "unit", unit });
     }
-    tones.push(toneIndex % 2 === 0 ? "white" : "surface");
-    toneIndex += 1;
   }
-  return tones;
+  return sections;
 }
 
-export function PortfolioBlocks({ blocks }: { blocks: PortfolioBlock[] }) {
-  const tones = resolveTones(blocks);
+function isSharpEnough(image: ImageRef, minWidth: number) {
+  const size = getImageSize(image.src);
+  if (!size) return false;
+  return size.width >= minWidth && size.width / size.height <= MAX_PHOTO_RATIO;
+}
 
+function SplitsSection({ items, tone }: { items: SplitUnit[]; tone: Tone }) {
+  const images = items.map((item) =>
+    item.image && isSharpEnough(item.image, MIN_SPLIT_PHOTO_WIDTH) ? item.image : undefined,
+  );
   return (
-    <>
-      {blocks.map((block, index) => (
-        <PortfolioBlockView
-          key={blockKey(block, index)}
-          block={block}
-          tone={tones[index] ?? "white"}
-        />
-      ))}
-    </>
+    <Section tone={tone} spacing="compact">
+      <Container className="flex flex-col gap-12 lg:gap-16">
+        {items.map((item, index) => {
+          const image = images[index];
+          // The photos alternate sides unless the data says otherwise.
+          const photosBefore = images.slice(0, index).filter(Boolean).length;
+          const reverse = image ? (item.reverse ?? photosBefore % 2 === 1) : false;
+          return (
+            <MediaSplit
+              key={`${index}-${item.title}`}
+              title={item.title}
+              eyebrow={item.eyebrow}
+              image={image}
+              icon={iconFor(item.title, index)}
+              reverse={reverse}
+            >
+              {item.body.map((paragraph) => (
+                <p key={paragraph.slice(0, 40)}>{paragraph}</p>
+              ))}
+              {item.cta ? <BlockCta cta={item.cta} /> : null}
+            </MediaSplit>
+          );
+        })}
+      </Container>
+    </Section>
   );
 }
 
-function PortfolioBlockView({ block, tone }: { block: PortfolioBlock; tone: "white" | "surface" }) {
-  switch (block.kind) {
-    case "banner":
-      return (
-        <div className="relative aspect-[1024/514] w-full overflow-hidden bg-navy">
-          <Image
-            src={block.image.src}
-            alt={block.image.alt}
-            fill
-            sizes="100vw"
-            priority
-            className="object-cover"
-          />
-        </div>
-      );
+function CardsBlock({
+  block,
+  tone,
+  id,
+}: {
+  block: Extract<BlockUnit["block"], { kind: "cards" }>;
+  tone: Tone;
+  id: string;
+}) {
+  return (
+    <BlockFrame tone={tone} id={id} title={block.title} body={block.body}>
+      <IconCardGrid
+        titleAs={block.title ? "h3" : "h2"}
+        items={block.items.map((item, index) => ({
+          title: item.href ? (
+            <Link href={item.href} className="text-emphasis underline-offset-4 hover:underline">
+              {item.title}
+            </Link>
+          ) : (
+            item.title
+          ),
+          description: item.body,
+          icon: iconFor(item.title, index),
+        }))}
+      />
+    </BlockFrame>
+  );
+}
 
-    case "intro":
+function BlockUnitView({
+  block,
+  tone,
+  id,
+}: {
+  block: BlockUnit["block"];
+  tone: Tone;
+  id: string;
+}): ReactNode {
+  const frame = { tone, id };
+  switch (block.kind) {
+    case "cards":
+      return <CardsBlock block={block} {...frame} />;
+    case "bullets":
+      return (
+        <BlockFrame {...frame} title={block.title}>
+          <SignalList items={block.items.map((label) => ({ label }))} />
+        </BlockFrame>
+      );
+    case "gallery": {
+      const images = block.images.filter((image) => {
+        const size = getImageSize(image.src);
+        return !size || size.width >= MIN_GALLERY_PHOTO_WIDTH;
+      });
+      if (images.length === 0) return null;
+      return (
+        <BlockFrame {...frame} title={block.title} body={block.body}>
+          <MosaicGallery images={images} />
+        </BlockFrame>
+      );
+    }
+    case "stats":
+      return <StatsBlock block={block} {...frame} />;
+    case "groups":
+      return <GroupsBlock block={block} {...frame} />;
+    case "photoCards":
+      return <PhotoCardsBlock block={block} {...frame} />;
+    case "rooms":
+      return <RoomsBlock block={block} {...frame} />;
+    case "accordion":
+      return <AccordionBlock block={block} {...frame} />;
+    case "plans":
+      return <PlansBlock block={block} {...frame} />;
+    case "comparison":
+      return <ComparisonBlock block={block} {...frame} />;
+  }
+}
+
+function UnitView({
+  unit,
+  tone,
+  id,
+}: {
+  unit: Extract<PageSection, { kind: "unit" }>;
+  tone: Tone;
+  id: string;
+}) {
+  const current = unit.unit;
+  switch (current.kind) {
+    case "prose":
       return (
         <Section tone={tone} spacing="compact">
           <Container className="flex flex-col gap-4">
-            <Heading as="h1" size="xl">
-              {block.title}
-            </Heading>
-            {block.subtitle ? (
-              <Text size="lead" tone="muted" className="max-w-3xl">
-                {block.subtitle}
-              </Text>
-            ) : null}
-            {block.body?.map((paragraph) => (
-              <Text key={paragraph.slice(0, 40)} tone="muted" className="max-w-3xl">
+            {current.body.map((paragraph) => (
+              <Text key={paragraph.slice(0, 40)} size="lead" tone="muted" className="max-w-3xl">
                 {paragraph}
               </Text>
             ))}
           </Container>
         </Section>
       );
-
-    case "feature":
+    case "callout":
       return (
-        <Section tone={tone} spacing="compact">
-          <Container
-            className={
-              block.image
-                ? "grid items-center gap-10 lg:grid-cols-2"
-                : "flex flex-col gap-4 lg:max-w-3xl"
-            }
-          >
-            {block.image ? (
-              <div
-                className={`relative aspect-[3/2] overflow-hidden rounded-card shadow-card ${
-                  block.reverse ? "lg:order-last" : ""
-                }`}
-              >
-                <Image
-                  src={block.image.src}
-                  alt={block.image.alt}
-                  fill
-                  sizes="(min-width: 1024px) 50vw, 100vw"
-                  className="object-cover"
-                />
-              </div>
-            ) : null}
-            <div className="flex flex-col gap-4">
-              {block.eyebrow ? <Eyebrow>{block.eyebrow}</Eyebrow> : null}
-              {block.title ? (
-                <Heading as="h2" size="lg">
-                  {block.title}
-                </Heading>
-              ) : null}
-              {block.body?.map((paragraph) => (
-                <Text key={paragraph.slice(0, 40)} tone="muted">
-                  {paragraph}
-                </Text>
-              ))}
-              {block.cta ? <BlockCta cta={block.cta} /> : null}
-            </div>
-          </Container>
-        </Section>
+        <BlockFrame tone={tone} id={id} title={current.heading}>
+          <HighlightBlock
+            titleAs={current.heading ? "h3" : "h2"}
+            icon={iconFor(current.title)}
+            title={current.title}
+            description={current.body}
+          />
+        </BlockFrame>
       );
-
-    case "cards":
+    case "steps":
       return (
-        <Section tone={tone} spacing="compact">
-          <Container className="flex flex-col gap-8">
-            <BlockHeading title={block.title} body={block.body} />
-            <Grid as="ul" cols={block.cols ?? 4} gap="md">
-              {block.items.map((item) => {
-                const content = (
-                  <>
-                    <h3 className="font-heading text-lg font-bold text-navy">{item.title}</h3>
-                    {item.body ? (
-                      <p className="text-sm leading-relaxed text-ink-muted">{item.body}</p>
-                    ) : null}
-                  </>
-                );
-                return (
-                  <li key={item.title}>
-                    {item.href ? (
-                      <Link
-                        href={item.href}
-                        className="flex h-full flex-col gap-2 rounded-card border border-border bg-white p-5 shadow-card transition-shadow hover:shadow-card-hover"
-                      >
-                        {content}
-                      </Link>
-                    ) : (
-                      <div className="flex h-full flex-col gap-2 rounded-card border border-border bg-white p-5 shadow-card">
-                        {content}
-                      </div>
-                    )}
-                  </li>
-                );
-              })}
-            </Grid>
-          </Container>
-        </Section>
+        <BlockFrame tone={tone} id={id} title={current.title} body={current.body}>
+          <ProcessSteps
+            titleAs={current.title ? "h3" : "h2"}
+            steps={current.items.map((step) => ({ title: step.title, description: step.body }))}
+          />
+        </BlockFrame>
       );
-
-    case "bullets":
-      return (
-        <Section tone={tone} spacing="compact">
-          <Container className="flex flex-col gap-6">
-            <BlockHeading title={block.title} />
-            <ul className="grid gap-3 sm:grid-cols-2">
-              {block.items.map((item) => (
-                <li key={item} className="flex items-start gap-3 text-ink-muted">
-                  <span
-                    aria-hidden="true"
-                    className="mt-2 size-1.5 shrink-0 rounded-full bg-primary"
-                  />
-                  {item}
-                </li>
-              ))}
-            </ul>
-          </Container>
-        </Section>
-      );
-
-    case "stats":
-      return (
-        <Section tone={tone} spacing="compact">
-          <Container className="flex flex-col gap-8">
-            <BlockHeading title={block.title} />
-            <dl
-              className={cn(
-                "grid gap-6 sm:grid-cols-2",
-                block.items.length === 4 ? "lg:grid-cols-4" : "lg:grid-cols-3",
-              )}
-            >
-              {block.items.map((item) => (
-                <div
-                  key={`${item.value}-${item.title ?? ""}`}
-                  className="flex flex-col gap-1 rounded-card border border-border bg-white p-6 shadow-card"
-                >
-                  <dt className="font-heading text-3xl font-extrabold text-navy">{item.value}</dt>
-                  <dd className="flex flex-col gap-1">
-                    {item.title ? (
-                      <span className="font-heading font-bold text-navy">{item.title}</span>
-                    ) : null}
-                    {item.body ? (
-                      <span className="text-sm leading-relaxed text-ink-muted">{item.body}</span>
-                    ) : null}
-                  </dd>
-                </div>
-              ))}
-            </dl>
-          </Container>
-        </Section>
-      );
-
-    case "groups":
-      return (
-        <Section tone={tone} spacing="compact">
-          <Container className="flex flex-col gap-8">
-            <BlockHeading title={block.title} body={block.body} />
-            <Grid as="ul" cols={3} gap="md">
-              {block.items.map((group) => (
-                <li
-                  key={group.title}
-                  className="flex flex-col gap-2 rounded-card border border-border bg-white p-5 shadow-card"
-                >
-                  <h3 className="font-heading text-lg font-bold text-navy">
-                    {group.href ? (
-                      <Link href={group.href} className="hover:text-primary hover:underline">
-                        {group.title}
-                      </Link>
-                    ) : (
-                      group.title
-                    )}
-                  </h3>
-                  {group.body ? (
-                    <p className="text-sm leading-relaxed text-ink-muted">{group.body}</p>
-                  ) : null}
-                  {group.items && group.items.length > 0 ? (
-                    <ul className="flex flex-col gap-1 text-sm text-ink-muted">
-                      {group.items.map((item) => (
-                        <li key={item}>{item}</li>
-                      ))}
-                    </ul>
-                  ) : null}
-                </li>
-              ))}
-            </Grid>
-          </Container>
-        </Section>
-      );
-
-    case "gallery":
-      return (
-        <Section tone={tone} spacing="compact">
-          <Container className="flex flex-col gap-6">
-            <BlockHeading title={block.title} body={block.body} />
-            <ImageGallery images={block.images} />
-          </Container>
-        </Section>
-      );
-
-    case "photoCards":
-      return (
-        <Section tone={tone} spacing="compact">
-          <Container className="flex flex-col gap-8">
-            <BlockHeading title={block.title} body={block.body} />
-            <Grid as="ul" cols={block.cols ?? 4} gap="md">
-              {block.items.map((item) => {
-                const media = (
-                  <>
-                    <div className="relative aspect-[3/2]">
-                      <Image
-                        src={item.image.src}
-                        alt={item.image.alt}
-                        fill
-                        sizes="(min-width: 1024px) 25vw, (min-width: 640px) 50vw, 100vw"
-                        className="object-cover"
-                      />
-                    </div>
-                    <div className="flex flex-1 flex-col gap-1.5 p-4">
-                      <h3 className="font-heading text-base font-bold text-navy">{item.title}</h3>
-                      {item.body ? (
-                        <p className="text-sm leading-relaxed text-ink-muted">{item.body}</p>
-                      ) : null}
-                    </div>
-                  </>
-                );
-                return (
-                  <li key={item.title}>
-                    {item.href ? (
-                      <Link
-                        href={item.href}
-                        className="flex h-full flex-col overflow-hidden rounded-card border border-border bg-white shadow-card transition-shadow hover:shadow-card-hover"
-                      >
-                        {media}
-                      </Link>
-                    ) : (
-                      <div className="flex h-full flex-col overflow-hidden rounded-card border border-border bg-white shadow-card">
-                        {media}
-                      </div>
-                    )}
-                  </li>
-                );
-              })}
-            </Grid>
-          </Container>
-        </Section>
-      );
-
-    case "rooms":
-      return (
-        <Section tone={tone} spacing="compact">
-          <Container className="flex flex-col gap-8">
-            <BlockHeading title={block.title} />
-            <ul className="grid gap-6 lg:grid-cols-3">
-              {block.items.map((room) => (
-                <li
-                  key={room.title}
-                  className="flex flex-col overflow-hidden rounded-card border border-border bg-white shadow-card"
-                >
-                  <div className="relative aspect-[4/3]">
-                    <Image
-                      src={room.image.src}
-                      alt={room.image.alt}
-                      fill
-                      sizes="(min-width: 1024px) 33vw, 100vw"
-                      className="object-cover"
-                    />
-                    {room.badge ? (
-                      <Badge tone="primary" className="absolute top-3 left-3">
-                        {room.badge}
-                      </Badge>
-                    ) : null}
-                  </div>
-                  <div className="flex flex-1 flex-col gap-3 p-6">
-                    <h3 className="font-heading text-xl font-bold text-navy">{room.title}</h3>
-                    {room.subtitle ? (
-                      <p className="font-heading font-semibold text-primary">{room.subtitle}</p>
-                    ) : null}
-                    <p className="text-sm leading-relaxed text-ink-muted">{room.description}</p>
-                    <ul className="flex flex-wrap gap-1.5">
-                      {room.features.map((feature) => (
-                        <li
-                          key={feature}
-                          className="rounded-full bg-brand-50 px-3 py-1 text-xs font-semibold text-brand-700"
-                        >
-                          {feature}
-                        </li>
-                      ))}
-                    </ul>
-                    {room.cta ? (
-                      <div className="mt-auto pt-2">
-                        <BlockCta cta={room.cta} />
-                      </div>
-                    ) : null}
-                  </div>
-                </li>
-              ))}
-            </ul>
-          </Container>
-        </Section>
-      );
-
-    case "accordion":
-      return (
-        <Section tone={tone} spacing="compact">
-          <Container className="flex flex-col gap-8">
-            <BlockHeading title={block.title} body={block.body} />
-            <Accordion>
-              {block.items.map((item) => (
-                <AccordionItem key={item.title} id={slugify(item.title)} title={item.title}>
-                  {item.subtitle ? (
-                    <p className="font-heading font-semibold text-primary">{item.subtitle}</p>
-                  ) : null}
-                  {item.body.map((paragraph) => (
-                    <p key={paragraph.slice(0, 40)}>{paragraph}</p>
-                  ))}
-                  {item.items && item.items.length > 0 ? (
-                    <ul className="flex flex-col gap-2">
-                      {item.items.map((entry) => (
-                        <li key={entry} className="flex items-start gap-3">
-                          <span
-                            aria-hidden="true"
-                            className="mt-2 size-1.5 shrink-0 rounded-full bg-primary"
-                          />
-                          {entry}
-                        </li>
-                      ))}
-                    </ul>
-                  ) : null}
-                </AccordionItem>
-              ))}
-            </Accordion>
-          </Container>
-        </Section>
-      );
-
-    case "plans":
-      return (
-        <Section tone={tone} spacing="compact">
-          <Container className="flex flex-col gap-8">
-            <BlockHeading title={block.title} />
-            <ul className="grid gap-6 lg:grid-cols-2">
-              {block.items.map((plan) => (
-                <li
-                  key={plan.name}
-                  className="flex flex-col gap-4 rounded-card border border-border bg-white p-6 shadow-card"
-                >
-                  <h3 className="font-heading text-xl font-bold text-navy">{plan.name}</h3>
-                  <p className="text-sm leading-relaxed text-ink-muted">{plan.description}</p>
-                  <p className="font-heading text-3xl font-extrabold text-primary">{plan.price}</p>
-                  <div className="flex flex-col gap-2">
-                    <p className="font-heading font-bold text-navy">Incluye</p>
-                    <ul className="flex flex-col gap-2 text-sm text-ink-muted">
-                      {plan.includes.map((item) => (
-                        <li key={item} className="flex items-start gap-2">
-                          <Check
-                            aria-hidden="true"
-                            className="mt-0.5 size-4 shrink-0 text-health-strong"
-                          />
-                          {item}
-                        </li>
-                      ))}
-                    </ul>
-                  </div>
-                </li>
-              ))}
-            </ul>
-          </Container>
-        </Section>
-      );
-
-    case "comparison":
-      return (
-        <Section tone={tone} spacing="compact">
-          <Container className="flex flex-col gap-8">
-            <BlockHeading title={block.title} />
-            <div className="overflow-x-auto">
-              <table className="w-full min-w-xl border-collapse text-sm">
-                <thead>
-                  <tr className="border-b border-border">
-                    <th scope="col" className="p-3 text-left font-heading text-navy">
-                      {block.rowHeader ?? "Característica"}
-                    </th>
-                    {block.columns.map((column) => (
-                      <th
-                        key={column}
-                        scope="col"
-                        className="p-3 text-center font-heading text-navy"
-                      >
-                        {column}
-                      </th>
-                    ))}
-                  </tr>
-                </thead>
-                <tbody>
-                  {block.rows.map((row) => (
-                    <tr key={row.feature} className="border-b border-border/60">
-                      <th scope="row" className="p-3 text-left font-normal text-ink-muted">
-                        {row.feature}
-                      </th>
-                      {row.values.map((value, index) => (
-                        <td
-                          key={`${row.feature}-${block.columns[index] ?? index}`}
-                          className="p-3 text-center text-ink-muted"
-                        >
-                          <ComparisonValue value={value} />
-                        </td>
-                      ))}
-                    </tr>
-                  ))}
-                </tbody>
-              </table>
-            </div>
-          </Container>
-        </Section>
-      );
-
+    case "block":
+      return <BlockUnitView block={current.block} tone={tone} id={id} />;
     case "closing":
-      return (
-        <Section tone="navy" spacing="compact">
-          <Container className="flex flex-col items-center gap-5 text-center">
-            <Heading as="h2" size="xl">
-              {block.title}
-            </Heading>
-            {block.body ? (
-              <Text size="lead" className="max-w-2xl text-white/85">
-                {block.body}
-              </Text>
-            ) : null}
-            {block.cta ? (
-              <Link
-                href={block.cta.href}
-                className="inline-flex min-h-12 items-center gap-2 rounded-full bg-white px-6 font-heading font-bold text-navy transition-colors hover:bg-brand-50"
-              >
-                {block.cta.label}
-                <ArrowRight aria-hidden="true" className="size-4" />
-              </Link>
-            ) : null}
-          </Container>
-        </Section>
-      );
+      return <CtaBand title={current.title} description={current.body} />;
   }
 }
 
-function ComparisonValue({ value }: { value: boolean | string }) {
-  if (typeof value === "string") return <span className="font-semibold text-navy">{value}</span>;
-  return value ? (
-    <>
-      <Check aria-hidden="true" className="mx-auto size-5 text-health-strong" />
-      <span className="sr-only">Incluido</span>
-    </>
-  ) : (
-    <>
-      <Minus aria-hidden="true" className="mx-auto size-5 text-ink-muted" />
-      <span className="sr-only">No incluido</span>
-    </>
+function Lead({ hero, tone }: { hero: PortfolioHeroSource; tone: Tone }) {
+  return (
+    <Section tone={tone} spacing="compact">
+      <Container className="flex flex-col gap-4">
+        {hero.lead.map((paragraph) => (
+          <Text key={paragraph.slice(0, 40)} size="lead" tone="muted" className="max-w-3xl">
+            {paragraph}
+          </Text>
+        ))}
+      </Container>
+    </Section>
   );
 }
 
-function BlockHeading({ title, body }: { title?: string; body?: string }) {
-  if (!title && !body) return null;
-  return (
-    <div className="flex flex-col gap-3">
-      {title ? (
-        <Heading as="h2" size="lg">
-          {title}
-        </Heading>
-      ) : null}
-      {body ? (
-        <Text tone="muted" className="max-w-3xl">
-          {body}
-        </Text>
-      ) : null}
-    </div>
-  );
-}
+/** Hero plus the content of a portfolio page, built with the blocks shared with the main site. */
+export function PortfolioBlocks({ page }: { page: PortfolioPageContent }) {
+  const { hero, rest } = extractHero(page);
+  const sections = groupUnits(composeBlocks(rest));
 
-function BlockCta({ cta }: { cta: { label: string; href: string } }) {
+  // The backgrounds alternate white and gray; the hero is gray, so the content starts on white.
+  // The closing band paints its own background and does not count.
+  const tones = sections.map((section, index): Tone => {
+    const before = sections
+      .slice(0, index)
+      .filter((other) => !(other.kind === "unit" && other.unit.kind === "closing")).length;
+    return (before + (hero.lead.length > 0 ? 1 : 0)) % 2 === 0 ? "white" : "surface";
+  });
+
   return (
-    <div>
-      <Link
-        href={cta.href}
-        className="inline-flex items-center gap-1 font-semibold text-primary hover:underline"
-      >
-        {cta.label}
-        <ArrowRight aria-hidden="true" className="size-4" />
-      </Link>
-    </div>
+    <>
+      <PageHero hero={hero} />
+      {hero.lead.length > 0 && <Lead hero={hero} tone="white" />}
+      {sections.map((section, index) => {
+        const key = `${index}-${section.kind}`;
+        if (section.kind === "splits") {
+          return <SplitsSection key={key} items={section.items} tone={tones[index]} />;
+        }
+        if (section.kind === "highlights") {
+          return (
+            <Section key={key} tone={tones[index]} spacing="compact">
+              <Container className="flex flex-col gap-6">
+                {section.items.map((item) => (
+                  <HighlightBlock key={item.title} icon={iconFor(item.title)} title={item.title} />
+                ))}
+              </Container>
+            </Section>
+          );
+        }
+        return section.unit.kind === "closing" ? (
+          <UnitView key={key} unit={section} tone="white" id={`block-${index}`} />
+        ) : (
+          <UnitView key={key} unit={section} tone={tones[index]} id={`block-${index}`} />
+        );
+      })}
+    </>
   );
 }

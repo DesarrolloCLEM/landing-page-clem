@@ -7,13 +7,6 @@ export const alergologiaPage: PortfolioPageContent = {
   back: { label: "Volver a servicios", href: "/portafolio/consulta-externa/" },
   blocks: [
     {
-      kind: "banner",
-      image: {
-        src: "/images/portafolio/alergia.webp",
-        alt: "Alergología",
-      },
-    },
-    {
       kind: "intro",
       title: "Alergología",
       body: ["Entender tus alergias es el primer paso para controlarlas."],

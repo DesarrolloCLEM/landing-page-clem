@@ -10,7 +10,7 @@ export const neurologiaPage: PortfolioPageContent = {
       kind: "banner",
       image: {
         src: "/images/portafolio/neurologia-portada.png",
-        alt: "Neurología",
+        alt: "Médica mostrando a una paciente las imágenes de una resonancia cerebral",
       },
     },
     {
@@ -35,7 +35,7 @@ export const neurologiaPage: PortfolioPageContent = {
       ],
       image: {
         src: "/images/portafolio/neurologia-estudio.jpeg",
-        alt: "Neurología",
+        alt: "Médica señalando imágenes de resonancia magnética del cerebro",
       },
     },
     {
@@ -46,7 +46,7 @@ export const neurologiaPage: PortfolioPageContent = {
       ],
       image: {
         src: "/images/portafolio/neurologia-resonancia.png",
-        alt: "Neurología",
+        alt: "Dos profesionales revisando imágenes de resonancia contra la luz de una ventana",
       },
     },
     {

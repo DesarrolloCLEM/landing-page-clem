@@ -48,9 +48,22 @@ export function HighlightBlock({
   children,
   className,
 }: HighlightBlockProps) {
+  // A title with nothing else is a slim banner: the icon sits beside it instead of above.
+  const isTitleOnly = !description && !children;
   return (
-    <div className={cn(highlightBlockVariants({ tone, hasContent: Boolean(children) }), className)}>
-      <div className="flex flex-col items-start gap-4">
+    <div
+      className={cn(
+        highlightBlockVariants({ tone, hasContent: Boolean(children) }),
+        isTitleOnly && "py-5 sm:py-5 lg:py-6",
+        className,
+      )}
+    >
+      <div
+        className={cn(
+          "flex items-start gap-4",
+          isTitleOnly ? "flex-row items-center sm:gap-6" : "flex-col",
+        )}
+      >
         {Icon && (
           <IconBox size="lg" tone={tone === "emergency" ? "emergency" : "primary"}>
             <Icon />

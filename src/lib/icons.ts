@@ -37,7 +37,7 @@ const keywordIcons: [RegExp, LucideIcon][] = [
   [/cita|agenda|consulta|control|seguimiento/, CalendarCheck],
   [/equipo|personal|profesional|acompan|familia|adulto/, Users],
   [/seguridad|proteccion|calidad|garantia/, ShieldCheck],
-  [/24|hora|permanente|horario|disponib/, Clock],
+  [/24|hora|permanente|horario|disponib|todos los dias/, Clock],
   [/tecnolog|equipos|microscop/, Microscope],
   [/triage|valoracion|evaluacion|diagnost|examen|chequeo|plan/, ClipboardList],
   [/infraestructura|espacio|instalaci|sede|consultorio|cubiculo/, Building2],

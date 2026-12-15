@@ -10,7 +10,7 @@ export const pediatriaPage: PortfolioPageContent = {
       kind: "banner",
       image: {
         src: "/images/services/pediatria-portada.png",
-        alt: "Pediatría",
+        alt: "Madre e hija en la consulta pediátrica",
       },
     },
     {

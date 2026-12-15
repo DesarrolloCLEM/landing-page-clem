@@ -16,11 +16,11 @@
 
 ## 4. Plantilla del portafolio
 
-- [ ] 4.1 Rehacer el render de `portfolio-blocks.tsx` según el mapeo de `design.md` (decisión 3) y retirar los banners 4:1 de los datos. Verificar que el `h1` está en el primer pliegue en las 38 páginas.
-- [ ] 4.2 Agregar el bloque `steps` y usarlo en Urgencias en lugar de la captura de pantalla. Verificar que el stepper es legible y que se recorre con lector de pantalla como una lista ordenada.
+- [x] 4.1 Rehacer el render de `portfolio-blocks.tsx` según el mapeo de `design.md` (decisión 3) y retirar los banners 4:1 de los datos. Verificar que el `h1` está en el primer pliegue en las 38 páginas.
+- [x] 4.2 Agregar el bloque `steps` y usarlo en Urgencias en lugar de la captura de pantalla. Verificar que el stepper es legible y que se recorre con lector de pantalla como una lista ordenada.
 
 ## 5. Verificación
 
 - [ ] 5.1 `pnpm lint && pnpm format:check && pnpm build` sin errores, con las 82 páginas prerenderizadas.
-- [ ] 5.2 Medición automática de nitidez en las 82 páginas, a 1440 y 375 px con DPR 2: 0 imágenes con factor real menor que 1.
+- [ ] 5.2 Medición automática de nitidez en las 82 páginas, a 1440 y 375 px con DPR 2: 0 imágenes de contenido con factor real menor que 1 y 0 fondos de hero con velo con factor menor que 0,5.
 - [ ] 5.3 Revisión de qa: arquitectura, axe, teclado y capturas por tipo de página en los dos sitios. Lighthouse móvil de `/servicios/urgencias/` y `/portafolio/especialidades/neurologia/` con Accesibilidad 100, Rendimiento ≥ 90 y CLS < 0,1.

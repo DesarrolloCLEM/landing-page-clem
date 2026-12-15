@@ -5,7 +5,7 @@ import { Container, Section } from "@/components/layout";
 import { Heading, HighlightBlock, IconBox, Text } from "@/components/ui";
 
 import type { ContentSection } from "@/config/services";
-import { iconFor } from "../lib/icons";
+import { iconFor } from "@/lib/icons";
 import { SectionBody } from "./section-body";
 
 type Tone = "white" | "surface" | "brand";

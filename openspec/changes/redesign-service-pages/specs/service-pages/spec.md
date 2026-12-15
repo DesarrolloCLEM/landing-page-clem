@@ -26,12 +26,12 @@ Ningún hero SHALL usar banners panorámicos 4:1 ni imágenes con texto incrusta
 
 ### Requirement: Imágenes nítidas en retina
 
-Ninguna imagen de estas páginas SHALL mostrarse a un tamaño en CSS mayor que la mitad de la resolución de su archivo de origen, en el lado que limita el recorte, medido a 1440 px y a 375 px de ancho. Las imágenes SHALL servirse con calidad 90 y un `sizes` acorde a su ancho real. Los originales que entregó la clínica SHALL guardarse sin recomprimir.
+Ninguna imagen de contenido de estas páginas SHALL mostrarse a un tamaño en CSS mayor que la mitad de la resolución de su archivo de origen, en el lado que limita el recorte, medido a 1440 px y a 375 px de ancho. La foto de fondo de un hero con velo, como la de la home, SHALL tener al menos la resolución del tamaño en CSS en que se muestra (factor 1×), porque el velo oculta la diferencia con 2×. Las imágenes SHALL servirse con calidad 90 y un `sizes` acorde a su ancho real. Los originales que entregó la clínica SHALL guardarse sin recomprimir.
 
 #### Scenario: Medición de nitidez
 
 - **WHEN** qa mide todas las `<img>` de las 82 páginas con DPR 2
-- **THEN** ninguna tiene un factor real menor que 1, calculado como `1 / (2 × max(ancho mostrado / ancho fuente, alto mostrado / alto fuente))`
+- **THEN** ninguna imagen de contenido tiene un factor real menor que 1, calculado como `1 / (2 × max(ancho mostrado / ancho fuente, alto mostrado / alto fuente))`, y ninguna foto de fondo de hero con velo tiene un factor menor que 0,5
 
 ### Requirement: Fotos originales de la clínica
 

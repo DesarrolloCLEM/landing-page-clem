@@ -45,7 +45,7 @@ export function PortfolioContentPage({ page }: { page: PortfolioPageContent }) {
         </Container>
       </div>
 
-      <PortfolioBlocks blocks={page.blocks} />
+      <PortfolioBlocks page={page} />
     </>
   );
 }

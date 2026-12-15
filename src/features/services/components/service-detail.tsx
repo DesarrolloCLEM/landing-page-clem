@@ -5,8 +5,8 @@ import { Heading, MosaicGallery, Text } from "@/components/ui";
 import { contact } from "@/config/site";
 
 import { relatedServices, type ServiceEntry } from "@/config/services";
-import { heroKind } from "../lib/hero-kind";
-import { getImageSize } from "../lib/image-size";
+import { heroKind } from "@/lib/hero-kind";
+import { getImageSize } from "@/lib/server/image-size";
 import { ContentSections } from "./content-sections";
 import { PlansSection } from "./plans-section";
 import { RelatedServices } from "./related-services";

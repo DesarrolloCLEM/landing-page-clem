@@ -7,13 +7,6 @@ export const cirugiaMaxilofacialPage: PortfolioPageContent = {
   back: { label: "Volver a servicios", href: "/portafolio/consulta-externa/" },
   blocks: [
     {
-      kind: "banner",
-      image: {
-        src: "/images/portafolio/228.webp",
-        alt: "Cirugía Maxilofacial",
-      },
-    },
-    {
       kind: "intro",
       title: "Cirugía Maxilofacial",
       subtitle: "Cuidado especializado de la cara, boca y maxilares.",

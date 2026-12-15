@@ -6,6 +6,7 @@ export type {
   RoomFeature,
   SectionLayout,
   ServiceEntry,
+  ServiceFact,
   ServiceKind,
   SpecialtyArea,
 } from "./types";

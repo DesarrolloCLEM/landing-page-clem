@@ -7,13 +7,6 @@ export const medicinaInternaPage: PortfolioPageContent = {
   back: { label: "Volver a servicios", href: "/portafolio/consulta-externa/" },
   blocks: [
     {
-      kind: "banner",
-      image: {
-        src: "/images/portafolio/md2.webp",
-        alt: "Medicina Interna",
-      },
-    },
-    {
       kind: "intro",
       title: "Medicina Interna",
       body: [

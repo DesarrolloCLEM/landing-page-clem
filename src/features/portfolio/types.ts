@@ -96,6 +96,11 @@ export type PortfolioCardItem = {
   href?: string;
 };
 
+export type PortfolioStepItem = {
+  title: string;
+  body?: string;
+};
+
 export type PortfolioStatItem = {
   value: string;
   title?: string;
@@ -142,8 +147,11 @@ export type PortfolioPlan = {
 };
 
 export type PortfolioBlock =
-  /** Full-width photo strip that opens the page. */
-  | { kind: "banner"; image: ImageRef }
+  /**
+   * Photo that opens the page. The hero is chosen by its size and shape: full-width photo,
+   * split, or typographic when the image is a tinted panoramic banner or too small.
+   */
+  | { kind: "banner"; image: ImageRef; facts?: { value: string; label: string }[] }
   | { kind: "intro"; title: string; subtitle?: string; body?: string[] }
   /** Photo beside a block of copy. */
   | {
@@ -157,6 +165,8 @@ export type PortfolioBlock =
     }
   | { kind: "cards"; title?: string; body?: string; items: PortfolioCardItem[]; cols?: 2 | 3 | 4 }
   | { kind: "bullets"; title?: string; items: string[] }
+  /** Ordered steps, such as the path of a patient through a service. */
+  | { kind: "steps"; title?: string; body?: string; items: PortfolioStepItem[] }
   | { kind: "stats"; title?: string; items: PortfolioStatItem[] }
   | { kind: "groups"; title?: string; body?: string; items: PortfolioGroupItem[] }
   | { kind: "gallery"; title?: string; body?: string; images: ImageRef[] }

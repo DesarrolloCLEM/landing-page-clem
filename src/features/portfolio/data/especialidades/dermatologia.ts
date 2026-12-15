@@ -7,13 +7,6 @@ export const dermatologiaPage: PortfolioPageContent = {
   back: { label: "Volver a servicios", href: "/portafolio/consulta-externa/" },
   blocks: [
     {
-      kind: "banner",
-      image: {
-        src: "/images/portafolio/dermatologia.webp",
-        alt: "Dermatología",
-      },
-    },
-    {
       kind: "intro",
       title: "Dermatología",
       body: [
