@@ -12,7 +12,7 @@
 
 ## 3. Plantilla del sitio principal
 
-- [ ] 3.1 Rehacer `ServiceDetail`: hero según la foto, `ContentSections` con los bloques nuevos y fondos alternos. Verificar con capturas de Urgencias, Urología, Nace con Esperanza y Suite VIP.
+- [x] 3.1 Rehacer `ServiceDetail`: hero según la foto, `ContentSections` con los bloques nuevos y fondos alternos. Verificar con capturas de Urgencias, Urología, Nace con Esperanza y Suite VIP.
 
 ## 4. Plantilla del portafolio
 

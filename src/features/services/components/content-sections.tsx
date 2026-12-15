@@ -1,151 +1,109 @@
-import { ArrowRight, Check } from "lucide-react";
-import Link from "next/link";
+import { TriangleAlert } from "lucide-react";
+import { createElement } from "react";
 
 import { Container, Section } from "@/components/layout";
-import { ExternalLink, Heading, Text } from "@/components/ui";
-import { cn } from "@/lib/cn";
+import { Heading, HighlightBlock, IconBox, Text } from "@/components/ui";
 
-import type { ContentItem, ContentSection } from "@/config/services";
+import type { ContentSection } from "@/config/services";
+import { iconFor } from "../lib/icons";
+import { SectionBody } from "./section-body";
 
-function ItemTitle({ item, className }: { item: ContentItem; className?: string }) {
-  if (!item.href) return <span className={className}>{item.title}</span>;
-  const linkClassName = cn(
-    "inline-flex items-center gap-1 text-primary underline-offset-4 hover:underline",
-    className,
-  );
-  return item.external ? (
-    <ExternalLink href={item.href} className={linkClassName}>
-      {item.title}
-    </ExternalLink>
-  ) : (
-    <Link href={item.href} className={linkClassName}>
-      {item.title}
-      <ArrowRight aria-hidden="true" className="size-4 shrink-0" />
-    </Link>
-  );
+type Tone = "white" | "surface" | "brand";
+
+// Rhythm of backgrounds: white, gray and soft blue. Sections that carry their own soft-blue
+// panel (the icon of a split, a highlight block) skip the blue so the panel stays visible.
+const toneCycle: Tone[] = ["white", "surface", "brand"];
+const toneClass: Record<Tone, string | undefined> = {
+  white: undefined,
+  surface: undefined,
+  brand: "bg-brand-50",
+};
+
+const alertSectionId = /cuando|senales|alerta|acudir/;
+
+function toneFor(position: number, hasOwnPanel: boolean): Tone {
+  const tone = toneCycle[position % toneCycle.length];
+  return hasOwnPanel && tone === "brand" ? "surface" : tone;
 }
 
-function Items({ section }: { section: ContentSection }) {
-  const items = section.items ?? [];
+/** Prose-only section: the data has no photo for it, so it carries an icon, not a stock image. */
+function ProseSection({ section, emergency }: { section: ContentSection; emergency: boolean }) {
+  const paragraphs = section.intro ?? [];
 
-  switch (section.layout) {
-    case "stats":
-      return (
-        <dl className="motion-stagger grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-          {items.map((item) => (
-            <div
-              key={item.title + item.description}
-              className="flex flex-col-reverse gap-2 rounded-card border border-border bg-white p-6 shadow-card"
-            >
-              <dt className="text-sm leading-relaxed text-ink-muted">{item.description}</dt>
-              <dd className="font-heading text-4xl font-extrabold text-primary">{item.title}</dd>
-            </div>
-          ))}
-        </dl>
-      );
-    case "checklist":
-      return (
-        <ul className="grid gap-3 sm:grid-cols-2">
-          {items.map((item) => (
-            <li key={item.title} className="flex gap-3">
-              <Check aria-hidden="true" className="mt-0.5 size-5 shrink-0 text-health-strong" />
-              <span>
-                <ItemTitle item={item} className="font-semibold" />
-                {item.description && <span className="text-muted"> — {item.description}</span>}
-              </span>
-            </li>
-          ))}
-        </ul>
-      );
-    case "list":
-      return (
-        <ul className="flex flex-wrap gap-2">
-          {items.map((item) => (
-            <li key={item.title}>
-              {item.href ? (
-                <Link
-                  href={item.href}
-                  className="inline-flex min-h-11 items-center gap-1 rounded-full border border-brand-200 bg-white px-4 font-semibold text-brand-700 transition-colors hover:border-primary hover:bg-brand-50"
-                >
-                  {item.title}
-                  <ArrowRight aria-hidden="true" className="size-4" />
-                </Link>
-              ) : (
-                <span className="inline-flex min-h-11 items-center rounded-full bg-surface px-4 font-semibold text-ink-muted">
-                  {item.title}
-                </span>
-              )}
-              {item.description && <span className="sr-only">: {item.description}</span>}
-            </li>
-          ))}
-        </ul>
-      );
-    case "tags":
-      return (
-        <ul className="motion-stagger grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-          {items.map((item) => (
-            <li
-              key={item.title}
-              className="flex flex-col gap-3 rounded-card border border-border bg-white p-5 text-ink shadow-card"
-            >
-              <h3 className="font-heading text-lg font-bold text-navy">
-                <ItemTitle item={item} />
-              </h3>
-              {item.description && (
-                <p className="text-sm leading-relaxed text-ink-muted">{item.description}</p>
-              )}
-              {item.tags && (
-                <ul className="flex flex-wrap gap-1.5">
-                  {item.tags.map((tag) => (
-                    <li
-                      key={tag}
-                      className="rounded-full bg-brand-50 px-3 py-1 text-xs font-semibold text-brand-700"
-                    >
-                      {tag}
-                    </li>
-                  ))}
-                </ul>
-              )}
-            </li>
-          ))}
-        </ul>
-      );
-    default:
-      return (
-        <ul className="motion-stagger grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-          {items.map((item) => (
-            <li
-              key={item.title}
-              className="flex flex-col gap-2 rounded-card border border-border bg-white p-5 text-ink shadow-card"
-            >
-              <h3 className="font-heading text-lg font-bold text-navy">
-                <ItemTitle item={item} />
-              </h3>
-              {item.description && (
-                <p className="leading-relaxed text-ink-muted">{item.description}</p>
-              )}
-            </li>
-          ))}
-        </ul>
-      );
+  if (alertSectionId.test(section.id)) {
+    return (
+      <HighlightBlock
+        tone={emergency ? "emergency" : "brand"}
+        icon={TriangleAlert}
+        title={section.title}
+        description={
+          <span className="flex flex-col gap-3">
+            {paragraphs.map((paragraph) => (
+              <span key={paragraph.slice(0, 32)}>{paragraph}</span>
+            ))}
+          </span>
+        }
+      />
+    );
   }
+
+  return (
+    <div className="flex flex-col gap-5 sm:flex-row sm:gap-8">
+      <IconBox size="lg" className="sm:mt-1">
+        {createElement(iconFor(section.title))}
+      </IconBox>
+      <div className="flex max-w-3xl flex-col gap-3">
+        <Heading as="h2" size="lg">
+          {section.title}
+        </Heading>
+        <div className="flex flex-col gap-3 text-base leading-relaxed text-muted">
+          {paragraphs.map((paragraph) => (
+            <p key={paragraph.slice(0, 32)}>{paragraph}</p>
+          ))}
+        </div>
+      </div>
+    </div>
+  );
 }
 
-/** Renders the content sections of a service, alternating backgrounds. */
+/** Renders the content sections of a service with the shared blocks, rotating backgrounds. */
 export function ContentSections({
   sections,
+  emergency = false,
   startTone = 0,
 }: {
   sections: ContentSection[];
+  /** Uses the emergency tone for the "when to go" alert. */
+  emergency?: boolean;
   startTone?: number;
 }) {
   return sections.map((section, index) => {
     const titleId = `${section.id}-title`;
+    const isProse = !section.items || section.items.length === 0;
+    const tone = toneFor(index + startTone, isProse);
+
+    if (isProse) {
+      return (
+        <Section
+          key={section.id}
+          id={section.id}
+          tone={tone === "brand" ? "surface" : tone}
+          spacing="compact"
+          aria-label={section.title}
+        >
+          <Container>
+            <ProseSection section={section} emergency={emergency} />
+          </Container>
+        </Section>
+      );
+    }
+
     return (
       <Section
         key={section.id}
         id={section.id}
-        tone={(index + startTone) % 2 === 0 ? "white" : "surface"}
+        tone={tone === "brand" ? "white" : tone}
+        className={toneClass[tone]}
         spacing="compact"
         aria-labelledby={titleId}
       >
@@ -158,7 +116,7 @@ export function ContentSections({
               {paragraph}
             </Text>
           ))}
-          {section.items && <Items section={section} />}
+          <SectionBody section={section} />
           {section.outro?.map((paragraph) => (
             <Text key={paragraph.slice(0, 32)} tone="muted" className="max-w-3xl">
               {paragraph}

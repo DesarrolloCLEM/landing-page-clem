@@ -9,6 +9,9 @@ export type ContentItem = {
   external?: boolean;
 };
 
+/** A key figure for the data bar of the photo hero, such as "38" with "Cubículos de urgencias". */
+export type ServiceFact = { value: string; label: string };
+
 export type SectionLayout = "cards" | "list" | "checklist" | "stats" | "tags";
 
 export type ContentSection = {
@@ -54,6 +57,8 @@ export type ServiceEntry = {
   intro: string[];
   sections: ContentSection[];
   gallery?: ImageAsset[];
+  /** Optional data bar of the photo hero. Without it, a short `stats` section takes its place. */
+  facts?: ServiceFact[];
   plans?: Plan[];
   area?: SpecialtyArea;
   /** Hrefs of related services shown at the end of the page. */
