@@ -75,5 +75,9 @@
         }
       ]
     }
-  ]
+  ],
+  "brochure": {
+    "src": "/documentos/paquetes/listo-para-entrenar.pdf",
+    "sizeBytes": 5102302
+  }
 }

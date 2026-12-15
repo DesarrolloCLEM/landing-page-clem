@@ -137,5 +137,9 @@
         }
       ]
     }
-  ]
+  ],
+  "brochure": {
+    "src": "/documentos/paquetes/chequeo-ejecutivo.pdf",
+    "sizeBytes": 524302
+  }
 }

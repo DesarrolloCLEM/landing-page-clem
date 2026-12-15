@@ -76,5 +76,9 @@
         }
       ]
     }
-  ]
+  ],
+  "brochure": {
+    "src": "/documentos/paquetes/mujer-sana.pdf",
+    "sizeBytes": 442429
+  }
 }

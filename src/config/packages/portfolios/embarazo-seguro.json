@@ -122,5 +122,9 @@
         }
       ]
     }
-  ]
+  ],
+  "brochure": {
+    "src": "/documentos/paquetes/embarazo-seguro.pdf",
+    "sizeBytes": 518782
+  }
 }

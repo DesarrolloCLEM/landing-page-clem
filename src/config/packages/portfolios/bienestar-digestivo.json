@@ -60,5 +60,9 @@
         }
       ]
     }
-  ]
+  ],
+  "brochure": {
+    "src": "/documentos/paquetes/bienestar-digestivo.pdf",
+    "sizeBytes": 403143
+  }
 }

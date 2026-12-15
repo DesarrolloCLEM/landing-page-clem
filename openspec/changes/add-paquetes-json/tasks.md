@@ -17,6 +17,7 @@
   - Verificar que `pnpm build` valida los 10 sin errores.
 - [x] 1.6 Convertir las 6 portadas a WebP de 1200 × 675 y ≤ 200 KB en `public/images/paquetes/<slug>-portada.webp` y referenciarlas como `shareImage`. Guardar los PNG originales en `assets/paquetes/`. Verificar los tamaños con `ls -l`.
 - [ ] 1.7 Exportar los 10 diseños de Canva a PDF (con el MCP de Canva si está conectado; si no, los exporta el usuario) en `public/documentos/paquetes/<slug>.pdf`, con ≤ 5 MB cada uno y los metadatos personales limpiados. Agregar `brochure` a cada JSON y la validación de existencia en el cargador. Verificar que un `brochure` con una ruta inexistente hace fallar el build y que los 10 PDFs pesan ≤ 5 MB (`ls -l`).
+  - Estado 2026-12-14: Listo para Entrenar usa el PDF de Canva (66,5 MB reducido a 5,1 MB, imágenes a 2000 px y sin IDs de Canva). Los otros 9 son PDFs generados desde su página web como provisionales: se reemplazan copiando el PDF de Canva con el mismo nombre y actualizando `sizeBytes`.
 - [x] 1.8 Commit: `feat(paquetes): agrega estándar JSON validado y los 10 portafolios`.
 
 ## 2. Páginas de paquetes

@@ -55,5 +55,9 @@
         }
       ]
     }
-  ]
+  ],
+  "brochure": {
+    "src": "/documentos/paquetes/bienestar-urologico.pdf",
+    "sizeBytes": 369116
+  }
 }

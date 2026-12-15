@@ -100,5 +100,9 @@
         }
       ]
     }
-  ]
+  ],
+  "brochure": {
+    "src": "/documentos/paquetes/nace-con-esperanza.pdf",
+    "sizeBytes": 446133
+  }
 }

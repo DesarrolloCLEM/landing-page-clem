@@ -71,5 +71,9 @@
         }
       ]
     }
-  ]
+  ],
+  "brochure": {
+    "src": "/documentos/paquetes/crecer-bien.pdf",
+    "sizeBytes": 405299
+  }
 }

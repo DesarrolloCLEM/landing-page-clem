@@ -85,5 +85,9 @@
         }
       ]
     }
-  ]
+  ],
+  "brochure": {
+    "src": "/documentos/paquetes/latidos-de-vida.pdf",
+    "sizeBytes": 419321
+  }
 }

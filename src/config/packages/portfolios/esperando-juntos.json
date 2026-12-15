@@ -34,5 +34,9 @@
         }
       ]
     }
-  ]
+  ],
+  "brochure": {
+    "src": "/documentos/paquetes/esperando-juntos.pdf",
+    "sizeBytes": 344233
+  }
 }
