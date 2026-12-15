@@ -11,6 +11,8 @@
 
 ## Preferencias de trabajo
 
+- [Integración y PDFs de Canva](feedback_integracion_y_pdfs.md): commits directos en feat/integracion-diciembre; PDFs de Canva ~65 MB → reducir a ~5 MB
+
 - [GitHub: cuenta camiloparrax8](reference_github_cuenta.md): push/PR de este repo con su token por comando; la activa (Vyrtium) da 403
 
 - [MD de la clínica = fuente de verdad](feedback_md_clinica_fuente_verdad.md): solo se actualiza lo que el MD cubre; el resto queda tal cual
