@@ -27,8 +27,9 @@ export function PortfolioHomePage() {
 
       <Section
         id="NuestrosServicios"
-        tone="surface"
         spacing="default"
+        // Brand tint instead of surface: it follows the grey tabs band and needs its own color.
+        className="bg-brand-50"
         aria-labelledby="services-title"
       >
         <Container className="flex flex-col gap-10">
@@ -72,23 +73,33 @@ export function PortfolioHomePage() {
       </Section>
 
       <Section id="Infraestructura" spacing="default" aria-labelledby="growth-title">
-        <Container className="flex flex-col gap-8">
-          <div className="flex flex-col gap-3">
-            <Heading as="h2" id="growth-title" size="xl">
-              {newInfrastructure.title}
-            </Heading>
-            <Text tone="muted" className="max-w-3xl">
-              {newInfrastructure.description}
-            </Text>
-          </div>
-          <div className="relative aspect-[16/9] overflow-hidden rounded-card">
-            <Image
-              src={newInfrastructure.image.src}
-              alt={newInfrastructure.image.alt}
-              fill
-              sizes="(min-width: 1024px) 70vw, 100vw"
-              className="object-cover"
-            />
+        <Container className="flex flex-col gap-10">
+          <div className="grid items-center gap-8 lg:grid-cols-2 lg:gap-14">
+            <div className="flex flex-col items-start gap-5">
+              <Heading as="h2" id="growth-title" size="xl" className="lg:text-5xl">
+                {newInfrastructure.title}
+              </Heading>
+              <Text size="lead" tone="muted">
+                {newInfrastructure.description}
+              </Text>
+              <Link
+                href="/portafolio/infraestructura/"
+                className="inline-flex min-h-11 items-center gap-1 font-semibold text-emphasis hover:underline"
+              >
+                Conoce más sobre el proyecto
+                <ArrowRight aria-hidden="true" className="size-4" />
+              </Link>
+            </div>
+            {/* The photo is 1672 px wide: it never shows above 836 px (half its width). */}
+            <div className="relative aspect-[16/9] w-full max-w-[52rem] overflow-hidden rounded-[1.75rem] shadow-card-hover lg:justify-self-end">
+              <Image
+                src={newInfrastructure.image.src}
+                alt={newInfrastructure.image.alt}
+                fill
+                sizes="(min-width: 1280px) 600px, (min-width: 1024px) 45vw, 100vw"
+                className="object-cover"
+              />
+            </div>
           </div>
           <ul className="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
             {expansionHighlights.map((stat) => (
@@ -104,15 +115,6 @@ export function PortfolioHomePage() {
               </li>
             ))}
           </ul>
-          <div>
-            <Link
-              href="/portafolio/infraestructura/"
-              className="inline-flex items-center gap-1 font-semibold text-primary hover:underline"
-            >
-              Conoce más sobre el proyecto
-              <ArrowRight aria-hidden="true" className="size-4" />
-            </Link>
-          </div>
         </Container>
       </Section>
 

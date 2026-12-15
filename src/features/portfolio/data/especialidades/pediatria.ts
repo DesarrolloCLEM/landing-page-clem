@@ -24,12 +24,28 @@ export const pediatriaPage: PortfolioPageContent = {
       title: "Pediatría",
     },
     {
+      kind: "feature",
+      title: "Consultorios cómodos y adecuados para la atención infantil",
+      body: [
+        "Nuestros consultorios brindan un ambiente cómodo, seguro y acogedor para que cada niño reciba una atención especializada en espacios diseñados para favorecer su bienestar y el de su familia.",
+      ],
+    },
+    {
+      kind: "bullets",
+      items: [
+        "Cardiología Pediátrica",
+        "Neumología pediátrica",
+        "Infectología pediátrica",
+        "Hemato-oncología pediátrica",
+        "Endocrinología pediátrica",
+        "Neurocirugía pediátrica",
+        "Oftalmología pediátrica",
+        "Cirugía pediátrica",
+      ],
+    },
+    {
       kind: "cards",
       items: [
-        {
-          title: "Consultorios cómodos y adecuados para la atención infantil",
-          body: "Nuestros consultorios brindan un ambiente cómodo, seguro y acogedor para que cada niño reciba una atención especializada en espacios diseñados para favorecer su bienestar y el de su familia. Cardiología Pediátrica Neumología pediátrica Infectología pediátrica Hemato-oncología pediátrica Endocrinología pediátrica Neurocirugía pediátrica Oftalmología pediátrica Cirugía pediátrica",
-        },
         {
           title: "UCI Adultos",
         },

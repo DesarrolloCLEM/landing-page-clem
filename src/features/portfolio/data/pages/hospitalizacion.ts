@@ -14,9 +14,10 @@ export const hospitalizacionPage: PortfolioPageContent = {
     {
       kind: "banner",
       image: {
-        src: "/images/services/hospitalizacion-portada.jpeg",
+        src: "/images/services/habitacion-estandar-portada.png",
         alt: "Habitación de hospitalización",
       },
+      focus: "center 95%",
     },
     {
       kind: "intro",

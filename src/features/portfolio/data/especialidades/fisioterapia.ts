@@ -23,10 +23,15 @@ export const fisioterapiaPage: PortfolioPageContent = {
     },
     {
       kind: "cards",
+      title: "Nuestros servicios",
       items: [
         {
-          title: "Nuestros servicios",
-          body: "Rehabilitación Cardíaca Programa de recuperación y acondicionamiento físico para personas con enfermedades cardiovasculares o después de procedimientos cardíacos, orientado a mejorar la capacidad funcional y favorecer una recuperación segura. Terapia física y rehabilitación Intervenciones dirigidas a recuperar el movimiento, la fuerza y la funcionalidad después de lesiones, enfermedades, cirugías o condiciones que limitan la movilidad.",
+          title: "Rehabilitación Cardíaca",
+          body: "Programa de recuperación y acondicionamiento físico para personas con enfermedades cardiovasculares o después de procedimientos cardíacos, orientado a mejorar la capacidad funcional y favorecer una recuperación segura.",
+        },
+        {
+          title: "Terapia física y rehabilitación",
+          body: "Intervenciones dirigidas a recuperar el movimiento, la fuerza y la funcionalidad después de lesiones, enfermedades, cirugías o condiciones que limitan la movilidad.",
         },
       ],
     },

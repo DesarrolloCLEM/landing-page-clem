@@ -151,7 +151,13 @@ export type PortfolioBlock =
    * Photo that opens the page. The hero is chosen by its size and shape: full-width photo,
    * split, or typographic when the image is a tinted panoramic banner or too small.
    */
-  | { kind: "banner"; image: ImageRef; facts?: { value: string; label: string }[] }
+  | {
+      kind: "banner";
+      image: ImageRef;
+      facts?: { value: string; label: string }[];
+      /** Focal point of the photo in the full-width hero (CSS `object-position`). */
+      focus?: string;
+    }
   | { kind: "intro"; title: string; subtitle?: string; body?: string[] }
   /** Photo beside a block of copy. */
   | {

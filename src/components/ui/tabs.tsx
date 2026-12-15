@@ -14,7 +14,13 @@ import { cn } from "@/lib/cn";
 // Client island: the tab pattern needs selection state and arrow-key navigation.
 // Before hydration (or without JavaScript) every panel is visible and the tab list is hidden.
 
-export type TabItem = { id: string; label: string; content: ReactNode };
+export type TabItem = {
+  id: string;
+  label: string;
+  content: ReactNode;
+  /** Decorative icon before the label; pass an element (`<Building2 />`), not a component. */
+  icon?: ReactNode;
+};
 
 export type TabsProps = {
   items: TabItem[];
@@ -63,7 +69,7 @@ export function Tabs({ items, label, className }: TabsProps) {
         <div
           role="tablist"
           aria-label={label}
-          className="inline-flex self-start rounded-full bg-surface p-1"
+          className="inline-flex max-w-full self-start overflow-x-auto rounded-full bg-surface p-1 ring-1 ring-border"
         >
           {items.map((item, index) => {
             const isSelected = index === selected;
@@ -82,12 +88,17 @@ export function Tabs({ items, label, className }: TabsProps) {
                 onClick={() => setSelected(index)}
                 onKeyDown={onKeyDown}
                 className={cn(
-                  "min-h-11 rounded-full px-6 font-heading font-bold transition-colors",
+                  "inline-flex min-h-11 shrink-0 items-center gap-2 rounded-full px-6 font-heading font-bold transition-colors",
                   isSelected
                     ? "bg-primary text-white shadow-card"
                     : "text-ink-muted hover:text-primary",
                 )}
               >
+                {item.icon && (
+                  <span aria-hidden="true" className="inline-flex [&_svg]:size-4 [&_svg]:shrink-0">
+                    {item.icon}
+                  </span>
+                )}
                 {item.label}
               </button>
             );

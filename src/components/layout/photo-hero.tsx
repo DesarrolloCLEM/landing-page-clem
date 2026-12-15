@@ -22,6 +22,8 @@ export type PhotoHeroProps = {
   actions?: ReactNode;
   /** Wide photo (1600 px or more) with its description; it is the page's LCP image. */
   image: { src: string | StaticImageData; alt: string };
+  /** Focal point of the photo (CSS `object-position`), such as "center 70%". Defaults to the center. */
+  objectPosition?: string;
   /** Key facts shown in a bar under the photo. */
   facts?: PhotoHeroFact[];
   className?: string;
@@ -40,6 +42,7 @@ export function PhotoHero({
   breadcrumbs,
   actions,
   image,
+  objectPosition,
   facts,
   className,
 }: PhotoHeroProps) {
@@ -53,6 +56,7 @@ export function PhotoHero({
           preload
           quality={90}
           sizes="100vw"
+          style={objectPosition ? { objectPosition } : undefined}
           className="-z-20 object-cover"
         />
         <div
@@ -60,7 +64,7 @@ export function PhotoHero({
           className="absolute inset-0 -z-10 bg-ink/75 lg:bg-transparent lg:bg-linear-to-r lg:from-ink/85 lg:via-ink/75 lg:via-65% lg:to-ink/10"
         />
         {/* Dark-surface text tokens, as in Section's dark tones: they also reach the breadcrumbs. */}
-        <Container className="flex min-h-80 flex-col justify-center gap-5 py-10 text-foreground [--color-emphasis:white] [--color-foreground:white] [--color-heading:white] [--color-muted:var(--color-brand-100)] lg:min-h-96 lg:py-14">
+        <Container className="flex min-h-[26.25rem] flex-col justify-center gap-5 py-12 text-foreground [--color-emphasis:white] [--color-foreground:white] [--color-heading:white] [--color-muted:var(--color-brand-100)] sm:min-h-[30rem] lg:min-h-[36rem] lg:py-16">
           {breadcrumbs && <Breadcrumbs items={breadcrumbs} />}
           <div className="flex max-w-2xl flex-col gap-3">
             {eyebrow && <Eyebrow className="text-sky-accent">{eyebrow}</Eyebrow>}

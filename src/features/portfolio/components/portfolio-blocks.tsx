@@ -10,6 +10,7 @@ import {
   SignalList,
   Text,
 } from "@/components/ui";
+import { cn } from "@/lib/cn";
 import { iconFor } from "@/lib/icons";
 import { getImageSize } from "@/lib/server/image-size";
 
@@ -24,12 +25,12 @@ import { BlockCta, BlockFrame, type Tone } from "./block-parts";
 import {
   AccordionBlock,
   ComparisonBlock,
-  GroupsBlock,
   PhotoCardsBlock,
   PlansBlock,
   RoomsBlock,
   StatsBlock,
 } from "./detail-blocks";
+import { GroupsBlock } from "./groups-block";
 import { PageHero } from "./page-hero";
 
 type SplitUnit = Extract<PortfolioUnit, { kind: "split" }>;
@@ -41,8 +42,10 @@ type PageSection =
   | { kind: "highlights"; items: HighlightUnit[] }
   | { kind: "unit"; unit: Exclude<PortfolioUnit, SplitUnit | HighlightUnit> };
 
-// A photo beside the text is shown at about 600 px; below this width it would look soft even at 1x.
-const MIN_SPLIT_PHOTO_WIDTH = 1000;
+// A photo beside the text is shown at about 600 px, so 1200 px is its retina size. Between the
+// two limits the photo is shown smaller (half its width at most) instead of being dropped.
+const FULL_SPLIT_PHOTO_WIDTH = 1000;
+const MIN_SPLIT_PHOTO_WIDTH = 700;
 // Gallery cells are smaller, so only the thumbnails that are clearly too small are left out.
 const MIN_GALLERY_PHOTO_WIDTH = 600;
 // Above this ratio a photo is a tinted strip, not a photo.
@@ -72,13 +75,26 @@ function isSharpEnough(image: ImageRef, minWidth: number) {
   return size.width >= minWidth && size.width / size.height <= MAX_PHOTO_RATIO;
 }
 
+/** Width in CSS px for a photo too small to fill its column; `undefined` when it fits. */
+function narrowWidth(image: ImageRef | undefined) {
+  const size = image ? getImageSize(image.src) : null;
+  return size && size.width < FULL_SPLIT_PHOTO_WIDTH ? Math.floor(size.width / 2) : undefined;
+}
+
 function SplitsSection({ items, tone }: { items: SplitUnit[]; tone: Tone }) {
   const images = items.map((item) =>
     item.image && isSharpEnough(item.image, MIN_SPLIT_PHOTO_WIDTH) ? item.image : undefined,
   );
   return (
     <Section tone={tone} spacing="compact">
-      <Container className="flex flex-col gap-12 lg:gap-16">
+      <Container
+        className={cn(
+          images.some(Boolean)
+            ? "flex flex-col gap-12 lg:gap-16"
+            : // Without photos the texts sit in two columns instead of a thin strip on the left.
+              "grid gap-10 lg:grid-cols-2 lg:gap-x-16 lg:gap-y-12 lg:[&>*:last-child:nth-child(odd)]:col-span-2",
+        )}
+      >
         {items.map((item, index) => {
           const image = images[index];
           // The photos alternate sides unless the data says otherwise.
@@ -90,6 +106,7 @@ function SplitsSection({ items, tone }: { items: SplitUnit[]; tone: Tone }) {
               title={item.title}
               eyebrow={item.eyebrow}
               image={image}
+              mediaWidth={narrowWidth(image)}
               icon={iconFor(item.title, index)}
               reverse={reverse}
             >

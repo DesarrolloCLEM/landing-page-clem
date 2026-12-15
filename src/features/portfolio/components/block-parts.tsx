@@ -12,12 +12,12 @@ export function BlockHeading({ title, body, id }: { title?: string; body?: strin
   return (
     <div className="flex flex-col gap-3">
       {title ? (
-        <Heading as="h2" id={id} size="lg" className="motion-reveal">
+        <Heading as="h2" id={id} size="xl" className="motion-reveal">
           {title}
         </Heading>
       ) : null}
       {body ? (
-        <Text tone="muted" className="max-w-3xl">
+        <Text size="lead" tone="muted" className="max-w-3xl">
           {body}
         </Text>
       ) : null}

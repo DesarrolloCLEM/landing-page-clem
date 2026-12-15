@@ -22,7 +22,7 @@ export function SignalList({ items, tone = "primary", className }: SignalListPro
         return (
           <li
             key={index}
-            className="flex items-center gap-3 rounded-xl border border-border bg-white p-3 text-sm font-semibold text-heading shadow-card"
+            className="flex items-center gap-3 rounded-xl border border-border bg-white p-3 text-[0.9375rem] font-semibold text-heading shadow-card"
           >
             <IconBox tone={tone} className="size-10 rounded-xl [&_svg]:size-5">
               <Icon />

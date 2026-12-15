@@ -16,6 +16,11 @@ export type MediaSplitProps = {
   icon?: LucideIcon;
   /** `sizes` of the photo when the default (half of the container) does not fit. */
   sizes?: string;
+  /**
+   * Width in CSS px for a photo that is too small to fill half of the container: the media column
+   * shrinks to it so the photo is never shown above half its resolution.
+   */
+  mediaWidth?: number;
   /** Puts the media on the right from `lg`. */
   reverse?: boolean;
   className?: string;
@@ -35,6 +40,7 @@ export function MediaSplit({
   icon: Icon,
   reverse = false,
   sizes,
+  mediaWidth,
   className,
 }: MediaSplitProps) {
   const text = (
@@ -63,10 +69,20 @@ export function MediaSplit({
   }
 
   return (
-    <div className={cn("grid items-center gap-6 lg:grid-cols-2 lg:gap-12", className)}>
+    <div
+      className={cn(
+        "grid items-center gap-6 lg:gap-12",
+        mediaWidth
+          ? "grid-cols-[minmax(0,1fr)] lg:grid-cols-[auto_minmax(0,1fr)]"
+          : "lg:grid-cols-2",
+        className,
+      )}
+    >
       <div
+        style={mediaWidth ? { width: mediaWidth } : undefined}
         className={cn(
-          "relative aspect-[4/3] overflow-hidden rounded-card bg-surface shadow-card",
+          "relative aspect-[4/3] max-w-full overflow-hidden rounded-card bg-surface shadow-card",
+          !mediaWidth && "w-full",
           reverse && "lg:order-last",
         )}
       >
@@ -74,7 +90,11 @@ export function MediaSplit({
           src={image.src}
           alt={image.alt}
           fill
-          sizes={sizes ?? "(min-width: 1280px) 600px, (min-width: 1024px) 45vw, 100vw"}
+          sizes={
+            mediaWidth
+              ? `${mediaWidth}px`
+              : (sizes ?? "(min-width: 1280px) 600px, (min-width: 1024px) 45vw, 100vw")
+          }
           className="object-cover"
         />
       </div>

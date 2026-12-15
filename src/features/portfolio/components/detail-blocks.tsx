@@ -58,47 +58,12 @@ export function StatsBlock({ block, ...frame }: { block: Kind<"stats"> } & Frame
                 <span className="font-heading font-bold text-navy">{item.title}</span>
               ) : null}
               {item.body ? (
-                <span className="text-sm leading-relaxed text-ink-muted">{item.body}</span>
+                <span className="text-[0.9375rem] leading-relaxed text-ink-muted">{item.body}</span>
               ) : null}
             </dd>
           </div>
         ))}
       </dl>
-    </BlockFrame>
-  );
-}
-
-export function GroupsBlock({ block, ...frame }: { block: Kind<"groups"> } & FrameProps) {
-  return (
-    <BlockFrame {...frame} title={block.title} body={block.body}>
-      <Grid as="ul" cols={3} gap="md">
-        {block.items.map((group) => (
-          <li
-            key={group.title}
-            className="flex flex-col gap-2 rounded-card border border-border bg-white p-6 shadow-card"
-          >
-            <h3 className="font-heading text-lg font-bold text-navy">
-              {group.href ? (
-                <Link href={group.href} className="hover:text-primary hover:underline">
-                  {group.title}
-                </Link>
-              ) : (
-                group.title
-              )}
-            </h3>
-            {group.body ? (
-              <p className="text-sm leading-relaxed text-ink-muted">{group.body}</p>
-            ) : null}
-            {group.items && group.items.length > 0 ? (
-              <ul className="flex flex-col gap-1 text-sm text-ink-muted">
-                {group.items.map((item) => (
-                  <li key={item}>{item}</li>
-                ))}
-              </ul>
-            ) : null}
-          </li>
-        ))}
-      </Grid>
     </BlockFrame>
   );
 }
@@ -130,7 +95,7 @@ export function PhotoCardsBlock({ block, ...frame }: { block: Kind<"photoCards">
               <div className="flex flex-1 flex-col gap-1.5 p-4">
                 <h3 className="font-heading text-base font-bold text-navy">{item.title}</h3>
                 {item.body ? (
-                  <p className="text-sm leading-relaxed text-ink-muted">{item.body}</p>
+                  <p className="text-[0.9375rem] leading-relaxed text-ink-muted">{item.body}</p>
                 ) : null}
               </div>
             </>
@@ -185,7 +150,7 @@ export function RoomsBlock({ block, ...frame }: { block: Kind<"rooms"> } & Frame
               {room.subtitle ? (
                 <p className="font-heading font-semibold text-primary">{room.subtitle}</p>
               ) : null}
-              <p className="text-sm leading-relaxed text-ink-muted">{room.description}</p>
+              <p className="text-[0.9375rem] leading-relaxed text-ink-muted">{room.description}</p>
               <ul className="flex flex-wrap gap-1.5">
                 {room.features.map((feature) => (
                   <li
@@ -251,11 +216,11 @@ export function PlansBlock({ block, ...frame }: { block: Kind<"plans"> } & Frame
             className="flex flex-col gap-4 rounded-card border border-border bg-white p-6 shadow-card"
           >
             <h3 className="font-heading text-xl font-bold text-navy">{plan.name}</h3>
-            <p className="text-sm leading-relaxed text-ink-muted">{plan.description}</p>
+            <p className="text-[0.9375rem] leading-relaxed text-ink-muted">{plan.description}</p>
             <p className="font-heading text-3xl font-extrabold text-primary">{plan.price}</p>
             <div className="flex flex-col gap-2">
               <p className="font-heading font-bold text-navy">Incluye</p>
-              <ul className="flex flex-col gap-2 text-sm text-ink-muted">
+              <ul className="flex flex-col gap-2 text-[0.9375rem] text-ink-muted">
                 {plan.includes.map((item) => (
                   <li key={item} className="flex items-start gap-2">
                     <Check

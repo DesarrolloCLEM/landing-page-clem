@@ -24,6 +24,7 @@ import {
 // Decorative icons: the data has none, so they are picked from keywords of the item's title
 // (without accents). The order matters, the first match wins.
 const keywordIcons: [RegExp, LucideIcon][] = [
+  [/cardio\w* pediatr|pediatr\w* cardio/, HeartPulse],
   [/cirug|quirur|quirofano|operat/, Scissors],
   [/pediatr|neonat|recien|nino|bebe|materno|gestan|embaraz|parto|obstetr/, Baby],
   [/cama|habitacion|suite|hospitaliz|estancia/, BedDouble],

@@ -13,6 +13,10 @@ type FeatureBlock = Kind<"feature">;
 export type PortfolioHeroSource = {
   image?: ImageRef;
   facts?: { value: string; label: string }[];
+  /** Focal point of the banner photo. */
+  focus?: string;
+  /** Short list of what the page covers; the typographic hero shows it as chips. */
+  chips?: string[];
   title: string;
   /** Summary shown in the hero. */
   description?: string;
@@ -87,6 +91,27 @@ function takesHeading(block: PortfolioBlock): block is Headable {
   }
 }
 
+const CHIPS_MIN = 3;
+const CHIPS_MAX = 8;
+const CHIP_MAX_LENGTH = 40;
+const CHIPS_TITLE = /condicion|subespecialidad|trata/i;
+
+/**
+ * Short list of what the page covers: the first card block whose items are all brief titles
+ * without a link, either bare or under a heading that says it lists conditions or treatments.
+ */
+function findChips(blocks: PortfolioBlock[]): string[] | undefined {
+  const block = blocks.find(
+    (candidate): candidate is Kind<"cards"> =>
+      candidate.kind === "cards" &&
+      candidate.items.length >= CHIPS_MIN &&
+      candidate.items.length <= CHIPS_MAX &&
+      candidate.items.every((item) => !item.href && item.title.length <= CHIP_MAX_LENGTH) &&
+      (candidate.items.every((item) => !item.body) || CHIPS_TITLE.test(candidate.title ?? "")),
+  );
+  return block?.items.map((item) => item.title);
+}
+
 export function extractHero(page: PortfolioPageContent): {
   hero: PortfolioHeroSource;
   rest: PortfolioBlock[];
@@ -109,6 +134,8 @@ export function extractHero(page: PortfolioPageContent): {
     hero: {
       image: banner?.image,
       facts: banner?.facts,
+      focus: banner?.focus,
+      chips: findChips(page.blocks),
       title: intro?.title ?? page.title,
       description,
       lead,
@@ -220,6 +247,44 @@ export function composeBlocks(blocks: PortfolioBlock[]): PortfolioUnit[] {
           cta: block.cta,
           reverse: block.reverse,
         });
+        break;
+      }
+
+      case "gallery": {
+        // A lone photo is never left on its own: it becomes the media of the text beside it.
+        const [only] = block.images;
+        const previous = units.at(-1);
+        const next = items[i + 1]?.block;
+        if (
+          block.images.length === 1 &&
+          !block.title &&
+          previous?.kind === "split" &&
+          !previous.image
+        ) {
+          previous.image = only;
+          break;
+        }
+        if (
+          block.images.length === 1 &&
+          !block.title &&
+          next?.kind === "feature" &&
+          next.title &&
+          next.body?.length &&
+          !next.image
+        ) {
+          items[i + 1] = { ...items[i + 1], block: { ...next, image: only } };
+          break;
+        }
+        if (block.images.length === 1 && block.title) {
+          units.push({
+            kind: "split",
+            title: block.title,
+            body: block.body ? [block.body] : [],
+            image: only,
+          });
+          break;
+        }
+        units.push({ kind: "block", block });
         break;
       }
 

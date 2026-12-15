@@ -87,7 +87,7 @@ export function IconCardGrid({ items, titleAs = "h3", className }: IconCardGridP
               {item.title}
             </Heading>
             {item.description && (
-              <p className="text-sm leading-relaxed text-muted">{item.description}</p>
+              <p className="text-[0.9375rem] leading-relaxed text-muted">{item.description}</p>
             )}
           </li>
         );
