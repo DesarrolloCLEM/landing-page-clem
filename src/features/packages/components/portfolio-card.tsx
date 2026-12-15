@@ -17,7 +17,9 @@ import { ThemeDecor } from "./theme-decor";
  * brochure link sits next to it (above, with `z-10`) instead of inside it.
  */
 export function PortfolioCard({ portfolio }: { portfolio: Portfolio }) {
-  const { name, tagline, heroImage, packages, theme } = portfolio;
+  const { name, tagline, coverSlide, heroImage, packages, theme } = portfolio;
+  // The Canva slide is 16:9 like the card, so it fits whole; it is also the hero it morphs into.
+  const cover = coverSlide ?? heroImage;
   const from = lowestPrice(packages);
   const count = packages.length;
 
@@ -31,9 +33,9 @@ export function PortfolioCard({ portfolio }: { portfolio: Portfolio }) {
         default="none"
       >
         <div className="relative aspect-[16/9] overflow-hidden bg-(--pkg-accent)">
-          {heroImage ? (
+          {cover ? (
             <Image
-              src={heroImage.src}
+              src={cover.src}
               alt=""
               fill
               sizes="(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw"

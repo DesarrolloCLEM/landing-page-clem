@@ -21,6 +21,8 @@
 
 ## Lecciones de delegación
 
+- Worktree compartido con agentes en paralelo: antes de commitear, `git diff --cached --stat`; sus `git rm`/`git add` ya están en el índice y se cuelan (pasó 2026-12-14, se rehízo con reset --soft + restore --staged).
+
 - Capturas: pedir viewport de alto real + scroll real; la captura de página completa deja opacity 0 por `motion-stagger`/`view()` (falso hueco en blanco).
 - Al sobrescribir colores de `buttonVariants`, sobrescribir también `hover:bg-*` (si no, sobrevive `hover:bg-primary-dark` y rompe contraste).
 - Builds en paralelo: un solo `.next` por árbol; el segundo developer va con `isolation: "worktree"`.
