@@ -4,6 +4,8 @@ import { ProgramPage, programParams, serviceMetadata } from "@/features/services
 
 // Unlisted slugs wait for the full render, so notFound() still answers with a 404 status.
 export const ensureStatic = "navigation";
+// Todo el contenido depende del parámetro: no hay un esqueleto común que precargar entre enlaces.
+export const instant = false;
 
 export function generateStaticParams() {
   return programParams();

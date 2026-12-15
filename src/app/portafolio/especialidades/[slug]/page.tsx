@@ -8,6 +8,8 @@ import {
 } from "@/features/portfolio";
 
 export const ensureStatic = "navigation";
+// Todo el contenido depende del parámetro: no hay un esqueleto común que precargar entre enlaces.
+export const instant = false;
 
 export function generateStaticParams() {
   return portfolioSpecialtySlugs.map((slug) => ({ slug }));
