@@ -9,3 +9,4 @@ openspec
 .agents
 # Reference material from the legacy site (not source code)
 assets
+src/config/packages/portfolio.schema.json

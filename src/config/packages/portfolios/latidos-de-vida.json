@@ -1,0 +1,89 @@
+{
+  "$schema": "../portfolio.schema.json",
+  "schemaVersion": 1,
+  "slug": "latidos-de-vida",
+  "published": true,
+  "order": 6,
+  "name": "Latidos de Vida",
+  "tagline": "¿Cómo sé si mi corazón está bien?",
+  "description": "Chequeos cardiovasculares para conocer el estado de tu corazón y detectar a tiempo cualquier riesgo.",
+  "theme": "crimson",
+  "shareImage": {
+    "src": "/images/paquetes/latidos-de-vida-portada.webp",
+    "alt": "Portada del portafolio Latidos de Vida de Clínica La Esperanza"
+  },
+  "packages": [
+    {
+      "id": "pulso-inicial",
+      "name": "Pulso inicial",
+      "price": 600000,
+      "description": "Ideal para quienes desean una valoración inicial de su corazón y su estado general de salud.",
+      "items": [
+        {
+          "title": "Consulta con internista o cardiólogo",
+          "detail": "Evaluación inicial."
+        },
+        {
+          "title": "Electrocardiograma en reposo",
+          "detail": "Actividad del corazón."
+        },
+        {
+          "title": "Perfil lipídico",
+          "detail": "Colesterol y grasas."
+        },
+        {
+          "title": "Glucemia en ayunas",
+          "detail": "Nivel de azúcar."
+        },
+        {
+          "title": "Hemograma",
+          "detail": "Estado general."
+        },
+        {
+          "title": "Radiografía de tórax",
+          "detail": "Corazón y pulmones."
+        }
+      ]
+    },
+    {
+      "id": "corazon-pleno",
+      "name": "Corazón pleno",
+      "price": 1600000,
+      "description": "Ideal para quienes quieren revisar su corazón a tiempo, detectar a tiempo cualquier riesgo y cuidar su bienestar.",
+      "items": [
+        {
+          "title": "Consulta con internista o cardiólogo",
+          "detail": "Evaluación inicial."
+        },
+        {
+          "title": "ECG en reposo",
+          "detail": "Actividad del corazón."
+        },
+        {
+          "title": "Perfil lipídico",
+          "detail": "Colesterol y grasas."
+        },
+        {
+          "title": "Glucemia en ayunas",
+          "detail": "Nivel de azúcar."
+        },
+        {
+          "title": "Hemograma",
+          "detail": "Estado general."
+        },
+        {
+          "title": "Ecocardiograma transtorácico",
+          "detail": "Imagen precisa del corazón para evaluar su funcionamiento."
+        },
+        {
+          "title": "Radiografía de tórax",
+          "detail": "Corazón y pulmones."
+        },
+        {
+          "title": "Holter",
+          "detail": "Actividad eléctrica del corazón de forma continua."
+        }
+      ]
+    }
+  ]
+}

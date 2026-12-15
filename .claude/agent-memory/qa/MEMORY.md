@@ -11,6 +11,9 @@ Errores recurrentes que revisar primero y falsos positivos ya descartados (con m
 
 - [Nitidez con fill + object-cover](image-sizes-object-cover.md): `sizes="100vw"` deja borroso el hero en móvil; comparar `w` pedido con el ancho pintado.
 
+- [Animaciones ligadas al scroll](scroll-animations-checks.md): `view()` + `overflow-hidden` inerte, opacity inicial 0.4 baja a11y, foco oculto bajo sticky.
+
 ## Falsos positivos descartados
 
 - [Verificación de CSP y cabeceras](csp-headers-verification.md): `next start` no pone `headers()` en las redirecciones (en Vercel sí, verificado); el 404 de `/_vercel/insights/script.js` en local es normal.
+- [check:redirects y puerto](check-redirects-base-url.md) — pasar la URL base del servidor propio; si no, falsos 404

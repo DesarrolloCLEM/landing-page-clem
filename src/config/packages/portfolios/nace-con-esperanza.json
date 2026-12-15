@@ -1,0 +1,104 @@
+{
+  "$schema": "../portfolio.schema.json",
+  "schemaVersion": 1,
+  "slug": "nace-con-esperanza",
+  "published": true,
+  "order": 3,
+  "name": "Nace con Esperanza",
+  "tagline": "Una experiencia diseñada para mamá y bebé",
+  "description": "Acompañamos el nacimiento de tu bebé con una experiencia de atención, comodidad y cuidado en cada etapa, pensada para tu bienestar y el de tu recién nacido en un entorno seguro y privado.",
+  "theme": "lavender",
+  "shareImage": {
+    "src": "/images/paquetes/nace-con-esperanza-portada.webp",
+    "alt": "Portada del portafolio Nace con Esperanza de Clínica La Esperanza"
+  },
+  "packages": [
+    {
+      "id": "parto-humanizado",
+      "name": "Parto humanizado",
+      "price": 6000000,
+      "description": "Nacimiento con cuidado integral. Una experiencia diseñada para acompañar el nacimiento de tu bebé de forma segura, respetuosa y con atención integral para mamá y recién nacido.",
+      "items": [
+        {
+          "title": "Monitoreo fetal antes y durante el parto"
+        },
+        {
+          "title": "Ejercicios para el trabajo de parto"
+        },
+        {
+          "title": "Bloqueo epidural"
+        },
+        {
+          "title": "Acompañamiento de un familiar durante el nacimiento (disponible)"
+        },
+        {
+          "title": "Alojamiento en Suite VIP por 2 días"
+        },
+        {
+          "title": "Menú a elección con merienda"
+        },
+        {
+          "title": "Kit de aseo personal"
+        },
+        {
+          "title": "Valoración del recién nacido por pediatra neonatólogo"
+        },
+        {
+          "title": "Tamizaje de enfermedades metabólicas neonatales"
+        },
+        {
+          "title": "Toma de muestra para banco de células madre"
+        },
+        {
+          "title": "Control con ginecología"
+        },
+        {
+          "title": "Control pediátrico"
+        }
+      ]
+    },
+    {
+      "id": "cesarea-humanizada",
+      "name": "Cesárea humanizada",
+      "price": 7000000,
+      "items": [
+        {
+          "title": "Monitoreo fetal antes y durante el parto"
+        },
+        {
+          "title": "Ejercicios para el trabajo de parto"
+        },
+        {
+          "title": "Bomba del dolor"
+        },
+        {
+          "title": "Acompañamiento de un familiar durante el nacimiento (disponible)"
+        },
+        {
+          "title": "Alojamiento en Suite VIP por 2 días"
+        },
+        {
+          "title": "Menú a elección con merienda"
+        },
+        {
+          "title": "Kit de aseo personal"
+        },
+        {
+          "title": "Valoración del recién nacido por pediatra neonatólogo"
+        },
+        {
+          "title": "Tamizaje de enfermedades metabólicas neonatales"
+        },
+        {
+          "title": "Toma de muestra para banco de células madre"
+        },
+        {
+          "title": "Control con ginecología"
+        },
+        {
+          "title": "Control pediátrico"
+        }
+      ]
+    }
+  ]
+}

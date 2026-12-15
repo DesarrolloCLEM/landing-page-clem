@@ -31,7 +31,7 @@ export function Header() {
             <span className="sm:hidden">Cita</span>
             <span className="hidden sm:inline">{appointmentLink.label}</span>
           </Link>
-          <MobileNav items={mainNav} />
+          <MobileNav items={mainNav} appointmentLink={appointmentLink} />
         </div>
       </Container>
       <ScrollProgress />

@@ -7,7 +7,6 @@ import { useEffect, useRef } from "react";
 
 import { buttonVariants, ExternalLink, SocialIcon } from "@/components/ui";
 import type { NavItem, NavLink } from "@/config/navigation";
-import { appointmentLink } from "@/config/navigation";
 import { contact, socialLinks } from "@/config/site";
 import { cn } from "@/lib/cn";
 import { isActivePath } from "@/lib/is-active-path";
@@ -49,7 +48,13 @@ function MobileLink({
   );
 }
 
-export function MobileNav({ items }: { items: NavItem[] }) {
+export function MobileNav({
+  items,
+  appointmentLink,
+}: {
+  items: NavItem[];
+  appointmentLink: NavLink;
+}) {
   const pathname = usePathname();
   const dialogRef = useRef<HTMLDialogElement>(null);
 

@@ -7,3 +7,4 @@ Atajos de navegación verificados: una línea por hecho. Verifica antes de usar 
 - Envío de formularios: `src/lib/form-delivery.ts` (canal) y `src/features/contact/actions/` (Server Actions).
 - Tokens de marca y parejas de contraste AA: `src/app/globals.css`.
 - Specs vigentes: `openspec/specs/`; changes en curso: `openspec/changes/`.
+- Menú superior del sitio: `src/config/navigation.ts` (`mainNav`); los "paquetes" salen de `healthPackages` en `src/config/site.ts`. El menú del portafolio (`/portafolio`) es `src/features/portfolio/data/portfolio-nav.ts`.
