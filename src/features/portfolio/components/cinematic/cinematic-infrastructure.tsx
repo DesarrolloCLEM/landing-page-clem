@@ -17,11 +17,18 @@ import {
 // own speed from 768px (`.cine-layer-*`); on mobile the columns dissolve into a 2-column grid.
 const fullSizeLabel = "Ver imagen en tamaño completo (abre en una pestaña nueva)";
 const [corridor, room, care, exterior] = projectImages;
+// `projectImages` may hold fewer renders than columns (two were retired with the AI images),
+// so missing ones are dropped instead of breaking the prerender.
 const columns = [
   { layer: "cine-layer-fast", images: [corridor, room] },
   { layer: "cine-layer-slow", images: [exterior, newInfrastructure.image] },
   { layer: "cine-layer-fast", images: [care] },
-];
+]
+  .map((column) => ({
+    ...column,
+    images: column.images.filter((image) => image !== undefined),
+  }))
+  .filter((column) => column.images.length > 0);
 
 /**
  * "Nueva infraestructura" and "Infraestructura institucional". The current home repeats the
