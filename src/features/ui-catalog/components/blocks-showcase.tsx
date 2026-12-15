@@ -22,16 +22,16 @@ import {
 
 import { ShowcaseBlock } from "./showcase-block";
 
-const photo = (name: string) => `/images/services/${name}.webp`;
+const photo = (file: string) => `/images/services/${file}`;
 const photos = [
-  "cirugia-portada",
-  "cirugia-1",
-  "cirugia-2",
-  "cirugia-3",
-  "consulta-externa-portada",
-  "consulta-externa-espacios",
-  "consulta-externa-recepcion",
-].map((name) => ({ src: photo(name), alt: "Foto de ejemplo" }));
+  "cirugia-portada.png",
+  "cirugia-1.jpg",
+  "cirugia-2.jpg",
+  "cirugia-3.jpg",
+  "consulta-externa-portada.png",
+  "consulta-externa-espacios.jpg",
+  "consulta-externa-recepcion.jpg",
+].map((file) => ({ src: photo(file), alt: "Foto de ejemplo" }));
 
 const icons = [Users, Stethoscope, Bed, Clock, ClipboardList, HeartPulse, LogIn];
 const cards = icons.map((icon, index) => ({
@@ -71,7 +71,7 @@ export function BlocksShowcase() {
               title="Urgencias"
               description="Texto de ejemplo del resumen del servicio, con la altura de una descripción real."
               breadcrumbs={[{ label: "Inicio", href: "/" }, { label: "Urgencias" }]}
-              image={{ src: photo("cirugia-portada"), alt: "Foto de ejemplo" }}
+              image={{ src: photo("cirugia-portada.png"), alt: "Foto de ejemplo" }}
               actions={
                 <a
                   href="#catalog-blocks"
@@ -139,14 +139,14 @@ export function BlocksShowcase() {
             <MediaSplit
               title="Urgencias adultos"
               eyebrow="Adultos"
-              image={{ src: photo("cirugia-1"), alt: "Foto de ejemplo" }}
+              image={{ src: photo("cirugia-1.jpg"), alt: "Foto de ejemplo" }}
             >
               <p>Texto de ejemplo del bloque con imagen a la izquierda.</p>
             </MediaSplit>
             <MediaSplit
               reverse
               title="Urgencia pediátrica"
-              image={{ src: photo("cirugia-2"), alt: "Foto de ejemplo" }}
+              image={{ src: photo("cirugia-2.jpg"), alt: "Foto de ejemplo" }}
             >
               <p>Texto de ejemplo del bloque con imagen a la derecha.</p>
             </MediaSplit>

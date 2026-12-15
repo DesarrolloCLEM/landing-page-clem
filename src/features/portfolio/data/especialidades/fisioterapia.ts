@@ -29,15 +29,6 @@ export const fisioterapiaPage: PortfolioPageContent = {
       ],
     },
     {
-      kind: "gallery",
-      images: [
-        {
-          src: "/images/portafolio/chatgpt-image-5-sept-2026-10_10_01-410x231.webp",
-          alt: "Fisioterapia",
-        },
-      ],
-    },
-    {
       kind: "cards",
       items: [
         {
@@ -49,10 +40,6 @@ export const fisioterapiaPage: PortfolioPageContent = {
     {
       kind: "feature",
       title: "Movimiento y funcionalidad",
-      image: {
-        src: "/images/portafolio/chatgpt-image-5-sept-2026-10_11_38-410x231.webp",
-        alt: "Fisioterapia",
-      },
     },
     {
       kind: "cards",

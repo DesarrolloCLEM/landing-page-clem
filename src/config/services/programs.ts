@@ -103,7 +103,7 @@ export const programs: ServiceEntry[] = [
     summary:
       "Un proceso respetuoso y cercano para cada madre, honrando su ritmo y sus decisiones, con todo el respaldo clínico disponible si se necesita.",
     image: {
-      src: "/images/services/nace-con-esperanza-portada.webp",
+      src: "/images/services/nace-con-esperanza-portada.png",
       alt: "Madre sosteniendo a su bebé recién nacido en la habitación",
     },
     intro: [
@@ -235,7 +235,7 @@ export const programs: ServiceEntry[] = [
         alt: "Valoración médica de una gestante",
       },
       {
-        src: "/images/services/nace-con-esperanza-3.webp",
+        src: "/images/services/nace-con-esperanza-3.png",
         alt: "Madre amamantando a su recién nacido",
       },
       {

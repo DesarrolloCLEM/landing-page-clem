@@ -9,7 +9,7 @@ export const urgenciasPage: PortfolioPageContent = {
     {
       kind: "banner",
       image: {
-        src: "/images/services/urgencias-portada.webp",
+        src: "/images/services/urgencias-portada.jpg",
         alt: "Pasillo del servicio de urgencias",
       },
     },
@@ -46,8 +46,12 @@ export const urgenciasPage: PortfolioPageContent = {
     {
       kind: "gallery",
       images: [
-        { src: "/images/services/urgencias-1.webp", alt: "Equipo de enfermería de urgencias" },
+        { src: "/images/services/urgencias-1.jpg", alt: "Equipo de enfermería de urgencias" },
         { src: "/images/services/urgencias-2.webp", alt: "Cubículos de urgencias" },
+        {
+          src: "/images/services/urgencias-valoracion.jpg",
+          alt: "Recepción y valoración de urgencias",
+        },
       ],
     },
     {

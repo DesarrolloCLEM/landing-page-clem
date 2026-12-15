@@ -57,10 +57,6 @@ export const dermatologiaPage: PortfolioPageContent = {
       body: [
         "Una valoración especializada permite identificar cambios en la piel y orientar el tratamiento más adecuado.",
       ],
-      image: {
-        src: "/images/portafolio/chatgpt-image-7-sept-2026-11_06_07-768x432.webp",
-        alt: "Dermatología",
-      },
     },
     {
       kind: "feature",

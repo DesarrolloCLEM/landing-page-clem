@@ -51,13 +51,9 @@ export const programasEspecialesPage: PortfolioPageContent = {
       kind: "gallery",
       title: "Conoce nuestros espacios",
       images: [
+        { src: "/images/services/hospitalizacion-3.png", alt: "Detalle de una habitación" },
         {
-          src: "/images/portafolio/chatgpt-image-26-ago-2026-15_29_59-1024x765.webp",
-          alt: "Sala del Centro de Intervencionismo",
-        },
-        { src: "/images/services/hospitalizacion-3.webp", alt: "Detalle de una habitación" },
-        {
-          src: "/images/services/hospitalizacion-1.webp",
+          src: "/images/services/hospitalizacion-1.png",
           alt: "Sistema de llamado de enfermería",
         },
         { src: "/images/portafolio/20.webp", alt: "Habitación de hospitalización" },

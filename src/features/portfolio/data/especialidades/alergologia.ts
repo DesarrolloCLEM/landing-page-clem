@@ -24,10 +24,6 @@ export const alergologiaPage: PortfolioPageContent = {
       body: [
         "Las alergias pueden manifestarse de diferentes maneras y afectar la piel, las vías respiratorias, los ojos o el sistema digestivo. Una valoración especializada permite identificar posibles desencadenantes y orientar el manejo adecuado.",
       ],
-      image: {
-        src: "/images/portafolio/chatgpt-image-7-sept-2026-10_58_32-768x432.webp",
-        alt: "Alergología",
-      },
     },
     {
       kind: "cards",

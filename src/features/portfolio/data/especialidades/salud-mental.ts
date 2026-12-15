@@ -29,15 +29,6 @@ export const saludMentalPage: PortfolioPageContent = {
       ],
     },
     {
-      kind: "gallery",
-      images: [
-        {
-          src: "/images/portafolio/chatgpt-image-5-sept-2026-09_04_49-768x432.webp",
-          alt: "Salud Mental",
-        },
-      ],
-    },
-    {
       kind: "cards",
       items: [
         {
@@ -52,10 +43,6 @@ export const saludMentalPage: PortfolioPageContent = {
       body: [
         "La atención en salud mental parte de escuchar y comprender la experiencia de cada persona. A través de una valoración profesional se pueden identificar las necesidades particulares y establecer el acompañamiento más adecuado.",
       ],
-      image: {
-        src: "/images/portafolio/chatgpt-image-3-sept-2026-14_39_05-768x432.webp",
-        alt: "Salud Mental",
-      },
     },
     {
       kind: "cards",

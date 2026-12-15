@@ -58,18 +58,10 @@ export const fonoaudiologiaPage: PortfolioPageContent = {
     {
       kind: "feature",
       body: ["Infancia"],
-      image: {
-        src: "/images/portafolio/chatgpt-image-7-sept-2026-10_32_11-1024x576.webp",
-        alt: "Fonoaudiología",
-      },
     },
     {
       kind: "feature",
       body: ["Adultez"],
-      image: {
-        src: "/images/portafolio/chatgpt-image-7-sept-2026-10_40_42-1024x576.webp",
-        alt: "Fonoaudiología",
-      },
     },
     {
       kind: "feature",

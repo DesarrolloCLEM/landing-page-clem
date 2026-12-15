@@ -29,15 +29,6 @@ export const urologiaPage: PortfolioPageContent = {
       ],
     },
     {
-      kind: "gallery",
-      images: [
-        {
-          src: "/images/portafolio/chatgpt-image-5-sept-2026-11_25_48-410x231.webp",
-          alt: "Urología",
-        },
-      ],
-    },
-    {
       kind: "cards",
       items: [
         {

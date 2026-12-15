@@ -57,10 +57,6 @@ export const ortopediaPage: PortfolioPageContent = {
       body: [
         "Cada lesión y condición requiere una valoración adecuada para determinar el tratamiento que permita recuperar la función y favorecer la movilidad.",
       ],
-      image: {
-        src: "/images/portafolio/chatgpt-image-3-sept-2026-11_35_12-768x432.webp",
-        alt: "Ortopedia y Traumatología",
-      },
     },
     {
       kind: "cards",

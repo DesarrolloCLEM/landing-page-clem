@@ -31,7 +31,7 @@ export const cirugiaGeneralPage: PortfolioPageContent = {
       kind: "feature",
       title: "Procedimientos quirúrgicos",
       image: {
-        src: "/images/services/cirugia-3.webp",
+        src: "/images/services/cirugia-3.jpg",
         alt: "Cirugía General",
       },
     },
@@ -40,28 +40,11 @@ export const cirugiaGeneralPage: PortfolioPageContent = {
       body: [
         "Manejo quirúrgico de enfermedades hepatobiliares y pancreáticas, incluyendo afecciones de la vesícula, vías biliares, hígado y páncreas.",
       ],
-      image: {
-        src: "/images/portafolio/chatgpt-image-3-sept-2026-11_49_57-1024x576.webp",
-        alt: "Cirugía General",
-      },
     },
     {
       kind: "feature",
       body: [
         "Manejo quirúrgico de enfermedades pulmonares, pleurales y de otras estructuras ubicadas en la cavidad torácica.",
-      ],
-      image: {
-        src: "/images/portafolio/chatgpt-image-3-sept-2026-11_54_58-1024x576.webp",
-        alt: "Cirugía General",
-      },
-    },
-    {
-      kind: "gallery",
-      images: [
-        {
-          src: "/images/portafolio/chatgpt-image-3-sept-2026-14_30_38-1024x766.webp",
-          alt: "Cirugía General",
-        },
       ],
     },
     {

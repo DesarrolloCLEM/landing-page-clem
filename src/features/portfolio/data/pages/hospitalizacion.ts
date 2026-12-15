@@ -14,7 +14,7 @@ export const hospitalizacionPage: PortfolioPageContent = {
     {
       kind: "banner",
       image: {
-        src: "/images/services/hospitalizacion-portada.webp",
+        src: "/images/services/hospitalizacion-portada.jpeg",
         alt: "Habitación de hospitalización",
       },
     },
@@ -129,14 +129,18 @@ export const hospitalizacionPage: PortfolioPageContent = {
       body: "En Clínica La Esperanza creemos que sanar también significa sentirse acompañado, cómodo y seguro. Por eso ofrecemos espacios diseñados para brindar bienestar, tranquilidad y una atención humanizada durante cada etapa de la recuperación.",
       images: [
         {
-          src: "/images/services/hospitalizacion-1.webp",
+          src: "/images/services/hospitalizacion-1.png",
           alt: "Sistema de llamado de enfermería junto a la cama",
         },
         {
           src: "/images/services/hospitalizacion-2.webp",
           alt: "Cama clínica con mesa auxiliar en una habitación de hospitalización",
         },
-        { src: "/images/services/hospitalizacion-3.webp", alt: "Detalle de la cama clínica" },
+        { src: "/images/services/hospitalizacion-3.png", alt: "Detalle de la cama clínica" },
+        {
+          src: "/images/services/hospitalizacion-estar-enfermeria.png",
+          alt: "Estar de enfermería de la unidad de hospitalización",
+        },
       ],
     },
     {

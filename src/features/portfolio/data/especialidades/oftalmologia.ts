@@ -26,10 +26,6 @@ export const oftalmologiaPage: PortfolioPageContent = {
       body: [
         "La salud visual puede cambiar a lo largo de la vida. Nuestro servicio ofrece valoración especializada para identificar alteraciones de la visión y enfermedades oculares, así como condiciones que afectan los párpados y la región alrededor de los ojos.",
       ],
-      image: {
-        src: "/images/portafolio/chatgpt-image-7-sept-2026-10_44_00-768x432.webp",
-        alt: "Oftalmología y Oculoplastia",
-      },
     },
     {
       kind: "cards",

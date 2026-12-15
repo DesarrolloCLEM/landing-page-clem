@@ -9,7 +9,7 @@ export const roomOptions: (ContentItem & { slug: string; image: string })[] = [
     description:
       "La Habitación Estándar ofrece un espacio cómodo, seguro y funcional, pensado para brindar una estancia agradable con la calidad y el cuidado que caracterizan a la Clínica La Esperanza.",
     href: `${base}/habitacion-estandar/`,
-    image: "/images/services/habitacion-estandar-portada.webp",
+    image: "/images/services/habitacion-estandar-portada.png",
     tags: [
       "Habitación privada",
       "Baño privado",
@@ -27,7 +27,7 @@ export const roomOptions: (ContentItem & { slug: string; image: string })[] = [
     description:
       "La Habitación Plus está diseñada para quienes desean disfrutar de un ambiente más amplio, moderno y confortable durante su proceso de recuperación.",
     href: `${base}/habitacion-plus/`,
-    image: "/images/services/habitacion-plus-portada.webp",
+    image: "/images/services/habitacion-plus-portada.png",
     tags: [
       "Habitación privada",
       "Baño privado",
@@ -86,7 +86,7 @@ export const hospitalizationOptions: ServiceEntry[] = [
     summary:
       "Un área diseñada para brindar una atención segura, cálida y especializada para los niños y sus familias.",
     image: {
-      src: "/images/services/hospitalizacion-pediatrica-portada.webp",
+      src: "/images/services/pediatria-portada.png",
       alt: "Madre e hija sonriendo en la clínica",
     },
     intro: [
@@ -158,7 +158,7 @@ export const hospitalizationOptions: ServiceEntry[] = [
     summary:
       "Habitaciones Estándar, Plus y Suite Serena: mayor privacidad, confort y servicios exclusivos para el paciente y su acompañante.",
     image: {
-      src: "/images/services/suite-vip-portada.webp",
+      src: "/images/services/suite-vip-portada.png",
       alt: "Suite VIP",
     },
     intro: [
@@ -185,7 +185,7 @@ export const hospitalizationOptions: ServiceEntry[] = [
     summary:
       "Un espacio cómodo, seguro y funcional para una estancia agradable durante la recuperación.",
     image: {
-      src: "/images/services/habitacion-estandar-portada.webp",
+      src: "/images/services/habitacion-estandar-portada.png",
       alt: "Habitación Estándar con cama clínica y mesa auxiliar",
     },
     intro: [
@@ -217,7 +217,7 @@ export const hospitalizationOptions: ServiceEntry[] = [
     summary:
       "Una habitación más amplia y confortable, con amenidades adicionales para el paciente y su acompañante.",
     image: {
-      src: "/images/services/habitacion-plus-portada.webp",
+      src: "/images/services/habitacion-plus-portada.png",
       alt: "Habitación Plus con cama clínica, sillón y mesa auxiliar",
     },
     intro: [
@@ -269,7 +269,7 @@ export const hospitalizationOptions: ServiceEntry[] = [
         alt: "Sofá y flores en la Suite Serena",
       },
       {
-        src: "/images/services/suite-serena-3.webp",
+        src: "/images/services/suite-serena-3.png",
         alt: "Cama de la Suite Serena",
       },
       {

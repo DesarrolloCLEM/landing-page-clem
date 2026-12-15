@@ -11,7 +11,7 @@ export const consultaExternaPage: PortfolioPageContent = {
     {
       kind: "banner",
       image: {
-        src: "/images/services/consulta-externa-portada.webp",
+        src: "/images/services/consulta-externa-portada.png",
         alt: "Sala de espera de consulta externa",
       },
     },
@@ -26,7 +26,7 @@ export const consultaExternaPage: PortfolioPageContent = {
       kind: "feature",
       title: "Consultorios modernos y confortables",
       image: {
-        src: "/images/portafolio/r6ph7609-1-1024x683.webp",
+        src: "/images/services/consulta-externa-consultorios.jpg",
         alt: "Consultorio de consulta externa",
       },
       body: [

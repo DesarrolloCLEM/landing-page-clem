@@ -29,15 +29,6 @@ export const cirugiaMaxilofacialPage: PortfolioPageContent = {
       ],
     },
     {
-      kind: "gallery",
-      images: [
-        {
-          src: "/images/portafolio/chatgpt-image-5-sept-2026-11_14_56-410x231.webp",
-          alt: "Cirugía Maxilofacial",
-        },
-      ],
-    },
-    {
       kind: "cards",
       items: [
         {

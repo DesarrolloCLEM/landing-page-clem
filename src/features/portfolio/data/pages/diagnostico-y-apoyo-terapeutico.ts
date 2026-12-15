@@ -9,7 +9,7 @@ export const diagnosticoPage: PortfolioPageContent = {
     {
       kind: "banner",
       image: {
-        src: "/images/services/diagnostico-portada.webp",
+        src: "/images/services/diagnostico-sala-tomografia.jpg",
         alt: "Tomógrafo General Electric Revolution Ascend",
       },
     },
@@ -62,7 +62,7 @@ export const diagnosticoPage: PortfolioPageContent = {
       body: "Contamos con el tomógrafo General Electric Revolution™ Ascend, el primer equipo en Latinoamérica con inteligencia artificial integrada.",
       images: [
         { src: "/images/services/diagnostico-1.webp", alt: "Tomógrafo GE Revolution Ascend" },
-        { src: "/images/services/diagnostico-2.webp", alt: "Tecnólogo programando el tomógrafo" },
+        { src: "/images/services/diagnostico-2.png", alt: "Tecnólogo programando el tomógrafo" },
       ],
     },
     {

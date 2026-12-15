@@ -9,7 +9,7 @@ export const pediatriaPage: PortfolioPageContent = {
     {
       kind: "banner",
       image: {
-        src: "/images/portafolio/gh.webp",
+        src: "/images/services/pediatria-portada.png",
         alt: "Pediatría",
       },
     },
@@ -22,15 +22,6 @@ export const pediatriaPage: PortfolioPageContent = {
     {
       kind: "intro",
       title: "Pediatría",
-    },
-    {
-      kind: "gallery",
-      images: [
-        {
-          src: "/images/services/hospitalizacion-pediatrica-portada.webp",
-          alt: "Pediatría",
-        },
-      ],
     },
     {
       kind: "cards",

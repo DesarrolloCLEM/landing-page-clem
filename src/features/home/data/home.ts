@@ -33,7 +33,7 @@ export const mainServices = {
         "Nuestro servicio de hospitalización brinda cuidado integral y acompañamiento continuo para pacientes que requieren manejo intrahospitalario, con seguimiento médico y de enfermería enfocado en la seguridad y la recuperación.",
       href: "/servicios/hospitalizacion/",
       image: {
-        src: "/images/services/hospitalizacion-portada.webp",
+        src: "/images/services/hospitalizacion-portada.jpeg",
         alt: "Habitación de hospitalización con cama clínica",
       },
     },
@@ -53,7 +53,7 @@ export const mainServices = {
         "Brindamos atención médica programada para valoración, diagnóstico, tratamiento y seguimiento de pacientes, con un enfoque integral y humanizado y especialistas que orientan cada caso.",
       href: "/servicios/consulta-externa/",
       image: {
-        src: "/images/services/consulta-externa-portada.webp",
+        src: "/images/services/consulta-externa-portada.png",
         alt: "Sala de espera de consulta externa de la clínica",
       },
     },
@@ -63,7 +63,7 @@ export const mainServices = {
         "Nuestro servicio de urgencias de mediana y alta complejidad está en la capacidad de atender cualquier tipo de urgencia médica, con una infraestructura amplia y renovada para la comodidad de nuestros pacientes.",
       href: "/servicios/urgencias/",
       image: {
-        src: "/images/services/urgencias-1.webp",
+        src: "/images/services/urgencias-1.jpg",
         alt: "Personal de enfermería del servicio de urgencias",
       },
     },

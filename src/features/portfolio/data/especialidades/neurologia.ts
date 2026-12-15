@@ -9,7 +9,7 @@ export const neurologiaPage: PortfolioPageContent = {
     {
       kind: "banner",
       image: {
-        src: "/images/portafolio/4_2048x427.webp",
+        src: "/images/portafolio/neurologia-portada.png",
         alt: "Neurología",
       },
     },
@@ -34,7 +34,7 @@ export const neurologiaPage: PortfolioPageContent = {
         "Atención a los cambios relacionados con la fuerza, sensibilidad y funcionamiento de los nervios.",
       ],
       image: {
-        src: "/images/portafolio/chatgpt-image-2-sept-2026-10_25_50-410x231.webp",
+        src: "/images/portafolio/neurologia-estudio.jpeg",
         alt: "Neurología",
       },
     },
@@ -45,7 +45,7 @@ export const neurologiaPage: PortfolioPageContent = {
         "Dolores de cabeza recurrentes, cambios en la memoria, alteraciones del movimiento, pérdida de sensibilidad o problemas de equilibrio pueden ser señales que requieren una valoración especializada.",
       ],
       image: {
-        src: "/images/portafolio/chatgpt-image-2-sept-2026-10_18_41-410x231.webp",
+        src: "/images/portafolio/neurologia-resonancia.png",
         alt: "Neurología",
       },
     },

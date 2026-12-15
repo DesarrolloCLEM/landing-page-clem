@@ -7,8 +7,8 @@
 
 ## 2. Fotos de la clínica
 
-- [ ] 2.1 Copiar los originales emparejados (≥ 0,9) a `public/images/`, actualizar las referencias en `src/config/services/`, `src/features/portfolio/data/` y `src/features/home/data/`, y borrar los `.webp` que queden sin uso. Verificar con `grep` que no queden rutas rotas y que el build pasa.
-- [ ] 2.2 Ubicar las fotos nuevas según el catálogo (heros de unidades, ginecobstetricia, pediatría, neurología e infraestructura) y retirar las imágenes de IA sin original. Verificar que ninguna referencia `chatgpt-image-*` queda en estas páginas, salvo las que tienen original entregado por la clínica.
+- [x] 2.1 Copiar los originales emparejados (≥ 0,9) a `public/images/`, actualizar las referencias en `src/config/services/`, `src/features/portfolio/data/` y `src/features/home/data/`, y borrar los `.webp` que queden sin uso. Verificar con `grep` que no queden rutas rotas y que el build pasa.
+- [x] 2.2 Ubicar las fotos nuevas según el catálogo (heros de unidades, ginecobstetricia, pediatría, neurología e infraestructura) y retirar las imágenes de IA sin original. Verificar que ninguna referencia `chatgpt-image-*` queda en estas páginas, salvo las que tienen original entregado por la clínica.
 
 ## 3. Plantilla del sitio principal
 

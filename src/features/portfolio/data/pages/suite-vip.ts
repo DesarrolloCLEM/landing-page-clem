@@ -13,7 +13,7 @@ export const suiteVipPage: PortfolioPageContent = {
   blocks: [
     {
       kind: "banner",
-      image: { src: "/images/services/suite-vip-portada.webp", alt: "Suite VIP" },
+      image: { src: "/images/services/suite-vip-portada.png", alt: "Suite VIP" },
     },
     {
       kind: "intro",
@@ -54,7 +54,7 @@ export const suiteVipPage: PortfolioPageContent = {
             "Acompañante",
           ],
           image: {
-            src: "/images/services/habitacion-estandar-portada.webp",
+            src: "/images/services/habitacion-estandar-portada.png",
             alt: "Habitación Estándar",
           },
           cta: {
@@ -77,7 +77,7 @@ export const suiteVipPage: PortfolioPageContent = {
             "Espacios amplios",
             "Acompañante",
           ],
-          image: { src: "/images/services/habitacion-plus-portada.webp", alt: "Habitación Plus" },
+          image: { src: "/images/services/habitacion-plus-portada.png", alt: "Habitación Plus" },
           cta: { label: "Conoce más", href: "/portafolio/hospitalizacion/habitacion-plus/" },
         },
         {

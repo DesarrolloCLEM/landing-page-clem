@@ -10,7 +10,7 @@ export const infraestructuraPage: PortfolioPageContent = {
     {
       kind: "banner",
       image: {
-        src: "/images/portafolio/xxa.webp",
+        src: "/images/portafolio/infraestructura-portada.png",
         alt: "Render del proyecto de expansión de Clínica La Esperanza",
       },
     },
@@ -55,22 +55,6 @@ export const infraestructuraPage: PortfolioPageContent = {
         {
           src: "/images/portafolio/diseno-sin-titulo.webp",
           alt: "Fachada de Clínica La Esperanza",
-        },
-        {
-          src: "/images/portafolio/chatgpt-image-27-ago-2026-15_56_10-1024x683.webp",
-          alt: "Render de una habitación de la nueva torre",
-        },
-        {
-          src: "/images/portafolio/chatgpt-image-27-ago-2026-14_44_38-1024x683.webp",
-          alt: "Render de un área asistencial de la nueva torre",
-        },
-        {
-          src: "/images/portafolio/chatgpt-image-27-ago-2026-15_53_02-1024x683.webp",
-          alt: "Render de la recepción de la nueva torre",
-        },
-        {
-          src: "/images/portafolio/chatgpt-image-27-ago-2026-14_48_58-1-1024x683.webp",
-          alt: "Render exterior de la nueva torre",
         },
       ],
     },
