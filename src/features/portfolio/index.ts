@@ -16,7 +16,7 @@ export type {
   PortfolioQuickLink,
   PortfolioRoomOption,
   PortfolioServiceCard,
-  PortfolioSpecialtyGroup,
+  PortfolioServiceArea,
   PortfolioStatItem,
   PortfolioStory,
   PortfolioTile,

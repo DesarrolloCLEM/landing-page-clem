@@ -73,14 +73,13 @@ export type PortfolioCaptionedImage = {
 export type PortfolioNavLink = {
   label: string;
   href: string;
-  children?: PortfolioNavLink[];
 };
 
-/** Column of the "Nuestras especialidades" mega menu. */
-export type PortfolioSpecialtyGroup = {
+/** Area of the "Nuestros servicios" menu with the services listed under it. */
+export type PortfolioServiceArea = {
+  id: string;
   label: string;
-  href?: string;
-  items: PortfolioNavLink[];
+  links: PortfolioNavLink[];
 };
 
 /* ------------------------------------------------------------------ *

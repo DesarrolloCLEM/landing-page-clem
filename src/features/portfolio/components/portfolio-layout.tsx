@@ -5,6 +5,11 @@ import type { ReactNode } from "react";
 import { Container } from "@/components/layout";
 import { siteConfig } from "@/config/site";
 
+import {
+  portfolioMainNav,
+  portfolioServiceAreas,
+  portfolioServicesFooter,
+} from "../data/portfolio-nav";
 import { PortfolioFooter } from "./portfolio-footer";
 import { PortfolioMobileNav } from "./portfolio-mobile-nav";
 import { PortfolioNavMenu } from "./portfolio-nav-menu";
@@ -27,8 +32,16 @@ export function PortfolioLayout({ children }: { children: ReactNode }) {
               className="h-9 w-auto sm:h-11"
             />
           </Link>
-          <PortfolioNavMenu />
-          <PortfolioMobileNav />
+          <PortfolioNavMenu
+            items={portfolioMainNav}
+            areas={portfolioServiceAreas}
+            footerLinks={portfolioServicesFooter}
+          />
+          <PortfolioMobileNav
+            items={portfolioMainNav}
+            areas={portfolioServiceAreas}
+            footerLinks={portfolioServicesFooter}
+          />
         </Container>
       </header>
 

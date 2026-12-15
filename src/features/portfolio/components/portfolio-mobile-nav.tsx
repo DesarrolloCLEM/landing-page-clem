@@ -8,12 +8,7 @@ import { useEffect, useRef } from "react";
 import { contact } from "@/config/site";
 import { cn } from "@/lib/cn";
 
-import {
-  portfolioMainNav,
-  portfolioSpecialtyGroups,
-  portfolioStandaloneSpecialties,
-} from "../data/portfolio-nav";
-import type { PortfolioNavLink } from "../types";
+import type { PortfolioNavLink, PortfolioServiceArea } from "../types";
 
 // Client island: opening the modal <dialog> (focus trap, Escape, focus return)
 // and closing it after client-side navigation need browser APIs.
@@ -24,23 +19,45 @@ const rowClassName =
 const nestedClassName =
   "flex min-h-11 items-center rounded-lg px-3 py-2 text-sm font-semibold text-ink hover:bg-brand-50";
 
-function NestedLinks({ items }: { items: PortfolioNavLink[] }) {
+// The menu lists "Nuestros servicios" after the first two entries.
+const ITEMS_BEFORE_SERVICES = 2;
+
+function NestedLinks({
+  items,
+  current,
+}: {
+  items: PortfolioNavLink[];
+  current: PortfolioNavLink | undefined;
+}) {
   return (
     <ul className="ms-3 flex flex-col gap-0.5 border-s border-border ps-2 pb-2">
       {items.map((item) => (
         <li key={item.label}>
-          <Link href={item.href} className={nestedClassName}>
+          <Link
+            href={item.href}
+            aria-current={item === current ? "page" : undefined}
+            className={cn(nestedClassName, item === current && "bg-brand-50 text-primary")}
+          >
             {item.label}
           </Link>
-          {item.children && <NestedLinks items={item.children} />}
         </li>
       ))}
     </ul>
   );
 }
 
-export function PortfolioMobileNav() {
+type PortfolioMobileNavProps = {
+  items: PortfolioNavLink[];
+  areas: PortfolioServiceArea[];
+  footerLinks: PortfolioNavLink[];
+};
+
+export function PortfolioMobileNav({ items, areas, footerLinks }: PortfolioMobileNavProps) {
   const pathname = usePathname();
+  // Several services share one destination: only the first match is marked as current.
+  const current = [...areas.flatMap((area) => area.links), ...footerLinks].find(
+    (link) => link.href.split("#")[0] === pathname,
+  );
   const dialogRef = useRef<HTMLDialogElement>(null);
 
   useEffect(() => {
@@ -84,7 +101,7 @@ export function PortfolioMobileNav() {
 
           <nav aria-label="Menú del portafolio" className="flex-1 overflow-y-auto px-2 py-3">
             <ul className="flex flex-col gap-0.5">
-              {portfolioMainNav.slice(0, 3).map((item) => (
+              {items.slice(0, ITEMS_BEFORE_SERVICES).map((item) => (
                 <li key={item.href}>
                   <Link href={item.href} className={rowClassName}>
                     {item.label}
@@ -100,15 +117,15 @@ export function PortfolioMobileNav() {
                       "cursor-pointer list-none [&::-webkit-details-marker]:hidden",
                     )}
                   >
-                    Nuestras especialidades
+                    Nuestros servicios
                     <ChevronDown
                       aria-hidden="true"
                       className="size-5 transition-transform group-open:rotate-180"
                     />
                   </summary>
                   <ul className="flex flex-col gap-0.5 pb-2">
-                    {portfolioSpecialtyGroups.map((group) => (
-                      <li key={group.label}>
+                    {areas.map((area) => (
+                      <li key={area.id}>
                         <details className="group/sub">
                           <summary
                             className={cn(
@@ -116,27 +133,24 @@ export function PortfolioMobileNav() {
                               "cursor-pointer list-none justify-between font-heading font-bold text-navy [&::-webkit-details-marker]:hidden",
                             )}
                           >
-                            {group.label}
+                            {area.label}
                             <ChevronDown
                               aria-hidden="true"
-                              className="size-4 transition-transform group-open/sub:rotate-180"
+                              className="size-4 shrink-0 transition-transform group-open/sub:rotate-180"
                             />
                           </summary>
-                          <NestedLinks items={group.items} />
+                          <NestedLinks items={area.links} current={current} />
                         </details>
                       </li>
                     ))}
                     <li>
-                      <p className="px-3 pt-3 pb-1 font-heading text-sm font-bold text-navy">
-                        Otras especialidades
-                      </p>
-                      <NestedLinks items={portfolioStandaloneSpecialties} />
+                      <NestedLinks items={footerLinks} current={current} />
                     </li>
                   </ul>
                 </details>
               </li>
 
-              {portfolioMainNav.slice(3).map((item) => (
+              {items.slice(ITEMS_BEFORE_SERVICES).map((item) => (
                 <li key={item.href}>
                   <Link href={item.href} className={rowClassName}>
                     {item.label}
