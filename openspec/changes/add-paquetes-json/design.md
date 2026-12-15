@@ -232,6 +232,19 @@ Restricciones:
 - [Muchas animaciones pueden afectar Lighthouse o causar mareo] → Son CSS puro con duraciones cortas y se mide Lighthouse móvil con 3 corridas en un portafolio.
 - [Nueva dependencia (`zod`)] → Se fija la versión exacta, es solo de build y servidor, y pasa por revisión de `qa` con la skill `security`.
 
+## Mediciones (2026-12-14)
+
+Lighthouse móvil sobre el build de producción, mediana de 3 corridas:
+
+| URL | Rendimiento | Accesibilidad | Mejores prácticas | SEO | LCP | CLS | TBT |
+|---|---|---|---|---|---|---|---|
+| `/paquetes-integrales/` | 100 | 100 | 96 | 100 | 906 ms | 0 | 11,5 ms |
+| `/paquetes-integrales/latidos-de-vida/` | 100 | 100 | 96 | 100 | 905 ms | 0 | 8 ms |
+
+Mejores prácticas pierde 4 puntos solo por el 404 local de `/_vercel/insights/script.js`, que no ocurre en Vercel.
+
+axe (WCAG 2.2 AA) da 0 violaciones a 375 y 1440 px en el índice y en 3 portafolios.
+
 ## Migration Plan
 
 1. Agregar `zod`, el esquema, el cargador, el JSON Schema y los 10 JSON. El build valida.

@@ -16,3 +16,4 @@ Errores recurrentes que revisar primero y falsos positivos ya descartados (con m
 ## Falsos positivos descartados
 
 - [Verificación de CSP y cabeceras](csp-headers-verification.md): `next start` no pone `headers()` en las redirecciones (en Vercel sí, verificado); el 404 de `/_vercel/insights/script.js` en local es normal.
+- [check:redirects y puerto](check-redirects-base-url.md) — pasar la URL base del servidor propio; si no, falsos 404
