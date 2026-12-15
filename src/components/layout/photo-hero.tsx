@@ -55,7 +55,9 @@ export function PhotoHero({
           fill
           preload
           quality={90}
-          sizes="100vw"
+          // The veil hides detail, so on large screens a 1x file is enough (the spec asks for a
+          // factor of 0.5 or more behind a veil): 50vw makes DPR 2 request the CSS width, not 2x.
+          sizes="(min-width: 1024px) 50vw, 100vw"
           style={objectPosition ? { objectPosition } : undefined}
           className="-z-20 object-cover"
         />

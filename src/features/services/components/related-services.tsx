@@ -11,8 +11,13 @@ import { iconFor } from "@/lib/icons";
 
 type RelatedItem = { href: string; title: string; summary: string };
 
-function RelatedMedia({ item }: { item: RelatedItem }) {
-  const image = allServices.find((service) => service.href === item.href)?.image;
+function RelatedMedia({ item, usedSrcs }: { item: RelatedItem; usedSrcs: string[] }) {
+  const service = allServices.find((entry) => entry.href === item.href);
+  // A card never repeats a photo already on the page: it takes another photo of its service,
+  // and without one it falls back to the icon panel.
+  const image = [service?.image, ...(service?.gallery ?? [])].find(
+    (candidate) => candidate && !usedSrcs.includes(candidate.src),
+  );
   if (!image) {
     // Pages outside the catalog have no photo: a soft panel keeps the cards the same height.
     return (
@@ -38,7 +43,14 @@ function RelatedMedia({ item }: { item: RelatedItem }) {
 }
 
 /** Photo cards of the related services: same height, and always a full row of three. */
-export function RelatedServices({ items }: { items: RelatedItem[] }) {
+export function RelatedServices({
+  items,
+  usedSrcs,
+}: {
+  items: RelatedItem[];
+  /** Photos the current page already shows (hero and gallery), which the cards must not repeat. */
+  usedSrcs: string[];
+}) {
   if (items.length === 0) return null;
   return (
     <Section tone="surface" spacing="compact" aria-labelledby="related-title">
@@ -51,7 +63,7 @@ export function RelatedServices({ items }: { items: RelatedItem[] }) {
                 href={item.href}
                 className="group flex w-full flex-col overflow-hidden rounded-card border border-border bg-white shadow-card transition-shadow hover:shadow-card-hover"
               >
-                <RelatedMedia item={item} />
+                <RelatedMedia item={item} usedSrcs={usedSrcs} />
                 <span className="flex flex-1 flex-col gap-2 p-5">
                   <span className="flex items-center justify-between gap-2 font-heading font-bold text-navy">
                     {item.title}

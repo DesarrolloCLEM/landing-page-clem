@@ -24,7 +24,9 @@ export function ImageGallery({
   return (
     <ul
       className={cn(
-        "motion-stagger grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3",
+        "motion-stagger grid grid-cols-1 gap-4 sm:grid-cols-2",
+        // Five photos fill a 4-column template (one large + four small) with no empty cell.
+        images.length === 5 ? "lg:grid-cols-4" : "lg:grid-cols-3",
         className,
       )}
     >
@@ -42,8 +44,12 @@ export function ImageGallery({
               fill
               sizes={
                 index === 0
-                  ? "(min-width: 1024px) 66vw, 100vw"
-                  : "(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw"
+                  ? images.length === 5
+                    ? "(min-width: 1024px) 50vw, 100vw"
+                    : "(min-width: 1024px) 66vw, 100vw"
+                  : images.length === 5
+                    ? "(min-width: 1024px) 25vw, (min-width: 640px) 50vw, 100vw"
+                    : "(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw"
               }
               className="object-cover transition-transform duration-300 group-hover:scale-105 motion-reduce:transition-none"
             />

@@ -2,7 +2,7 @@ import { ArrowRight, Check } from "lucide-react";
 import Link from "next/link";
 import type { ReactNode } from "react";
 
-import { ExternalLink, IconCardGrid, SignalList, StatCard } from "@/components/ui";
+import { ExternalLink, HighlightBlock, IconCardGrid, SignalList, StatCard } from "@/components/ui";
 import { cn } from "@/lib/cn";
 
 import type { ContentItem, ContentSection } from "@/config/services";
@@ -117,6 +117,17 @@ export function SectionBody({ section }: { section: ContentSection }) {
         </ul>
       );
     default:
+      // A lone card in a grid sits centered and looks orphaned: it becomes a highlight block.
+      if (items.length === 1 && !items[0].href && !items[0].tags) {
+        return (
+          <HighlightBlock
+            titleAs="h3"
+            icon={iconFor(items[0].title, 0)}
+            title={items[0].title}
+            description={items[0].description}
+          />
+        );
+      }
       // "cards" and "tags" share the icon card: tags are shown as chips under the text.
       return (
         <IconCardGrid

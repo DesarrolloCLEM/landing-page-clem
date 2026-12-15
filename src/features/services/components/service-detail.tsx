@@ -87,7 +87,10 @@ export function ServiceDetail({ entry, children }: ServiceDetailProps) {
         </Section>
       )}
 
-      <RelatedServices items={related} />
+      <RelatedServices
+        items={related}
+        usedSrcs={[entry.image.src, ...(entry.gallery ?? []).map((photo) => photo.src)]}
+      />
 
       <CtaBand
         title={entry.closing?.title}

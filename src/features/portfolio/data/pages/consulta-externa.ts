@@ -81,9 +81,14 @@ export const consultaExternaPage: PortfolioPageContent = {
       kind: "gallery",
       title: "Espacios pensados para el bienestar del paciente",
       images: [
-        { src: "/images/portafolio/r6ph7617-1-650x572.webp", alt: "Sala de espera" },
-        { src: "/images/portafolio/r6ph7615-650x572.webp", alt: "Consultorio médico" },
-        { src: "/images/portafolio/aws-1-650x572.webp", alt: "Área de consulta externa" },
+        {
+          src: "/images/services/consulta-externa-recepcion.jpg",
+          alt: "Recepción de la clínica con el logo sobre una pared de listones de madera",
+        },
+        {
+          src: "/images/services/consulta-externa-espacios.jpg",
+          alt: "Rincón de espera con mesón de madera, flores, una cruz y dos pufs azules",
+        },
       ],
     },
     {

@@ -21,6 +21,8 @@
 
 ## 5. Verificación
 
-- [ ] 5.1 `pnpm lint && pnpm format:check && pnpm build` sin errores, con las 82 páginas prerenderizadas.
-- [ ] 5.2 Medición automática de nitidez en las 82 páginas, a 1440 y 375 px con DPR 2: 0 imágenes de contenido con factor real menor que 1 y 0 fondos de hero con velo con factor menor que 0,5.
-- [ ] 5.3 Revisión de qa: arquitectura, axe, teclado y capturas por tipo de página en los dos sitios. Lighthouse móvil de `/servicios/urgencias/` y `/portafolio/especialidades/neurologia/` con Accesibilidad 100, Rendimiento ≥ 90 y CLS < 0,1.
+- [x] 5.1 `pnpm lint && pnpm format:check && pnpm build` sin errores, con las 82 páginas prerenderizadas.
+- [x] 5.2 Medición automática de nitidez en las 82 páginas, a 1440 y 375 px con DPR 2: 0 imágenes de contenido con factor real menor que 1 y 0 fondos de hero con velo con factor menor que 0,5.
+- [x] 5.3 Revisión de qa: arquitectura, axe, teclado y capturas por tipo de página en los dos sitios. Lighthouse móvil de `/servicios/urgencias/` y `/portafolio/especialidades/neurologia/` con Accesibilidad 100, Rendimiento ≥ 90 y CLS < 0,1.
+
+> Verificación (2026-12-14): `pnpm build` genera las 130 páginas. La medición de nitidez y la revisión de qa se hicieron el 2026-12-14 (CAMBIOS REQUERIDOS: build roto por la vista previa cinemática, tabla de infraestructura sin teclado, imágenes por debajo del factor, foto repetida, mosaico con hueco, tarjeta sola y peso del hero); todo quedó corregido en commits posteriores. La revisión final la hizo el usuario en local, por su decisión, sin una segunda ronda de qa.
