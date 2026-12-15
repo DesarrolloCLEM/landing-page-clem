@@ -5,7 +5,9 @@ import { cn } from "@/lib/cn";
 
 import { CountUp } from "./count-up";
 
-export const statCardVariants = cva("flex flex-col-reverse gap-1", {
+// flex-col-reverse puts the figure (dd) above its label (dt); justify-end packs both at the top
+// so figures line up when the cards of a row stretch to the same height.
+export const statCardVariants = cva("flex flex-col-reverse justify-end gap-1", {
   variants: {
     variant: {
       plain: "",

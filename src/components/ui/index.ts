@@ -37,3 +37,12 @@ export { TestimonialCard, type TestimonialCardProps } from "./testimonial-card";
 export { Text, textVariants, type TextProps } from "./text";
 export { TextLink, type TextLinkProps } from "./text-link";
 export { Textarea } from "./textarea";
+export {
+  HighlightBlock,
+  highlightBlockVariants,
+  type HighlightBlockProps,
+} from "./highlight-block";
+export { IconCardGrid, type IconCard, type IconCardGridProps } from "./icon-card-grid";
+export { MosaicGallery, type MosaicGalleryProps, type MosaicImage } from "./mosaic-gallery";
+export { ProcessSteps, type ProcessStep, type ProcessStepsProps } from "./process-steps";
+export { SignalList, type Signal, type SignalListProps } from "./signal-list";

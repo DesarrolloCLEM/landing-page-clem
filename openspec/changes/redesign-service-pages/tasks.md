@@ -1,9 +1,9 @@
 ## 1. Bloques compartidos y home
 
-- [ ] 1.1 Crear `PhotoHero` (layout) con el velo `ink` de la home y una barra opcional de datos. Exportarlo y verificarlo a 1440 y 375 px en una página de prueba, con contraste AA del texto.
-- [ ] 1.2 Crear `ProcessSteps`, `IconCardGrid`, `MosaicGallery`, `SignalList` y `HighlightBlock` (ui), y `MediaSplit` (layout) con su variante de ícono. Verificar las reglas de columnas para n = 1 a 7, sin huérfanas.
-- [ ] 1.3 Alinear `StatCard` arriba y rediseñar el bloque de capacidad de `welcome-section.tsx`. Verificar que en la home las cifras de una fila quedan a la misma altura.
-- [ ] 1.4 Ajustar `next.config.ts` (`images.qualities`) según la documentación de Next 16.5. Verificar en el HTML que las imágenes piden `q=90`.
+- [x] 1.1 Crear `PhotoHero` (layout) con el velo `ink` de la home y una barra opcional de datos. Exportarlo y verificarlo a 1440 y 375 px en una página de prueba, con contraste AA del texto.
+- [x] 1.2 Crear `ProcessSteps`, `IconCardGrid`, `MosaicGallery`, `SignalList` y `HighlightBlock` (ui), y `MediaSplit` (layout) con su variante de ícono. Verificar las reglas de columnas para n = 1 a 7, sin huérfanas.
+- [x] 1.3 Alinear `StatCard` arriba y rediseñar el bloque de capacidad de `welcome-section.tsx`. Verificar que en la home las cifras de una fila quedan a la misma altura.
+- [x] 1.4 Ajustar `next.config.ts` (`images.qualities`) según la documentación de Next 16.5. Verificar en el HTML que las imágenes piden `q=90`.
 
 ## 2. Fotos de la clínica
 

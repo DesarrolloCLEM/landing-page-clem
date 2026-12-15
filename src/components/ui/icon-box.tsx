@@ -14,6 +14,7 @@ export const iconBoxVariants = cva("inline-flex shrink-0 items-center justify-ce
     size: {
       md: "size-12 [&_svg]:size-6",
       lg: "size-16 [&_svg]:size-8",
+      xl: "size-24 [&_svg]:size-12",
     },
   },
   defaultVariants: { tone: "primary", size: "md" },
