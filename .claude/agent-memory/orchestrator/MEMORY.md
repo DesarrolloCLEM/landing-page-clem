@@ -13,6 +13,8 @@
 
 ## Preferencias de trabajo
 
+- [Mensajes a Mariana](feedback_mensajes_mariana.md): resúmenes por WhatsApp en el estilo casual del usuario, sin que parezca IA
+
 - [Integración y PDFs de Canva](feedback_integracion_y_pdfs.md): commits directos en feat/integracion-diciembre; PDFs de Canva ~65 MB → reducir a ~5 MB
 
 - [GitHub: cuenta camiloparrax8](reference_github_cuenta.md): push/PR de este repo con su token por comando; la activa (Vyrtium) da 403

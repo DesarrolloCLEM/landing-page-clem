@@ -11,7 +11,7 @@ export type CapacityId =
 export type CapacityStat = Stat & { id: CapacityId };
 
 export const installedCapacity: CapacityStat[] = [
-  { id: "enabledBeds", value: "107", label: "Camas habilitadas" },
+  { id: "enabledBeds", value: "142", label: "Camas habilitadas" },
   { id: "adultWardBeds", value: "60", label: "Camas de hospitalización adultos" },
   { id: "pediatricBeds", value: "7", label: "Camas de pediatría" },
   { id: "icuBeds", value: "14", label: "Camas UCI/UCIM adultos" },
@@ -20,17 +20,17 @@ export const installedCapacity: CapacityStat[] = [
 ];
 
 export const institutionStats: Stat[] = [
-  { value: "107", label: "Camas habilitadas" },
+  { value: "142", label: "Camas habilitadas" },
   { value: "7", label: "Camas pediátricas" },
   { value: "+15", label: "Años de experiencia" },
   { value: "10", label: "Servicios de diagnóstico" },
 ];
 
 export const expansionStats: Stat[] = [
-  { value: "107", label: "Camas habilitadas hoy" },
+  { value: "142", label: "Camas habilitadas hoy" },
   { value: "7.285 m²", label: "Parte nueva y en construcción" },
   { value: "12.537 m²", label: "Área total construida" },
   { value: "236", label: "Camas proyectadas" },
 ];
 
-export const totalBeds = { current: 107, projected: 236 } as const;
+export const totalBeds = { current: 142, projected: 236 } as const;

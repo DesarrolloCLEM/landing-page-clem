@@ -182,7 +182,7 @@ export function PortfolioHomePage() {
 const toNumber = (value: string) => Number(value.replace(/\D/g, ""));
 
 // The four figures of the clinic in the order of `expansionHighlights`: current beds, new
-// area, total area and projected beds. Beds tell a growth story (107 → 236), areas back it up.
+// area, total area and projected beds. Beds tell a growth story (current → projected), areas back it up.
 function ExpansionHighlights() {
   const [current, newArea, totalArea, projected] = expansionHighlights;
   if (!current || !newArea || !totalArea || !projected) return null;
