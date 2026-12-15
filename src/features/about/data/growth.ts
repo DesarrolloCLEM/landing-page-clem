@@ -15,7 +15,8 @@ export const projectionsHeader = {
 };
 
 // TODO(clinica): these figures come from /nuestras-proyecciones/ and do not match the
-// Portafolio figures used in src/config/stats.ts (125 vs 123 current beds).
+// official figures in src/config/stats.ts (125 vs 107 current beds). Kept on purpose: the
+// clinic's 2026-12-14 update only covered the infrastructure figures.
 export const projections: Projection[] = [
   { label: "Consultorios", current: 3, projected: 4 },
   { label: "Cubículos", current: 23, projected: 36 },
@@ -92,14 +93,12 @@ export const capacityTable = {
   totalLabel: "Total",
 };
 
-// TODO(clinica): the legacy table left the expansion cell empty for "Hospitalización Cuarto
-// Piso" and "Cuidados Intensivos Adultos"; the expansion is computed as projected - current.
 export const capacityRows: CapacityRow[] = [
-  { service: "Hospitalización General", current: 26, projected: 64 },
-  { service: "Hospitalización Cuarto Piso", current: 32, projected: 64 },
-  { service: "Cuidados Intensivos Adultos", current: 12, projected: 19 },
-  { service: "Cuidados Intermedios Adultos", current: 2, projected: 13 },
-  { service: "Cuidados Intensivos Neonatal", current: 26, projected: 30 },
+  { service: "Hospitalización General", current: 26, projected: 61 },
+  { service: "Hospitalización Cuarto Piso", current: 34, projected: 69 },
+  { service: "Cuidados Intensivos Adultos", current: 12, projected: 27 },
+  { service: "Cuidados Intermedios Adultos", current: 2, projected: 14 },
+  { service: "Cuidados Intensivos Neonatal", current: 26, projected: 50 },
   { service: "Cuidados Intensivos Pediátricos", current: 7, projected: 15 },
 ];
 
@@ -107,16 +106,16 @@ export const buildingDetails = {
   title: "Detalles del proyecto de ampliación",
   items: [
     {
-      title: "Edificio principal",
-      text: "Ubicado sobre la calle 12. Área del lote: 737 m². Área construida: 3.496 m².",
+      title: "Parte antigua",
+      text: "5.252 m² construidos.",
     },
     {
-      title: "Edificio de la carrera 7",
-      text: "Pertenece al edificio ubicado sobre la carrera 7. Área del lote: 360 m². Área construida: 720 m². Área pendiente de construcción: 360 m².",
+      title: "Parte nueva y en construcción",
+      text: "7.285 m².",
     },
     {
-      title: "Nueva torre",
-      text: "Corresponde al edificio de la nueva construcción, ubicado sobre la calle 11. Área total: 7.764 m², distribuidos en Piso 1 (1.744,25 m² — habilitado), Piso 2 (1.744,25 m²), Piso 3 (1.744,25 m²), Piso 4 (1.266 m²), Piso 5 (1.266 m²).",
+      title: "Área total construida",
+      text: "12.537 m², sumatoria de la parte antigua (5.252 m²) y la parte nueva y en construcción (7.285 m²).",
     },
     {
       title: "Área sin construir",

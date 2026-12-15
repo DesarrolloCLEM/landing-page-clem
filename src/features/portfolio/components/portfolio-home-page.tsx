@@ -3,16 +3,13 @@ import Image from "next/image";
 import Link from "next/link";
 
 import { Container, Grid, Section } from "@/components/layout";
-import { Badge, Heading, ImageGallery, Text } from "@/components/ui";
+import { Badge, Heading, Text } from "@/components/ui";
 import { contact, siteConfig } from "@/config/site";
 
 import {
   contactClosing,
   expansionHighlights,
-  institutionalInfrastructure,
   newInfrastructure,
-  numberedServices,
-  projectImages,
   serviceCards,
   servicesIntro,
   stories,
@@ -44,37 +41,6 @@ export function PortfolioHomePage() {
             </Text>
           </div>
 
-          <Grid as="ul" cols={4} gap="sm" className="xl:grid-cols-5">
-            {numberedServices.map((service) => (
-              <li key={service.number}>
-                <Link
-                  href={service.href}
-                  className="group flex h-full flex-col overflow-hidden rounded-card border border-border bg-white shadow-card transition-shadow hover:shadow-card-hover"
-                >
-                  <div className="relative aspect-square">
-                    <Image
-                      src={service.image.src}
-                      alt={service.image.alt}
-                      fill
-                      sizes="(min-width: 1280px) 20vw, (min-width: 1024px) 25vw, (min-width: 640px) 50vw, 100vw"
-                      className="object-cover transition-transform duration-300 group-hover:scale-105 motion-reduce:transition-none"
-                    />
-                  </div>
-                  <div className="flex flex-1 flex-col gap-1.5 p-4">
-                    <h3 className="font-heading text-base font-bold text-navy">{service.title}</h3>
-                    <p className="text-sm leading-relaxed text-ink-muted">{service.summary}</p>
-                    <span
-                      aria-hidden="true"
-                      className="mt-auto pt-2 font-heading text-2xl font-extrabold text-primary/30"
-                    >
-                      {service.number}
-                    </span>
-                  </div>
-                </Link>
-              </li>
-            ))}
-          </Grid>
-
           <Grid as="ul" cols={4} gap="md">
             {serviceCards.map((card) => (
               <li key={card.href}>
@@ -105,59 +71,6 @@ export function PortfolioHomePage() {
         </Container>
       </Section>
 
-      <Section spacing="default" aria-labelledby="project-title">
-        <Container className="flex flex-col gap-8">
-          <div className="flex flex-col gap-3">
-            <Heading as="h2" id="project-title" size="xl">
-              {newInfrastructure.title}
-            </Heading>
-            <Text tone="muted" className="max-w-3xl">
-              {newInfrastructure.description}
-            </Text>
-          </div>
-          <ImageGallery images={projectImages} />
-          <div className="flex flex-col items-start gap-4">
-            <Text size="lead" tone="muted" className="max-w-3xl">
-              {newInfrastructure.description}
-            </Text>
-            <Link
-              href={newInfrastructure.cta.href}
-              className="inline-flex min-h-12 items-center gap-2 rounded-full bg-primary px-6 font-heading font-bold text-white transition-opacity hover:opacity-90"
-            >
-              {newInfrastructure.cta.label}
-              <ArrowRight aria-hidden="true" className="size-4" />
-            </Link>
-          </div>
-        </Container>
-      </Section>
-
-      <Section tone="surface" spacing="default" aria-labelledby="institutional-title">
-        <Container className="flex flex-col gap-8">
-          <Heading as="h2" id="institutional-title" size="xl">
-            Infraestructura institucional
-          </Heading>
-          <Grid as="ul" cols={3} gap="md">
-            {institutionalInfrastructure.map((item) => (
-              <li
-                key={item.caption}
-                className="overflow-hidden rounded-card border border-border bg-white shadow-card"
-              >
-                <div className="relative aspect-[3/2]">
-                  <Image
-                    src={item.image.src}
-                    alt={item.image.alt}
-                    fill
-                    sizes="(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw"
-                    className="object-cover"
-                  />
-                </div>
-                <p className="p-5 font-heading text-lg font-bold text-navy">{item.caption}</p>
-              </li>
-            ))}
-          </Grid>
-        </Container>
-      </Section>
-
       <Section id="Infraestructura" spacing="default" aria-labelledby="growth-title">
         <Container className="flex flex-col gap-8">
           <div className="flex flex-col gap-3">
@@ -177,7 +90,7 @@ export function PortfolioHomePage() {
               className="object-cover"
             />
           </div>
-          <ul className="grid gap-6 sm:grid-cols-3">
+          <ul className="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
             {expansionHighlights.map((stat) => (
               <li
                 key={stat.caption}

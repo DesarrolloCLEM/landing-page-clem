@@ -117,7 +117,7 @@ export function CinematicWhoWeAre() {
             <Heading as="h3" size="md">
               Crecimiento
             </Heading>
-            <dl className="grid gap-x-6 gap-y-8 sm:grid-cols-3">
+            <dl className="grid gap-x-6 gap-y-8 sm:grid-cols-2 lg:grid-cols-4">
               {growthStats.map((stat) => (
                 <div key={stat.caption} className="flex flex-col gap-1 border-t border-border pt-4">
                   <dt className="order-2 flex flex-col text-sm text-ink-muted">

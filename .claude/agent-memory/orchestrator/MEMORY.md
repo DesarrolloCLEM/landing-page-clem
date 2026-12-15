@@ -10,6 +10,10 @@
 
 ## Preferencias de trabajo
 
+- [GitHub: cuenta camiloparrax8](reference_github_cuenta.md): push/PR de este repo con su token por comando; la activa (Vyrtium) da 403
+
+- [MD de la clínica = fuente de verdad](feedback_md_clinica_fuente_verdad.md): solo se actualiza lo que el MD cubre; el resto queda tal cual
+
 ## Lecciones de delegación
 
 - Capturas: pedir viewport de alto real + scroll real; la captura de página completa deja opacity 0 por `motion-stagger`/`view()` (falso hueco en blanco).

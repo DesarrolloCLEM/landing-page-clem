@@ -120,7 +120,7 @@ export const subpages = {
     },
     {
       title: "Nueva infraestructura",
-      description: "El proyecto de la nueva torre de 7.764 m².",
+      description: "El proyecto de la nueva construcción de 7.285 m².",
       href: "/nueva-infraestructura/",
     },
   ] satisfies SubpageLink[],

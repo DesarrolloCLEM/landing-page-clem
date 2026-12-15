@@ -99,18 +99,19 @@ export const whyChooseUs: PortfolioWhyItem[] = [
 /** Tab 3: "Capacidad instalada". */
 export const capacityStats: PortfolioCapacityStat[] = [
   { value: "60", label: "Camas adultos" },
-  { value: "16", label: "Camas pediatría" },
+  { value: "7", label: "Camas pediatría" },
   { value: "14", label: "UCI/UCIM adultos" },
   { value: "38", label: "Cubículos urgencias" },
   { value: "2", label: "Salas de cirugía" },
-  { value: "123", label: "Camas habilitadas" },
+  { value: "107", label: "Camas habilitadas" },
 ];
 
 /** Tab 4: "Crecimiento". */
 export const growthStats: PortfolioGrowthStat[] = [
-  { caption: "Capacidad actual", value: "123", label: "Camas habilitadas" },
-  { caption: "En construcción", value: "7.764 m²", label: "nueva torre" },
-  { caption: "Nueva torre", value: "218", label: "Camas proyectadas" },
+  { caption: "Capacidad actual", value: "107", label: "Camas habilitadas" },
+  { caption: "En construcción", value: "7.285 m²", label: "parte nueva" },
+  { caption: "Área total", value: "12.537 m²", label: "construida" },
+  { caption: "Proyección", value: "236", label: "Camas proyectadas" },
 ];
 
 export const servicesIntro =
@@ -220,9 +221,10 @@ export const newInfrastructure = {
 
 /** Figures of the "Nueva infraestructura" section of the home page. */
 export const expansionHighlights: PortfolioGrowthStat[] = [
-  { caption: "Capacidad actual", value: "123", label: "Camas habilitadas" },
-  { caption: "Nueva torre", value: "7.764 m²" },
-  { caption: "Proyección", value: "218", label: "Camas proyectadas" },
+  { caption: "Capacidad actual", value: "107", label: "Camas habilitadas" },
+  { caption: "Parte nueva y en construcción", value: "7.285 m²" },
+  { caption: "Área total construida", value: "12.537 m²" },
+  { caption: "Proyección", value: "236", label: "Camas proyectadas" },
 ];
 
 export const projectImages: ImageRef[] = [
