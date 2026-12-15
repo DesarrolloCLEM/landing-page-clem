@@ -22,9 +22,17 @@
       "label": "Últimos cuidados"
     }
   ],
+  "coverSlide": {
+    "src": "/images/paquetes/embarazo-seguro-portada-canva.webp",
+    "alt": "Portada del portafolio Embarazo Seguro: una mujer embarazada sonríe apoyada en una pared blanca, con el lema «Porque cuidarte hoy es cuidar su futuro» y las etapas Inicio seguro, Control avanzado y Últimos cuidados."
+  },
   "shareImage": {
-    "src": "/images/paquetes/embarazo-seguro-portada.webp",
-    "alt": "Portada del portafolio Embarazo Seguro de Clínica La Esperanza"
+    "src": "/images/paquetes/embarazo-seguro-portada-og.webp",
+    "alt": "Portada del portafolio Embarazo Seguro: una mujer embarazada sonríe apoyada en una pared blanca, con el lema «Porque cuidarte hoy es cuidar su futuro» y las etapas Inicio seguro, Control avanzado y Últimos cuidados."
+  },
+  "brochure": {
+    "src": "/documentos/paquetes/embarazo-seguro.pdf",
+    "sizeBytes": 2960083
   },
   "packages": [
     {
@@ -122,9 +130,5 @@
         }
       ]
     }
-  ],
-  "brochure": {
-    "src": "/documentos/paquetes/embarazo-seguro.pdf",
-    "sizeBytes": 518782
-  }
+  ]
 }

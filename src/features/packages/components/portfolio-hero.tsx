@@ -2,26 +2,30 @@ import Image from "next/image";
 import { ViewTransition } from "react";
 
 import { Container } from "@/components/layout";
-import { Breadcrumbs, buttonVariants, Heading, Text } from "@/components/ui";
+import { Breadcrumbs, buttonVariants, Text } from "@/components/ui";
 import { packageHref, type Portfolio } from "@/config/packages";
 import { cn } from "@/lib/cn";
 import { transitionName } from "@/lib/transition-name";
 
 import { packagesCopy } from "../data/packages-copy";
 import { formatPrice } from "../lib/format-price";
+import { packagesAnchorId } from "../lib/anchors";
 import { indexStyle } from "../lib/index-style";
 import { lowestPrice } from "../lib/lowest-price";
 import { portfolioIcons } from "../lib/portfolio-icons";
 import { BrochureLink } from "./brochure-link";
+import { PortfolioCoverHero } from "./portfolio-cover-hero";
+import { portfolioTitleId, PortfolioTitle } from "./portfolio-title";
 import { ThemeDecor } from "./theme-decor";
 
-export const portfolioTitleId = "portfolio-title";
-export const packagesAnchorId = "paquetes";
-
-/** Cover-like opening: big title, tagline band, highlights and a photo or a themed composition. */
+/**
+ * Opening with the Canva slide when there is one. Otherwise a cover-like opening: big title,
+ * tagline band, highlights and a photo or a themed composition.
+ */
 export function PortfolioHero({ portfolio }: { portfolio: Portfolio }) {
+  if (portfolio.coverSlide) return <PortfolioCoverHero portfolio={portfolio} />;
+
   const { name, tagline, description, highlights, heroImage, packages } = portfolio;
-  const words = name.split(" ");
   const from = lowestPrice(packages);
   const CoverIcon = portfolioIcons[highlights?.[0]?.icon ?? "heart-pulse"];
 
@@ -40,33 +44,7 @@ export function PortfolioHero({ portfolio }: { portfolio: Portfolio }) {
             ]}
           />
 
-          <Heading
-            as="h1"
-            size="display"
-            id={portfolioTitleId}
-            className="text-5xl leading-[1.05] sm:text-6xl lg:text-7xl"
-          >
-            {words.map((word, index) => {
-              const isAccent = index === words.length - 1;
-              return (
-                <span key={`${word}-${index}`}>
-                  {index > 0 && " "}
-                  <span className="inline-block overflow-clip pb-1 align-bottom">
-                    <span className="pkg-word inline-block" style={indexStyle(index)}>
-                      <span
-                        className={cn(
-                          isAccent &&
-                            "rounded-2xl bg-(--pkg-accent) [box-decoration-break:clone] px-3 text-(--pkg-ink)",
-                        )}
-                      >
-                        {word}
-                      </span>
-                    </span>
-                  </span>
-                </span>
-              );
-            })}
-          </Heading>
+          <PortfolioTitle name={name} />
 
           <p className="pkg-tagline w-fit max-w-full rounded-xl bg-(--pkg-accent) px-4 py-2 font-heading text-lg font-bold text-(--pkg-ink) sm:text-xl">
             {tagline}

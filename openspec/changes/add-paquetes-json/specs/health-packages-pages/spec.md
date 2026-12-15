@@ -41,6 +41,20 @@ Un slug no publicado o inexistente SHALL responder 404.
 - **WHEN** un visitante abre `/paquetes-integrales/no-existe/`
 - **THEN** recibe la página 404 del sitio
 
+### Requirement: Hero con la primera diapositiva del folleto
+
+Cuando un portafolio define `coverSlide`, su hero SHALL mostrar esa imagen completa (16:9, sin recortar) como pieza principal, cargada con prioridad, y debajo el `<h1>` con el nombre, el eslogan y los CTA «Ver paquetes» y de descarga del PDF. Sin `coverSlide`, el hero recreado en código SHALL seguir mostrándose.
+
+#### Scenario: Portafolio con diapositiva de portada
+
+- **WHEN** un visitante abre `/paquetes-integrales/mujer-sana/` a 375 px o a 1440 px
+- **THEN** ve la primera diapositiva del folleto completa y nítida, con el `<h1>` «Mujer Sana» visible debajo
+
+#### Scenario: Portafolio sin diapositiva de portada
+
+- **WHEN** un portafolio no define `coverSlide`
+- **THEN** su página muestra el hero recreado en código, con su foto o composición de tema
+
 ### Requirement: CTA de WhatsApp por paquete
 
 Cada paquete SHALL tener un botón que abre en una pestaña nueva el WhatsApp de citas de la clínica, configurado en un solo lugar del sitio. El botón SHALL llevar un mensaje prellenado que nombra el paquete y el portafolio, por ejemplo: "Hola, me interesa el paquete Corazón pleno del portafolio Latidos de Vida. ¿Me pueden dar más información?". El nombre accesible del botón SHALL incluir el nombre del paquete.

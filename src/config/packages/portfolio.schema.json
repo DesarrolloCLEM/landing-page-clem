@@ -113,6 +113,28 @@
         "description": "Destacado con ícono y etiqueta."
       }
     },
+    "coverSlide": {
+      "description": "Primera diapositiva del folleto de Canva; se muestra completa (16:9) como hero.",
+      "type": "object",
+      "properties": {
+        "src": {
+          "type": "string",
+          "pattern": "^\\/images\\/(?:[\\w-]+\\/)*[\\w-]+\\.(webp|jpg|jpeg|png|avif)$",
+          "description": "Ruta local de la imagen dentro de public/, por ejemplo /images/paquetes/x.webp."
+        },
+        "alt": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 300,
+          "description": "Texto alternativo de la imagen, en español. Obligatorio."
+        }
+      },
+      "required": [
+        "src",
+        "alt"
+      ],
+      "additionalProperties": false
+    },
     "heroImage": {
       "description": "Foto limpia (sin texto incrustado) para el hero.",
       "type": "object",

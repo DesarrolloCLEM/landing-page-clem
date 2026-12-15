@@ -8,9 +8,17 @@
   "tagline": "Una experiencia diseñada para mamá y bebé",
   "description": "Acompañamos el nacimiento de tu bebé con una experiencia de atención, comodidad y cuidado en cada etapa, pensada para tu bienestar y el de tu recién nacido en un entorno seguro y privado.",
   "theme": "lavender",
+  "coverSlide": {
+    "src": "/images/paquetes/nace-con-esperanza-portada-canva.webp",
+    "alt": "Portada del portafolio Nace con esperanza, «Una experiencia diseñada para mamá y bebé»: una mujer embarazada sostiene un osito de peluche sobre su vientre en una habitación luminosa."
+  },
   "shareImage": {
-    "src": "/images/paquetes/nace-con-esperanza-portada.webp",
-    "alt": "Portada del portafolio Nace con Esperanza de Clínica La Esperanza"
+    "src": "/images/paquetes/nace-con-esperanza-portada-og.webp",
+    "alt": "Portada del portafolio Nace con esperanza, «Una experiencia diseñada para mamá y bebé»: una mujer embarazada sostiene un osito de peluche sobre su vientre en una habitación luminosa."
+  },
+  "brochure": {
+    "src": "/documentos/paquetes/nace-con-esperanza.pdf",
+    "sizeBytes": 3120665
   },
   "packages": [
     {
@@ -100,9 +108,5 @@
         }
       ]
     }
-  ],
-  "brochure": {
-    "src": "/documentos/paquetes/nace-con-esperanza.pdf",
-    "sizeBytes": 446133
-  }
+  ]
 }

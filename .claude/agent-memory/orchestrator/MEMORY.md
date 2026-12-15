@@ -9,6 +9,8 @@
 
 - [Paquetes desde JSON](project_paquetes_json.md): 2026-12-05, 10 portafolios en JSON+Zod, página c/u, crecerá, panel futuro, CTA WhatsApp
 
+- [Rediseño de servicios](project_rediseno_servicios.md): 2026-12-14, 82 subpáginas + StatCard; usar fotos de la clínica, íconos donde falten, rostros autorizados
+
 ## Preferencias de trabajo
 
 - [Integración y PDFs de Canva](feedback_integracion_y_pdfs.md): commits directos en feat/integracion-diciembre; PDFs de Canva ~65 MB → reducir a ~5 MB

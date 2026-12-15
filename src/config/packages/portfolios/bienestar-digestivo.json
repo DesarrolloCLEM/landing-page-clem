@@ -8,9 +8,17 @@
   "tagline": "Cuidamos tu digestión, cuidamos tu bienestar",
   "description": "Chequeos para valorar tu salud digestiva con especialistas, estudios diagnósticos e informe médico con recomendaciones.",
   "theme": "coral",
+  "coverSlide": {
+    "src": "/images/paquetes/bienestar-digestivo-portada-canva.webp",
+    "alt": "Portada del portafolio Bienestar Digestivo: una mujer bebe jugo de naranja en una cocina luminosa con el aparato digestivo resaltado, junto al lema «Cuidamos tu digestión, cuidamos tu bienestar» y los paquetes Esencial, Completo e Integral."
+  },
   "shareImage": {
-    "src": "/images/paquetes/bienestar-digestivo-portada.webp",
-    "alt": "Portada del portafolio Bienestar Digestivo de Clínica La Esperanza"
+    "src": "/images/paquetes/bienestar-digestivo-portada-og.webp",
+    "alt": "Portada del portafolio Bienestar Digestivo: una mujer bebe jugo de naranja en una cocina luminosa con el aparato digestivo resaltado, junto al lema «Cuidamos tu digestión, cuidamos tu bienestar» y los paquetes Esencial, Completo e Integral."
+  },
+  "brochure": {
+    "src": "/documentos/paquetes/bienestar-digestivo.pdf",
+    "sizeBytes": 2391210
   },
   "packages": [
     {
@@ -60,9 +68,5 @@
         }
       ]
     }
-  ],
-  "brochure": {
-    "src": "/documentos/paquetes/bienestar-digestivo.pdf",
-    "sizeBytes": 403143
-  }
+  ]
 }

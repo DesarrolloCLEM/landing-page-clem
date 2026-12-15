@@ -8,6 +8,18 @@
   "tagline": "Entrena con confianza y seguridad",
   "description": "Chequeos médicos pensados para quienes inician o ya practican deporte, con valoraciones y estudios para entrenar de forma segura.",
   "theme": "lime",
+  "coverSlide": {
+    "src": "/images/paquetes/listo-para-entrenar-portada-canva.webp",
+    "alt": "Portada del portafolio Listo para entrenar: un hombre y una mujer deportistas con los brazos cruzados sobre fondo azul, con las modalidades Esencial, Activo y Élite y el texto sobre chequeos deportivos."
+  },
+  "shareImage": {
+    "src": "/images/paquetes/listo-para-entrenar-portada-og.webp",
+    "alt": "Portada del portafolio Listo para entrenar: un hombre y una mujer deportistas con los brazos cruzados sobre fondo azul, con las modalidades Esencial, Activo y Élite y el texto sobre chequeos deportivos."
+  },
+  "brochure": {
+    "src": "/documentos/paquetes/listo-para-entrenar.pdf",
+    "sizeBytes": 5102302
+  },
   "packages": [
     {
       "id": "esencial",
@@ -75,9 +87,5 @@
         }
       ]
     }
-  ],
-  "brochure": {
-    "src": "/documentos/paquetes/listo-para-entrenar.pdf",
-    "sizeBytes": 5102302
-  }
+  ]
 }

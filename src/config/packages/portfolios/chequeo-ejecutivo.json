@@ -8,6 +8,18 @@
   "tagline": "Tu salud, a la medida de tu ritmo de vida",
   "description": "Chequeos médicos completos en versión Platino y Gold, para mujeres y hombres que quieren conocer su estado de salud de forma integral.",
   "theme": "navy",
+  "coverSlide": {
+    "src": "/images/paquetes/chequeo-ejecutivo-portada-canva.webp",
+    "alt": "Portada del portafolio Chequeos médicos ejecutivos: una pareja baila frente a unas cortinas blancas, con el lema «Prevención, bienestar y salud en un solo lugar»."
+  },
+  "shareImage": {
+    "src": "/images/paquetes/chequeo-ejecutivo-portada-og.webp",
+    "alt": "Portada del portafolio Chequeos médicos ejecutivos: una pareja baila frente a unas cortinas blancas, con el lema «Prevención, bienestar y salud en un solo lugar»."
+  },
+  "brochure": {
+    "src": "/documentos/paquetes/chequeo-ejecutivo.pdf",
+    "sizeBytes": 4166342
+  },
   "packages": [
     {
       "id": "platino-mujer",
@@ -137,9 +149,5 @@
         }
       ]
     }
-  ],
-  "brochure": {
-    "src": "/documentos/paquetes/chequeo-ejecutivo.pdf",
-    "sizeBytes": 524302
-  }
+  ]
 }
