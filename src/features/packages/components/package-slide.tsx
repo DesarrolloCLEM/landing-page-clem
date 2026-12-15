@@ -21,11 +21,14 @@ export type PackageSlideProps = {
 export function PackageSlide({ pkg, portfolioName, index, includedPackage }: PackageSlideProps) {
   const titleId = `${pkg.id}-title`;
   const number = String(index + 1).padStart(2, "0");
+  // A one-package portfolio repeats the hero's name: give the landmark a distinct label.
+  const repeatsPortfolioName = pkg.name === portfolioName;
 
   return (
     <section
       id={pkg.id}
-      aria-labelledby={titleId}
+      aria-labelledby={repeatsPortfolioName ? undefined : titleId}
+      aria-label={repeatsPortfolioName ? `Detalle del paquete ${pkg.name}` : undefined}
       className="pkg-slide scroll-mt-16"
       style={indexStyle(index)}
     >

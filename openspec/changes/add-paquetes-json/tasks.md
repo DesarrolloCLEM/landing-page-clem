@@ -45,10 +45,10 @@
 
 ## 5. Verificación final
 
-- [ ] 5.1 Ejecutar `pnpm lint && pnpm format:check && pnpm build` sin errores.
-- [ ] 5.2 Revisión de `qa`:
+- [x] 5.1 Ejecutar `pnpm lint && pnpm format:check && pnpm build` sin errores.
+- [x] 5.2 Revisión de `qa`:
   - Arquitectura: boundaries; `config` no importa features.
   - Accesibilidad: axe sin errores en el índice y en 2 portafolios; teclado; encabezados; contraste.
   - Seguridad con la skill `security`: dependencia `zod`, sin `dangerouslySetInnerHTML`, imágenes solo locales, enlaces de WhatsApp con `rel` correcto.
-- [ ] 5.3 Medir con Lighthouse móvil (3 corridas, build de producción) `/paquetes-integrales/` y `/paquetes-integrales/latidos-de-vida/`. Verificar Rendimiento ≥ 90, Accesibilidad 100 y CLS 0, y registrar los valores en `design.md`.
-- [ ] 5.4 Revisión responsive a 375, 768 y 1440 px de índice, portafolio con 1 paquete (Bienestar Urológico) y portafolio con 4 (Chequeo Ejecutivo).
+- [x] 5.3 Medir con Lighthouse móvil (3 corridas, build de producción) `/paquetes-integrales/` y `/paquetes-integrales/latidos-de-vida/`. Verificar Rendimiento ≥ 90, Accesibilidad 100 y CLS 0, y registrar los valores en `design.md`.
+- [x] 5.4 Revisión responsive a 375, 768 y 1440 px de índice, portafolio con 1 paquete (Bienestar Urológico) y portafolio con 4 (Chequeo Ejecutivo).
