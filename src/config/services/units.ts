@@ -2,7 +2,10 @@ import { installedCapacity } from "../stats";
 import type { ServiceEntry } from "./types";
 
 // Urgencias figures come from the shared institutional stats so they never disagree.
-const emergencyCubicles = installedCapacity.find((stat) => stat.label === "Cubículos de urgencias");
+const emergencyCubicles = installedCapacity.find((stat) => stat.id === "erCubicles");
+if (!emergencyCubicles) {
+  throw new Error('Missing "erCubicles" in installedCapacity (src/config/stats.ts)');
+}
 
 const specialty = (slug: string) => `/servicios/especialidades/${slug}/`;
 
@@ -17,7 +20,7 @@ export const units: ServiceEntry[] = [
       "Nuestro servicio de urgencias de mediana y alta complejidad está en la capacidad de atender cualquier tipo de urgencia médica, con una infraestructura amplia y renovada.",
     emergency: true,
     facts: [
-      ...(emergencyCubicles ? [emergencyCubicles] : []),
+      { value: emergencyCubicles.value, label: emergencyCubicles.label },
       { value: "24 h", label: "Atención todos los días" },
     ],
     image: {

@@ -18,13 +18,13 @@ const icons: Record<CareArea["icon"], LucideIcon> = {
 export function CareAreasSection() {
   return (
     <Section aria-labelledby="care-areas-title">
-      <Container className="flex flex-col gap-16">
+      <Container className="flex flex-col gap-10">
         <div className="flex flex-col gap-10">
           <SectionHeading
             titleId="care-areas-title"
-            eyebrow={careAreas.eyebrow}
             title={careAreas.title}
             description={careAreas.description}
+            align="center"
           />
           <Grid as="ul" cols={4} gap="sm">
             {careAreas.items.map((area) => {
@@ -51,14 +51,6 @@ export function CareAreasSection() {
         </div>
 
         <div className="flex flex-col gap-10">
-          <SectionHeading
-            as="h2"
-            size="lg"
-            titleId="featured-specialties-title"
-            eyebrow={featuredSpecialties.eyebrow}
-            title={featuredSpecialties.title}
-            description={featuredSpecialties.description}
-          />
           <ServiceCardGrid items={featuredSpecialties.items} />
           <Link
             href={featuredSpecialties.allServices.href}

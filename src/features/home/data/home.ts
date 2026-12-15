@@ -71,10 +71,9 @@ export const mainServices = {
 };
 
 export const careAreas = {
-  eyebrow: "Diagnóstico y tratamientos",
   title: "Los mejores servicios médicos y la mejor atención",
   description:
-    "En la Clínica La Esperanza, ofrecemos un diagnóstico preciso y tratamientos personalizados. Nuestro equipo médico se compromete a brindarte atención de calidad, con los mejores servicios y un enfoque integral para cuidar tu salud y bienestar.",
+    "En la Clínica La Esperanza, ofrecemos un diagnóstico preciso y tratamientos personalizados.",
   items: [
     {
       title: "Cirugía general y especialidades quirúrgicas",
@@ -96,10 +95,6 @@ export const careAreas = {
 };
 
 export const featuredSpecialties = {
-  eyebrow: "Qué hacemos",
-  title: "Servicios",
-  description:
-    "En la Clínica La Esperanza ofrecemos una amplia gama de servicios médicos especializados que cubren desde procedimientos quirúrgicos avanzados hasta atención médica integral. Contamos con áreas dedicadas a cirugía general, medicina especializada, cuidados intensivos y ortopedia, con un enfoque en la atención de calidad y el bienestar de nuestros pacientes.",
   allServices: { label: "Ver todos los servicios", href: "/servicios/" },
   items: [
     {

@@ -4,13 +4,19 @@
 
 export type Stat = { value: string; label: string };
 
-export const installedCapacity: Stat[] = [
-  { value: "107", label: "Camas habilitadas" },
-  { value: "60", label: "Camas de hospitalización adultos" },
-  { value: "7", label: "Camas de pediatría" },
-  { value: "14", label: "Camas UCI/UCIM adultos" },
-  { value: "38", label: "Cubículos de urgencias" },
-  { value: "2", label: "Salas de cirugía" },
+// Stable ids let consumers pick a figure without depending on its visible label.
+export type CapacityId =
+  "enabledBeds" | "adultWardBeds" | "pediatricBeds" | "icuBeds" | "erCubicles" | "operatingRooms";
+
+export type CapacityStat = Stat & { id: CapacityId };
+
+export const installedCapacity: CapacityStat[] = [
+  { id: "enabledBeds", value: "107", label: "Camas habilitadas" },
+  { id: "adultWardBeds", value: "60", label: "Camas de hospitalización adultos" },
+  { id: "pediatricBeds", value: "7", label: "Camas de pediatría" },
+  { id: "icuBeds", value: "14", label: "Camas UCI/UCIM adultos" },
+  { id: "erCubicles", value: "38", label: "Cubículos de urgencias" },
+  { id: "operatingRooms", value: "2", label: "Salas de cirugía" },
 ];
 
 export const institutionStats: Stat[] = [

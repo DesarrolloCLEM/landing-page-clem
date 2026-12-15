@@ -1,31 +1,22 @@
-import {
-  Activity,
-  BedDouble,
-  Baby,
-  HeartPulse,
-  Scissors,
-  Siren,
-  type LucideIcon,
-} from "lucide-react";
+import { Activity, HeartPulse, Scissors, Siren, type LucideIcon } from "lucide-react";
 
 import { Container, Section } from "@/components/layout";
 import { Heading, IconBox, SectionHeading, StatCard, Text } from "@/components/ui";
-import { installedCapacity } from "@/config/stats";
-import { cn } from "@/lib/cn";
+import { type CapacityId, installedCapacity } from "@/config/stats";
 
 import { welcome } from "../data/home";
 
-// Icons are matched by label so `config/stats.ts` stays free of presentation.
-const capacityIcons: Record<string, LucideIcon> = {
-  "Camas de hospitalización adultos": BedDouble,
-  "Camas de pediatría": Baby,
-  "Camas UCI/UCIM adultos": HeartPulse,
-  "Cubículos de urgencias": Siren,
-  "Salas de cirugía": Scissors,
+// The home shows the total plus three figures so the block matches the short welcome text
+// (decision of 2026-12-14). Icons are matched by stable id so `config/stats.ts` stays free of
+// presentation; the other pages that use `installedCapacity` still show every figure.
+const capacityIcons: Partial<Record<CapacityId, LucideIcon>> = {
+  icuBeds: HeartPulse,
+  erCubicles: Siren,
+  operatingRooms: Scissors,
 };
 
-// The first figure is the total; the others are its breakdown.
-const [totalCapacity, ...capacityBreakdown] = installedCapacity;
+const [totalCapacity, ...rest] = installedCapacity;
+const capacityHighlights = rest.filter((stat) => stat.id in capacityIcons);
 
 export function WelcomeSection() {
   return (
@@ -42,7 +33,7 @@ export function WelcomeSection() {
             {welcome.statsTitle}
           </Heading>
           {totalCapacity && (
-            <div className="flex items-center gap-5 rounded-card bg-linear-to-br from-primary to-navy p-6 text-white shadow-card [--color-emphasis:white] [--color-muted:var(--color-brand-100)] sm:p-8">
+            <div className="flex items-center gap-5 rounded-card bg-linear-to-br from-primary to-navy p-5 text-white shadow-card [--color-emphasis:white] [--color-muted:var(--color-brand-100)] sm:px-7 sm:py-6">
               <IconBox size="lg" className="bg-white/15 text-white">
                 <Activity />
               </IconBox>
@@ -50,23 +41,18 @@ export function WelcomeSection() {
                 <StatCard
                   value={totalCapacity.value}
                   label={totalCapacity.label}
-                  className="[&_dd]:text-6xl sm:[&_dd]:text-7xl"
+                  className="[&_dd]:text-5xl sm:[&_dd]:text-6xl"
                 />
               </dl>
             </div>
           )}
-          <ul className="motion-stagger grid grid-cols-2 gap-3 sm:grid-cols-6 sm:gap-4">
-            {capacityBreakdown.map((stat, index) => {
-              const Icon = capacityIcons[stat.label] ?? Activity;
+          <ul className="motion-stagger grid grid-cols-3 gap-3 sm:gap-4">
+            {capacityHighlights.map((stat) => {
+              const Icon = capacityIcons[stat.id] ?? Activity;
               return (
                 <li
-                  key={stat.label}
-                  className={cn(
-                    "flex flex-col gap-4 rounded-card border border-border bg-white p-4 shadow-card sm:p-5",
-                    // Five figures: 2+2+1 on phones and 3+2 from sm, with no lone card in the last row.
-                    "max-sm:last:col-span-2",
-                    index < 3 ? "sm:col-span-2" : "sm:col-span-3",
-                  )}
+                  key={stat.id}
+                  className="flex flex-col gap-3 rounded-card border border-border bg-white p-4 shadow-card sm:p-5"
                 >
                   <IconBox>
                     <Icon />
