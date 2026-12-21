@@ -13,4 +13,4 @@ Decisiones (2026-12-14):
 - La clínica tiene autorización para las fotos con rostros de pacientes (Ley 1581): se pueden usar.
 
 **Why:** imágenes de 410–1287 px estiradas (75/82 páginas pixeladas en retina) y banners 4:1 del portafolio.
-**How to apply:** auditoría completa en scratchpad `audit-servicios/` (puede borrarse); rehacer mediciones si hace falta.
+**How to apply:** en producción desde el PR #12 (2026-12-15), spec vigente openspec/specs/service-pages. Faltan fotos de 15 especialidades; al llegar, copiarlas sin recomprimir y medir nitidez contra el archivo de origen.
