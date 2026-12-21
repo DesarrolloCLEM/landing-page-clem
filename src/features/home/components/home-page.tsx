@@ -1,5 +1,5 @@
 import { JsonLd } from "@/components/ui";
-import { clinicStructuredData } from "@/config/structured-data";
+import { clinicStructuredData, websiteStructuredData } from "@/config/structured-data";
 
 import { CareAreasSection } from "./care-areas-section";
 import { HomeHero } from "./home-hero";
@@ -13,6 +13,7 @@ export function HomePage() {
   return (
     <>
       <JsonLd data={clinicStructuredData} />
+      <JsonLd data={websiteStructuredData} />
       <HomeHero />
       <WelcomeSection />
       <MainServicesSection />

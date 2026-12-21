@@ -1,10 +1,19 @@
 import { contact, siteConfig, socialLinks } from "./site";
 
 // schema.org entity of the clinic, used on the home page and /contacto/.
+export const clinicId = `${siteConfig.url}/#hospital`;
+export const websiteId = `${siteConfig.url}/#website`;
+
+const city = { "@type": "City", name: contact.address.city } as const;
+
 export const clinicStructuredData = {
   "@context": "https://schema.org",
   "@type": "Hospital",
+  "@id": clinicId,
   name: siteConfig.name,
+  description: siteConfig.description,
+  areaServed: city,
+  availableLanguage: "es",
   alternateName: siteConfig.legalName,
   slogan: siteConfig.tagline,
   url: siteConfig.url,
@@ -35,3 +44,69 @@ export const clinicStructuredData = {
   medicalSpecialty: ["Emergency", "Surgical", "Pediatric", "Obstetric", "Gynecologic"],
   sameAs: socialLinks.map((social) => social.href),
 } as const;
+
+// schema.org entity of the site itself; it links the pages to the clinic that publishes them.
+export const websiteStructuredData = {
+  "@context": "https://schema.org",
+  "@type": "WebSite",
+  "@id": websiteId,
+  url: siteConfig.url,
+  name: siteConfig.titleSuffix,
+  inLanguage: "es-CO",
+  publisher: { "@id": clinicId },
+} as const;
+
+const absolute = (path: string) => (path.startsWith("http") ? path : `${siteConfig.url}${path}`);
+
+/** `BreadcrumbList` of a page; the current page is the last item and has no link. */
+export function breadcrumbStructuredData(items: { label: string; href?: string }[]) {
+  return {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    itemListElement: items.map((item, index) => ({
+      "@type": "ListItem",
+      position: index + 1,
+      name: item.label,
+      ...(item.href && { item: absolute(item.href) }),
+    })),
+  };
+}
+
+type ServiceInput = {
+  name: string;
+  description: string;
+  path: string;
+  image?: string;
+  /** One offer per item: `price` in COP, or `null` when it is quoted on request. */
+  offers?: { name: string; description?: string; price: number | null }[];
+};
+
+/** `Service` provided by the clinic in Montería, with an offer catalog when it has prices. */
+export function serviceStructuredData({ name, description, path, image, offers }: ServiceInput) {
+  return {
+    "@context": "https://schema.org",
+    "@type": "Service",
+    name,
+    description,
+    url: absolute(path),
+    ...(image && { image: absolute(image) }),
+    provider: { "@id": clinicId },
+    areaServed: city,
+    ...(offers &&
+      offers.length > 0 && {
+        hasOfferCatalog: {
+          "@type": "OfferCatalog",
+          name,
+          itemListElement: offers.map((offer) => ({
+            "@type": "Offer",
+            ...(offer.price !== null && { price: offer.price, priceCurrency: "COP" }),
+            itemOffered: {
+              "@type": "Service",
+              name: offer.name,
+              ...(offer.description && { description: offer.description }),
+            },
+          })),
+        },
+      }),
+  };
+}

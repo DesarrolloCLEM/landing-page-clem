@@ -2,8 +2,9 @@ import { MessageCircle } from "lucide-react";
 import Link from "next/link";
 
 import { Container, Section } from "@/components/layout";
-import { buttonVariants, ExternalLink, Heading, Text } from "@/components/ui";
+import { buttonVariants, ExternalLink, Heading, JsonLd, Text } from "@/components/ui";
 import { getPublishedPortfolios, packageHref, type Portfolio } from "@/config/packages";
+import { breadcrumbStructuredData, serviceStructuredData } from "@/config/structured-data";
 import { cn } from "@/lib/cn";
 
 import { packagesCopy } from "../data/packages-copy";
@@ -28,9 +29,30 @@ function nextPortfolios(current: Portfolio) {
 export function PortfolioPage({ portfolio }: { portfolio: Portfolio }) {
   const { packages, name, theme } = portfolio;
   const others = nextPortfolios(portfolio);
+  const path = packageHref(portfolio.slug);
 
   return (
     <div className={`pkg-theme-${theme}`}>
+      <JsonLd
+        data={breadcrumbStructuredData([
+          { label: packagesCopy.index.breadcrumbHome, href: "/" },
+          { label: packagesCopy.index.title, href: "/paquetes-integrales/" },
+          { label: name },
+        ])}
+      />
+      <JsonLd
+        data={serviceStructuredData({
+          name,
+          description: portfolio.description,
+          path,
+          image: (portfolio.shareImage ?? portfolio.coverSlide)?.src,
+          offers: packages.map((pkg) => ({
+            name: pkg.name,
+            description: pkg.description,
+            price: pkg.price,
+          })),
+        })}
+      />
       <PortfolioHero portfolio={portfolio} />
 
       {packages.length > 1 && (
