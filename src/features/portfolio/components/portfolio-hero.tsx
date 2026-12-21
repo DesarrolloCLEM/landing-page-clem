@@ -19,7 +19,7 @@ export function PortfolioHero() {
         preload="metadata"
         poster={hero.poster.src}
         src={hero.videoSrc}
-        className="absolute inset-0 -z-10 size-full object-cover"
+        className="absolute inset-0 -z-10 size-full object-cover lg:object-top"
       />
       <div
         aria-hidden="true"

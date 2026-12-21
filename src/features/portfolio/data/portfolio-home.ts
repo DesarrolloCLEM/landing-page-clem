@@ -22,7 +22,7 @@ export const hero: PortfolioHeroContent = {
   description:
     "Somos una institución de salud de mediana y alta complejidad, comprometida con brindar servicios integrales, seguros y de calidad.",
   cta: { label: "Conoce más", href: "/portafolio/infraestructura/" },
-  videoSrc: "/videos/portafolio-portada.mp4",
+  videoSrc: "/videos/portafolio-portada-v2.mp4",
   poster: {
     src: "/images/portafolio/hero-video-poster.webp",
     alt: "Recepción de Clínica La Esperanza",
