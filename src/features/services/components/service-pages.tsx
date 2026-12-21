@@ -6,6 +6,7 @@ import { notFound } from "next/navigation";
 import { ViewTransition } from "react";
 
 import { Container, CtaBand, PageHeader, Section } from "@/components/layout";
+import { pageOpenGraph } from "@/config/seo";
 import { transitionName } from "@/lib/transition-name";
 
 import {
@@ -187,6 +188,6 @@ export function serviceMetadata(href: string): Metadata {
     title: entry.title,
     description,
     alternates: { canonical: entry.href },
-    openGraph: { images: [{ url: entry.image.src, alt: entry.image.alt }] },
+    openGraph: pageOpenGraph(entry.href, [{ url: entry.image.src, alt: entry.image.alt }]),
   };
 }

@@ -1,10 +1,10 @@
 import type { ReactNode } from "react";
 
 import { Container, CtaBand, Section } from "@/components/layout";
-import { Heading, MosaicGallery, Text } from "@/components/ui";
+import { Heading, JsonLd, MosaicGallery, Text } from "@/components/ui";
+import { breadcrumbsFor, relatedServices, type ServiceEntry } from "@/config/services";
 import { contact } from "@/config/site";
-
-import { relatedServices, type ServiceEntry } from "@/config/services";
+import { breadcrumbStructuredData, serviceStructuredData } from "@/config/structured-data";
 import { heroKind } from "@/lib/hero-kind";
 import { getImageSize } from "@/lib/server/image-size";
 import { ContentSections } from "./content-sections";
@@ -52,6 +52,15 @@ export function ServiceDetail({ entry, children }: ServiceDetailProps) {
 
   return (
     <>
+      <JsonLd data={breadcrumbStructuredData(breadcrumbsFor(entry))} />
+      <JsonLd
+        data={serviceStructuredData({
+          name: entry.title,
+          description: entry.summary,
+          path: entry.href,
+          image: entry.image.src,
+        })}
+      />
       <ServiceHero entry={entry} kind={kind} facts={facts} />
 
       {rest.length > 0 && (
