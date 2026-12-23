@@ -7,5 +7,5 @@ export function whatsappHref({ portfolioName, packageName }: WhatsappMessage) {
   const message = packageName
     ? `Hola, me interesa el paquete ${packageName} del portafolio ${portfolioName}. ¿Me pueden dar más información?`
     : `Hola, me interesa el portafolio ${portfolioName}. ¿Me pueden dar más información?`;
-  return `${contact.whatsappAppointments.href}?text=${encodeURIComponent(message)}`;
+  return `${contact.whatsapp.href}?text=${encodeURIComponent(message)}`;
 }

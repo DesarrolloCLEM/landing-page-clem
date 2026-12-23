@@ -1,5 +1,13 @@
 import { Container, CtaBand, PageHeader, Section } from "@/components/layout";
-import { Accordion, AccordionItem, DetailsHashOpener, Heading, JsonLd } from "@/components/ui";
+import {
+  Accordion,
+  AccordionItem,
+  DetailsHashOpener,
+  ExternalLink,
+  Heading,
+  JsonLd,
+} from "@/components/ui";
+import { contact } from "@/config/site";
 
 import { type AnswerBlock, faqCategories, faqPage } from "../data/faq";
 
@@ -21,6 +29,24 @@ const faqStructuredData = {
     })),
 };
 
+/** Text of an answer with the WhatsApp number, when it appears, turned into a link. */
+function LinkedText({ text }: { text: string }) {
+  const [before, after] = text.split(contact.whatsapp.label);
+  if (after === undefined) return text;
+  return (
+    <>
+      {before}
+      <ExternalLink
+        href={contact.whatsapp.href}
+        className="font-semibold text-primary underline underline-offset-4"
+      >
+        {contact.whatsapp.label}
+      </ExternalLink>
+      {after}
+    </>
+  );
+}
+
 function Answer({ blocks }: { blocks: AnswerBlock[] }) {
   return blocks.map((block, index) =>
     Array.isArray(block) ? (
@@ -30,7 +56,9 @@ function Answer({ blocks }: { blocks: AnswerBlock[] }) {
         ))}
       </ul>
     ) : (
-      <p key={index}>{block}</p>
+      <p key={index}>
+        <LinkedText text={block} />
+      </p>
     ),
   );
 }

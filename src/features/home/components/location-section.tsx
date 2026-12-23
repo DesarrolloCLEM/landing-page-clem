@@ -1,8 +1,15 @@
-import { Clock, MapPin, Phone } from "lucide-react";
+import { Clock, MapPin } from "lucide-react";
 import Link from "next/link";
 
 import { Container, Section } from "@/components/layout";
-import { buttonVariants, Heading, MapEmbed, SectionHeading } from "@/components/ui";
+import {
+  buttonVariants,
+  ExternalLink,
+  Heading,
+  MapEmbed,
+  SectionHeading,
+  SocialIcon,
+} from "@/components/ui";
 import { contact, siteConfig, visitingHours } from "@/config/site";
 
 import { location } from "../data/home";
@@ -27,15 +34,15 @@ export function LocationSection() {
               </span>
             </li>
             <li className="flex gap-3">
-              <Phone aria-hidden="true" className="mt-0.5 size-5 shrink-0 text-primary" />
+              <SocialIcon network="whatsapp" className="mt-0.5 size-5 shrink-0 text-primary" />
               <span>
-                <span className="font-semibold">PBX:</span>{" "}
-                <a
-                  href={contact.phone.href}
+                <span className="font-semibold">WhatsApp:</span>{" "}
+                <ExternalLink
+                  href={contact.whatsapp.href}
                   className="text-emphasis underline-offset-4 hover:underline"
                 >
-                  {contact.phone.label}
-                </a>
+                  {contact.whatsapp.label}
+                </ExternalLink>
               </span>
             </li>
           </ul>

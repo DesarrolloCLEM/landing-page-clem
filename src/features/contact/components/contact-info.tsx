@@ -1,6 +1,6 @@
-import { Clock, Mail, MapPin, Phone } from "lucide-react";
+import { Clock, Mail, MapPin } from "lucide-react";
 
-import { ExternalLink, Heading } from "@/components/ui";
+import { ExternalLink, Heading, SocialIcon } from "@/components/ui";
 import { contact, siteConfig, visitingHours } from "@/config/site";
 
 import { contactPage } from "../data/pages";
@@ -34,13 +34,13 @@ export function ContactInfo({ headingLevel = "h2" }: { headingLevel?: "h2" | "h3
 
       <div className="flex flex-col gap-2">
         <Sub className="font-heading font-bold">{contactPage.phoneTitle}</Sub>
-        <a
-          href={contact.phone.href}
+        <ExternalLink
+          href={contact.whatsapp.href}
           className="inline-flex items-center gap-2 text-brand-100 hover:text-white"
         >
-          <Phone aria-hidden="true" className="size-5" />
-          PBX {contact.phone.label}
-        </a>
+          <SocialIcon network="whatsapp" className="size-5" />
+          WhatsApp {contact.whatsapp.label}
+        </ExternalLink>
         <a
           href={contact.email.href}
           className="inline-flex items-center gap-2 text-brand-100 hover:text-white"

@@ -1,10 +1,11 @@
 "use client";
 
-import { ChevronDown, Mail, Menu, Phone, X } from "lucide-react";
+import { ChevronDown, Mail, Menu, X } from "lucide-react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useRef } from "react";
 
+import { ExternalLink, SocialIcon } from "@/components/ui";
 import { contact } from "@/config/site";
 import { cn } from "@/lib/cn";
 
@@ -161,13 +162,13 @@ export function PortfolioMobileNav({ items, areas, footerLinks }: PortfolioMobil
           </nav>
 
           <div className="flex flex-col gap-2 border-t border-border p-4 text-sm">
-            <a
-              href={contact.phone.href}
+            <ExternalLink
+              href={contact.whatsapp.href}
               className="inline-flex min-h-11 items-center gap-2 font-semibold text-ink"
             >
-              <Phone aria-hidden="true" className="size-4 text-primary" />
-              {contact.phone.label}
-            </a>
+              <SocialIcon network="whatsapp" className="size-4 text-primary" />
+              {contact.whatsapp.label}
+            </ExternalLink>
             <a
               href={contact.email.href}
               className="inline-flex min-h-11 items-center gap-2 font-semibold text-ink"

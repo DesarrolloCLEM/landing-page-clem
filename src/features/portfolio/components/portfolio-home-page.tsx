@@ -1,10 +1,10 @@
-import { ArrowRight, BedDouble, Building2, Construction, Mail, MapPin, Phone } from "lucide-react";
+import { ArrowRight, BedDouble, Building2, Construction, Mail, MapPin } from "lucide-react";
 import { Fragment } from "react";
 import Image from "next/image";
 import Link from "next/link";
 
 import { Container, Grid, Section } from "@/components/layout";
-import { Badge, Heading, IconBox, Text } from "@/components/ui";
+import { Badge, ExternalLink, Heading, IconBox, SocialIcon, Text } from "@/components/ui";
 import { contact, siteConfig } from "@/config/site";
 
 import {
@@ -164,10 +164,10 @@ export function PortfolioHomePage() {
               </a>
             </p>
             <p className="flex items-center justify-center gap-2">
-              <Phone aria-hidden="true" className="size-4 shrink-0" />
-              <a href={contact.phone.href} className="hover:underline">
-                {contact.phone.label}
-              </a>
+              <SocialIcon network="whatsapp" className="size-4 shrink-0" />
+              <ExternalLink href={contact.whatsapp.href} className="hover:underline">
+                {contact.whatsapp.label}
+              </ExternalLink>
             </p>
           </address>
           <p className="text-sm text-white/60">

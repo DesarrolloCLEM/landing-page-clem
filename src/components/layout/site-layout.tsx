@@ -1,11 +1,9 @@
 import type { ReactNode } from "react";
 
-// Floating WhatsApp button hidden at the clinic's request. To bring it back, uncomment this
-// import and <FloatingWhatsApp /> below.
-// import { FloatingWhatsApp } from "./floating-whatsapp";
 import { Footer } from "./footer";
 import { Header } from "./header";
 import { TopBar } from "./top-bar";
+import { WhatsAppChat } from "./whatsapp-chat";
 
 export const mainContentId = "contenido";
 
@@ -25,7 +23,7 @@ export function SiteLayout({ children }: { children: ReactNode }) {
         {children}
       </main>
       <Footer />
-      {/* <FloatingWhatsApp /> */}
+      <WhatsAppChat />
     </>
   );
 }

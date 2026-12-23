@@ -1,6 +1,6 @@
-import { Mail, MapPin, Phone } from "lucide-react";
+import { Mail, MapPin } from "lucide-react";
 
-import { ExternalLink } from "@/components/ui";
+import { ExternalLink, SocialIcon } from "@/components/ui";
 import { contact } from "@/config/site";
 
 import { Container } from "./container";
@@ -18,11 +18,11 @@ export function TopBar() {
             <Mail aria-hidden="true" className="size-4" />
             {contact.email.label}
           </a>
-          <a href={contact.phone.href} className={linkClassName}>
-            <Phone aria-hidden="true" className="size-4" />
-            <span className="sr-only">Teléfono:</span>
-            {contact.phone.label}
-          </a>
+          <ExternalLink href={contact.whatsapp.href} className={linkClassName}>
+            <SocialIcon network="whatsapp" className="size-4" />
+            <span className="sr-only">WhatsApp:</span>
+            {contact.whatsapp.label}
+          </ExternalLink>
         </div>
         <ExternalLink href={contact.mapsUrl} className={linkClassName}>
           <MapPin aria-hidden="true" className="size-4" />

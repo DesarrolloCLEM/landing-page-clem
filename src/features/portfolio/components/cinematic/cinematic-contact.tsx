@@ -1,7 +1,7 @@
-import { Mail, MapPin, Phone } from "lucide-react";
+import { Mail, MapPin } from "lucide-react";
 
 import { Container } from "@/components/layout";
-import { Heading } from "@/components/ui";
+import { ExternalLink, Heading, SocialIcon } from "@/components/ui";
 import { contact, siteConfig } from "@/config/site";
 
 import { contactClosing } from "../../data/portfolio-home";
@@ -40,13 +40,13 @@ export function CinematicContact() {
               </a>
             </p>
             <p className="flex items-center gap-3">
-              <Phone aria-hidden="true" className="size-5 shrink-0 text-brand-200" />
-              <a
-                href={contact.phone.href}
+              <SocialIcon network="whatsapp" className="size-5 shrink-0 text-brand-200" />
+              <ExternalLink
+                href={contact.whatsapp.href}
                 className="inline-flex min-h-11 items-center hover:underline"
               >
-                {contact.phone.label}
-              </a>
+                {contact.whatsapp.label}
+              </ExternalLink>
             </p>
           </address>
           <p className="flex flex-col text-sm text-white/70">

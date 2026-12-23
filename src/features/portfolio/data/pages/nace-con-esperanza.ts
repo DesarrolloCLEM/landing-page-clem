@@ -189,7 +189,7 @@ export const naceConEsperanzaPage: PortfolioPageContent = {
     {
       kind: "closing",
       title: "Comunícate con nosotros y vive esta experiencia",
-      body: "AppCLEM (App Store / Google Play) · Calle 12 # 4-58, Barrio Buenavista · PBX 7848903 · info@clinicalaesperanza.co",
+      body: "AppCLEM (App Store / Google Play) · Calle 12 # 4-58, Barrio Buenavista · WhatsApp 310 391 9186 · info@clinicalaesperanza.co",
     },
   ],
 };

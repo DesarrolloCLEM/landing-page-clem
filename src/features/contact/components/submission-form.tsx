@@ -1,10 +1,19 @@
 "use client";
 
-import { CircleCheck, Mail, Phone, TriangleAlert } from "lucide-react";
+import { CircleCheck, Mail, TriangleAlert } from "lucide-react";
 import Link from "next/link";
 import { useActionState, useEffect, useRef } from "react";
 
-import { Button, Checkbox, FormField, Input, Select, Textarea } from "@/components/ui";
+import {
+  Button,
+  Checkbox,
+  ExternalLink,
+  FormField,
+  Input,
+  Select,
+  SocialIcon,
+  Textarea,
+} from "@/components/ui";
 import { contact } from "@/config/site";
 import { cn } from "@/lib/cn";
 
@@ -128,13 +137,13 @@ export function SubmissionForm({ config, action }: SubmissionFormProps) {
           </p>
           {!state.errors && (
             <div className="flex flex-col gap-1 text-sm">
-              <a
-                href={contact.phone.href}
+              <ExternalLink
+                href={contact.whatsapp.href}
                 className="inline-flex items-center gap-2 font-semibold text-primary"
               >
-                <Phone aria-hidden="true" className="size-4" />
-                {contact.phone.label}
-              </a>
+                <SocialIcon network="whatsapp" className="size-4" />
+                {contact.whatsapp.label}
+              </ExternalLink>
               <a
                 href={contact.email.href}
                 className="inline-flex items-center gap-2 font-semibold text-primary"
