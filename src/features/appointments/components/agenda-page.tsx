@@ -20,7 +20,7 @@ export function AgendaPage() {
         breadcrumbs={[{ label: "Inicio", href: "/" }, { label: agenda.title }]}
       >
         <ExternalLink
-          href={contact.whatsappAppointments.href}
+          href={contact.whatsapp.href}
           className={cn(buttonVariants({ size: "lg" }), whatsappButton, "self-start")}
         >
           <SocialIcon network="whatsapp" />
@@ -71,11 +71,11 @@ export function AgendaPage() {
               ))}
             </dl>
             <ExternalLink
-              href={contact.whatsappAppointments.href}
+              href={contact.whatsapp.href}
               className={cn(buttonVariants(), whatsappButton, "self-start")}
             >
               <SocialIcon network="whatsapp" />
-              {contact.whatsappAppointments.label}
+              {contact.whatsapp.label}
             </ExternalLink>
           </aside>
         </Container>

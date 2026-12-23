@@ -30,12 +30,13 @@ export const contact = {
     "https://www.google.com/maps/place/Clinica+la+Esperanza+(Evaluamos+IPS+Ltda)/@8.7452538,-75.8916416,15z",
   mapsEmbedUrl:
     "https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d1971.7150429895157!2d-75.8920820359876!3d8.745540874205645!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x8e5a30027861f5af%3A0x638e6790893b1b26!2zQ2wuIDEyICM0IC0gNTgsIE1vbnRlcsOtYSwgQ8OzcmRvYmE!5e0!3m2!1ses-419!2sco!4v1732536447107!5m2!1ses-419!2sco",
+  // Landline: only for the extension list of /contacto/, the data policy and structured data.
   phone: { label: "60(4) 784 8903", href: "tel:+576047848903", e164: "+576047848903" },
   // The comma pauses the call and then dials the emergency extension.
   emergencyPhone: { label: "60(4) 784 8903 ext. 108", href: "tel:+576047848903,108" },
   email: { label: "info@clinicalaesperanza.co", href: "mailto:info@clinicalaesperanza.co" },
-  whatsappAppointments: { label: "+57 317 372 1211", href: "https://wa.me/573173721211" },
-  whatsappUserAlliance: { label: "+57 317 372 1211", href: "https://wa.me/573173721211" },
+  // Main contact channel shown across the site and the portfolio.
+  whatsapp: { label: "310 391 9186", href: "https://wa.me/573103919186" },
 } as const;
 
 export const socialLinks = [

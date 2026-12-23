@@ -6,7 +6,7 @@ export const contactPage = {
   infoTitle: "Clínica La Esperanza Montería Córdoba",
   addressTitle: "Dirección",
   mapLinkLabel: "Ver en Google Maps",
-  phoneTitle: "Correo y línea telefónica",
+  phoneTitle: "Correo y WhatsApp",
   hoursTitle: "Horario de visitas",
   extensionsTitle: "Extensiones telefónicas",
   extensionsDescription:

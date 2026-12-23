@@ -91,7 +91,7 @@ export const faqCategories: FaqCategory[] = [
       {
         id: "contacto-consulta-preanestesica",
         question: "Si tengo una inquietud sobre este trámite, ¿a dónde me puedo comunicar?",
-        answer: ["El número celular habilitado es: 317 372 1211."],
+        answer: ["El número celular habilitado es: 310 391 9186."],
       },
     ],
   },
@@ -122,7 +122,7 @@ export const faqCategories: FaqCategory[] = [
         id: "cita-rayos-x",
         question: "¿Cómo agendo una cita para Rayos X?",
         answer: [
-          "Usted debe comunicarse al número celular 317 372 1211 en el siguiente horario:",
+          "Usted debe comunicarse al número celular 310 391 9186 en el siguiente horario:",
           [
             "Lunes a viernes: 8:00 a. m. a 12:00 p. m. y 2:00 p. m. a 6:00 p. m.",
             "Sábado: 8:00 a. m. a 11:00 a. m.",

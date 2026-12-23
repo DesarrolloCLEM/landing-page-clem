@@ -1,6 +1,6 @@
 "use client";
 
-import { ChevronDown, Mail, Menu, Phone, X } from "lucide-react";
+import { ChevronDown, Mail, Menu, X } from "lucide-react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useRef } from "react";
@@ -185,13 +185,6 @@ export function MobileNav({
             </Link>
             <div className="flex flex-col gap-2 text-sm">
               <a
-                href={contact.phone.href}
-                className="inline-flex min-h-11 items-center gap-2 font-semibold text-ink"
-              >
-                <Phone aria-hidden="true" className="size-4 text-primary" />
-                {contact.phone.label}
-              </a>
-              <a
                 href={contact.email.href}
                 className="inline-flex min-h-11 items-center gap-2 font-semibold text-ink"
               >
@@ -199,11 +192,11 @@ export function MobileNav({
                 {contact.email.label}
               </a>
               <ExternalLink
-                href={contact.whatsappAppointments.href}
+                href={contact.whatsapp.href}
                 className="inline-flex min-h-11 items-center gap-2 font-semibold text-ink"
               >
                 <SocialIcon network="whatsapp" className="size-4 text-health-strong" />
-                WhatsApp {contact.whatsappAppointments.label}
+                WhatsApp {contact.whatsapp.label}
               </ExternalLink>
             </div>
             <ul className="flex gap-2">

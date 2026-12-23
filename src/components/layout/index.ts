@@ -1,6 +1,5 @@
 export { Container, containerVariants, type ContainerProps } from "./container";
 export { CtaBand, type CtaBandProps } from "./cta-band";
-export { FloatingWhatsApp } from "./floating-whatsapp";
 export { Footer } from "./footer";
 export { Grid, gridVariants, type GridProps } from "./grid";
 export { Header } from "./header";
@@ -16,3 +15,4 @@ export { TopBar } from "./top-bar";
 export { MediaSplit, type MediaSplitProps } from "./media-split";
 export { PhotoHero, type PhotoHeroFact, type PhotoHeroProps } from "./photo-hero";
 export { TypeHero, type TypeHeroProps } from "./type-hero";
+export { WhatsAppChat } from "./whatsapp-chat";

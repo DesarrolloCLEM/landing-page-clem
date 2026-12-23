@@ -30,7 +30,7 @@ export function UsersPage() {
         breadcrumbs={[{ label: "Inicio", href: "/" }, { label: "Usuarios" }]}
       >
         <ExternalLink
-          href={contact.whatsappUserAlliance.href}
+          href={contact.whatsapp.href}
           className={buttonVariants({ size: "lg", className: "self-start" })}
         >
           <SocialIcon network="whatsapp" />
@@ -70,7 +70,7 @@ export function UsersPage() {
               ))}
             </ul>
             <ExternalLink
-              href={contact.whatsappUserAlliance.href}
+              href={contact.whatsapp.href}
               className={buttonVariants({ variant: "secondary", className: "self-start" })}
             >
               {usersPage.allianceAction}

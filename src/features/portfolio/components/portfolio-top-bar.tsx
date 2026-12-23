@@ -1,6 +1,6 @@
-import { Globe, MapPin, Phone } from "lucide-react";
+import { Globe, MapPin } from "lucide-react";
 
-import { ExternalLink } from "@/components/ui";
+import { ExternalLink, SocialIcon } from "@/components/ui";
 import { Container } from "@/components/layout";
 import { contact, siteConfig } from "@/config/site";
 
@@ -17,11 +17,11 @@ export function PortfolioTopBar() {
             <Globe aria-hidden="true" className="size-4" />
             ClinicaLaEsperanza.co
           </ExternalLink>
-          <a href={contact.phone.href} className={linkClassName}>
-            <Phone aria-hidden="true" className="size-4" />
-            <span className="sr-only">Teléfono:</span>
-            {contact.phone.label}
-          </a>
+          <ExternalLink href={contact.whatsapp.href} className={linkClassName}>
+            <SocialIcon network="whatsapp" className="size-4" />
+            <span className="sr-only">WhatsApp:</span>
+            {contact.whatsapp.label}
+          </ExternalLink>
         </div>
         <ExternalLink href={contact.mapsUrl} className={linkClassName}>
           <MapPin aria-hidden="true" className="size-4" />

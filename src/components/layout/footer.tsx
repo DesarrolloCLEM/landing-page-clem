@@ -1,4 +1,4 @@
-import { Clock, Mail, MapPin, Phone } from "lucide-react";
+import { Clock, Mail, MapPin } from "lucide-react";
 import Link from "next/link";
 
 import { ExternalLink, SocialIcon } from "@/components/ui";
@@ -67,13 +67,13 @@ export async function Footer() {
           <FooterHeading id="footer-contact">Contáctanos</FooterHeading>
           <ul className="flex flex-col gap-3 text-sm">
             <li>
-              <a
-                href={contact.phone.href}
+              <ExternalLink
+                href={contact.whatsapp.href}
                 className={`${linkClassName} inline-flex items-center gap-2`}
               >
-                <Phone aria-hidden="true" className="size-4 shrink-0" />
-                PBX {contact.phone.label}
-              </a>
+                <SocialIcon network="whatsapp" className="size-4 shrink-0" />
+                WhatsApp {contact.whatsapp.label}
+              </ExternalLink>
             </li>
             <li>
               <a
